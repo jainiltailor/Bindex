@@ -1,0 +1,91 @@
+# Bindex
+
+**See who has what, on which device, and why.**
+
+Bindex is a self-hosted platform that connects to an organisation's existing databases, without changing them, and builds one trustworthy graph of **Users ↔ Devices ↔ Applications ↔ Permissions**, with a full audit trail of every change.
+
+Most organisations already hold this data, but it sits in separate systems with different schemas and no binding tables between them. Bindex maps those sources onto a small canonical model, resolves identities across them, explains every relationship it infers, and records every change it sees.
+
+> **Status:** early development (v0.1.0). The repository currently contains the project skeleton: API, background worker, web app, local stack and CI.
+
+## How it works
+
+1. **Connect:** read-only connectors for SQL Server, PostgreSQL and CSV (APIs later).
+2. **Map:** admins map source tables and columns to Users, Devices, Applications and Grants in a guided UI. Mappings are stored as versioned YAML.
+3. **Resolve:** records from different systems are matched on strong keys (email, serial, MAC). Conflicts go to a review queue and are never merged silently.
+4. **Link:** relationships come from explicit keys, same-row evidence or admin rules. Each one carries its derivation, a confidence score and the evidence behind it.
+5. **Audit:** every sync is compared with the last one, and every change becomes an append-only, hash-chained audit event.
+
+## Repository layout
+
+```text
+src/
+  Bindex.Api                        ASP.NET Core API (REST + OpenAPI)
+  Bindex.Worker                     background sync scheduler and pipeline runner
+  Bindex.Core                       canonical model, mapping and resolution logic
+  Bindex.Data                       canonical store (PostgreSQL)
+  Bindex.Connectors.Abstractions    the contract every source connector implements
+tests/
+  Bindex.Core.Tests                 unit tests
+  Bindex.Api.Tests                  in-memory API integration tests
+web/                                React + TypeScript + Vite front end
+samples/demo-estate/                synthetic, deliberately messy demo data
+docs/adr/                           architecture decision records
+compose.yaml                        local stack: PostgreSQL, API, worker, web
+```
+
+## Run it
+
+### Option A: the whole stack in Docker
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+cp .env.example .env      # then edit the password
+docker compose up --build
+```
+
+| Service | URL |
+| --- | --- |
+| Web app | http://localhost:8080 |
+| API | http://localhost:5080/api/info |
+| PostgreSQL | localhost:5432 (user `bindex`) |
+
+### Option B: run from source
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [Node.js 22](https://nodejs.org/).
+
+```bash
+# Terminal 1: database only
+docker compose up postgres
+
+# Terminal 2: API on http://localhost:5080
+dotnet run --project src/Bindex.Api
+
+# Terminal 3: web app on http://localhost:5173 (forwards /api to the API)
+cd web
+npm install
+npm run dev
+```
+
+## Develop
+
+```bash
+dotnet build Bindex.slnx       # build everything
+dotnet test Bindex.slnx        # run all tests
+cd web && npm run lint         # lint the front end
+```
+
+- Package versions live in one place: `Directory.Packages.props`.
+- Shared build settings (target framework, nullable, warnings as errors) live in `Directory.Build.props`.
+- Every push and pull request runs CI: .NET build and tests, web lint and build, and container image builds.
+
+## Design principles
+
+- **Read-only and non-invasive:** Bindex never writes to customer sources.
+- **Prefer "unknown" to "wrong":** inferred links show their evidence, and uncertain ones wait for review.
+- **Self-hosted first:** one command to install; customer data never leaves their network.
+
+## Licence
+
+Copyright © 2026 Jainil Tailor. All rights reserved. The licence model will be decided before any public release.

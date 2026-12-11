@@ -1,0 +1,35 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+TestResults/
+*.trx
+coverage*.xml
+
+# IDEs
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Node / web
+node_modules/
+web/dist/
+*.local
+npm-debug.log*
+
+# Environment and secrets
+.env
+*.env
+!.env.example
+appsettings.*.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local data
+.data/
+*.log

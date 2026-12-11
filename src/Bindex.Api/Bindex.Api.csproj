@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Bindex.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bindex.Core\Bindex.Core.csproj" />
+    <ProjectReference Include="..\Bindex.Data\Bindex.Data.csproj" />
+    <ProjectReference Include="..\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>
