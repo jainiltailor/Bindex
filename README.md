@@ -6,7 +6,7 @@ Bindex is a self-hosted platform that connects to an organisation's existing dat
 
 Most organisations already hold this data, but it sits in separate systems with different schemas and no binding tables between them. Bindex maps those sources onto a small canonical model, resolves identities across them, explains every relationship it infers, and records every change it sees.
 
-> **Status:** early development (v0.1.0). The repository currently contains the project skeleton: API, background worker, web app, local stack and CI.
+> **Status:** early development (v0.1.0). The repository contains the project skeleton (API, background worker, web app, local stack, CI) and a synthetic demo estate with ground truth.
 
 ## How it works
 
@@ -28,6 +28,9 @@ src/
 tests/
   Bindex.Core.Tests                 unit tests
   Bindex.Api.Tests                  in-memory API integration tests
+  Bindex.DemoEstate.Tests           checks the demo data generator
+tools/
+  Bindex.DemoEstate                 generates the synthetic demo estate
 web/                                React + TypeScript + Vite front end
 samples/demo-estate/                synthetic, deliberately messy demo data
 docs/adr/                           architecture decision records
@@ -67,6 +70,10 @@ cd web
 npm install
 npm run dev
 ```
+
+## Demo data
+
+A deliberately messy demo estate (SQL Server, PostgreSQL and CSV sources plus an answer key) lives in [`samples/demo-estate`](samples/demo-estate/README.md). Load it with `docker compose --profile demo up -d`.
 
 ## Develop
 

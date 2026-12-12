@@ -51,5 +51,46 @@ services:
     ports:
       - "${WEB_PORT:-8080}:8080"
 
+  # ---- Demo estate (optional): docker compose --profile demo up -d ----
+  demo-sqlserver:
+    profiles: ["demo"]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${DEMO_SQLSERVER_PASSWORD:-Demo-Passw0rd!}
+    ports:
+      - "${DEMO_SQLSERVER_PORT:-1433}:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  demo-sqlserver-seed:
+    profiles: ["demo"]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      demo-sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${DEMO_SQLSERVER_PASSWORD:-Demo-Passw0rd!}
+    volumes:
+      - ./samples/demo-estate/data:/seed:ro
+    entrypoint: ["/bin/bash", "-c", "/opt/mssql-tools18/bin/sqlcmd -S demo-sqlserver -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -i /seed/camera_ops.sqlserver.sql"]
+    restart: "no"
+
+  demo-postgres:
+    profiles: ["demo"]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: access_control
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${DEMO_POSTGRES_PASSWORD:-demo}
+    volumes:
+      - ./samples/demo-estate/data/access_control.postgres.sql:/docker-entrypoint-initdb.d/01-access-control.sql:ro
+    ports:
+      - "${DEMO_POSTGRES_PORT:-5433}:5432"
+
 volumes:
   bindex-postgres:

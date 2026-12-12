@@ -1,0 +1,1857 @@
+link_type,from_type,from_key,to_type,to_key,privilege,evidence
+ASSIGNED_TO,Device,00163e1b2f5f,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5e01b9,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eadb7ea,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e270d46,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb80ef8,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e72060f,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec4c9d5,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e235255,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4d38f8,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3bb1da,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e624370,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e94bca3,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e24cd17,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e65b710,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efe6ae1,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e954d1d,User,yusuf.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e23f3a0,User,mia.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e36d23a,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7513df,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0a5c5d,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee0d246,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee684ba,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecb48f1,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee7a0f0,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5a1f6d,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9d5bfd,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e46c9f0,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e33787c,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea58d81,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee7de7f,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e77ae3b,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9b0665,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e48d28c,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef902d7,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e52ed43,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3d5f36,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebffa7e,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e21d2d3,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5719b2,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e891e6a,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e390859,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e311a6f,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee64583,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e36dc13,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e573722,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e568c31,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6c3f53,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1e5c87,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e509162,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7d9039,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e095794,User,ben.green@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e47230d,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9ec98c,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e243323,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7cb230,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecb6028,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e01bcbb,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9990c4,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7c695a,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e46d436,User,amelia.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efec94e,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef0d8ad,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eaa526a,User,anika.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2859d1,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef41d34,User,thomas.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee1c7e3,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e13d838,User,yusuf.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1ac1f4,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e222841,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec88a86,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e148199,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed95b3f,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebf9fa1,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eed2049,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eaec0a6,User,ava.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e269ed7,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e87b4e3,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecca6d1,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eaed2e0,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5f74f5,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e660358,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e35f4b6,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e755e8e,User,isla.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb8b707,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e28687a,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed0b5ad,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e284d22,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e961a33,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3644fa,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e85de17,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4d2834,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e558118,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea96746,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8c6d57,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee31a91,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ece50f3,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea46c57,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e853d80,User,thomas.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed23784,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eee0bd9,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eec27cc,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edb4eb8,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed8794a,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9174f1,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea23cb2,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0b5bdd,User,yusuf.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2ed386,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e86312f,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eff4c0a,User,anika.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e20128c,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8f9b1f,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e301f47,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef598e0,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea63446,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e241ee1,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0b6ae8,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee18250,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eadf137,User,ava.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef5995e,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1ef597,User,amelia.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e13d250,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8f9beb,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e17bdef,User,daniel.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec5eb01,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eacd214,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec0e0a9,User,amelia.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edbae77,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6dedd6,User,kavya.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8873fd,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8e46ca,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea97ebf,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1bc0ea,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee0eaf5,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e989068,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea5570c,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7aa944,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3ea9d7,User,mia.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e85a12a,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec4222b,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e02d6b4,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eef4bb4,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed93ba3,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9e0ba9,User,ella.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecc11fa,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edb9dcb,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edc703a,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebaeda9,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebb4858,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec4e919,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2bdbe9,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e18e08a,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9a38c9,User,yusuf.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2f2507,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed4d7d8,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5562f9,User,mia.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e327d78,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec5e788,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5630cc,User,ethan.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e01c542,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3574ef,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec81836,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efc3ce4,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6d1bc1,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec9f74b,User,yusuf.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e91c8f4,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e543ee1,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecf25aa,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecf0d49,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6a73ef,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e18dce0,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efad1a0,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec2bbaa,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e434a3f,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed2b0b1,User,kavya.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e465aed,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e138382,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0ef10b,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efe5b39,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e66c248,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7d8bd7,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec3bfa5,User,diya.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e47ffb2,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eacc139,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e916533,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4fb2c3,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6b7eaa,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e80c2cb,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e556f72,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8edccc,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e744aa3,User,finn.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e436867,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e392f16,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efa2df6,User,anika.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e35d5af,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea17e26,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9ed015,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb3a479,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eed4f97,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e082457,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0f2476,User,yusuf.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e88fbec,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec34461,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5bce36,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e805bc1,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e776e1b,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3134f9,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e78506d,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef9066a,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e281d6b,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6f9209,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebf2e7f,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1bfabd,User,diya.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee9a61e,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e96a71a,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea24bf0,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef55a09,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0a2fd2,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e889a18,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2632a8,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec14821,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e703400,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e59d029,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef5de24,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e48e7af,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e186618,User,amelia.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecc627e,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2524b4,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e438f97,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e754067,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3f31fb,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8a6ab0,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebe82e8,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed5094c,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4d1cbf,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e88a2b2,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef985a0,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e97a0b3,User,george.martin@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8201bd,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e06904c,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea13ef4,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e64445e,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3a9c36,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8a5143,User,amelia.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9cea68,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea87a51,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163effdea3,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e55ca41,User,anika.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e81a953,User,yusuf.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8daf07,User,ava.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea482d6,User,ella.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6e2c4c,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e44c1a1,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e27c1da,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee6c9a8,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5464d9,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edb9478,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec0c404,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecba0a7,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e63ed06,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3bff52,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edbc89e,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edbe4e1,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e55bec7,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e362841,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4edb5b,User,anika.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e63f166,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0d5e7e,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e774d6f,User,kavya.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e77addc,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef1cd60,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e28c9c3,User,diya.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed78dea,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eec4388,User,ava.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec0921f,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5ec1ed,User,yusuf.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0e3ff6,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eee9864,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0ce26d,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef512b7,User,ethan.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eca3316,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef6f675,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3f3ab4,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e85e382,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea9a252,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e18b475,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e34ecd6,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8a4270,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed5d832,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8c3c04,User,ben.green@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e86b8b0,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8d711f,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e41d61c,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef8542e,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8258f2,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3a2fd0,User,diya.edwards@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9771b5,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e75f432,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e21e10b,User,ethan.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e232491,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecf5ccf,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e713a03,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e411d58,User,finn.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e16997d,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e41c95a,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eeea21d,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e76bb1b,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7aaae3,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e09cf64,User,ella.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb9493f,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e63ef6c,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec5b8d1,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec336e9,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e02c1e5,User,maya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebe5c48,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efcb00a,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eef20ac,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebf6a01,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed5dac7,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec686dd,User,kavya.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e13a138,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163efef246,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e26d543,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb36674,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed57122,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed50981,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5a7667,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea525ce,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3b3bc7,User,isla.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed1edd1,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee808b7,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea9fda2,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edfa0fc,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8c2d11,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef935fa,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e49117c,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6f101b,User,lucas.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec5b1a2,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed2711b,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5f12ab,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee0e5d0,User,thomas.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9390c6,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6a89f3,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed49dd6,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e337b05,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1cc83c,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e2e63f7,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebf8f9e,User,mohammed.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8b7890,User,daniel.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4b5f9a,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e95d008,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e515429,User,hannah.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee25b9f,User,yusuf.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e61179d,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4f3258,User,mia.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5e1004,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec8ca39,User,ella.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee7b85b,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e991496,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6629ef,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed8c7b4,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5f94d4,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecc7c9e,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef0b4a6,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e99c346,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e46d755,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6adae8,User,isla.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3619fe,User,ava.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eedf873,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7db7c7,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ebd966a,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec9ba24,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb9549d,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee0b5fc,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6a82b4,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea62140,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e38930a,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1e46b0,User,grace.hall@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6f404d,User,isla.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5f9f38,User,ella.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4c300c,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4b2a85,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1da51e,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4745d8,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e885049,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee2f90c,User,george.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec24d30,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e01450e,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e26ff64,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eede4c2,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5e7556,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4bba7a,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6e9a5d,User,fatima.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6dcf5f,User,thomas.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edce177,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9be7c7,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e32d71f,User,ava.walker@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec1f647,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1d01c3,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5d2a2d,User,olivia.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e346a0c,User,diya.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee8f249,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5d96f7,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e75d8a7,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e15d1d2,User,ben.green@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4c7672,User,ella.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e61353b,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb13a8a,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e939a7b,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8fe035,User,oscar.white2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec4a088,User,daniel.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edc6c0a,User,yusuf.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e34fe3c,User,amelia.wilson2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edc82b5,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e74eccf,User,daniel.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4d1abc,User,ethan.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e44565e,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eafa464,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1a58ed,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec417fa,User,finn.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed5c769,User,priya.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3c743a,User,finn.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6bd9b0,User,lily.williams@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ef6fe8e,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e99ff52,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5e4de0,User,olivia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed24098,User,mia.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb797fb,User,ella.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e297eb4,User,lucas.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0d8bd0,User,ella.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e24bdf5,User,ben.green@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee26756,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e34cf2b,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e432dd0,User,james.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5a10c6,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec00d8f,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed8bca3,User,thomas.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee19024,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e88568f,User,sophie.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e73da4f,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e9f3007,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4e851f,User,finn.clark@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e875b8b,User,aarav.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb36fdc,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e816c9e,User,jack.brown@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0ea03e,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8a32ec,User,hannah.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8f935c,User,olivia.shah@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e0c27c1,User,daniel.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e981400,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e3ae890,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e80b277,User,finn.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee5b6ea,User,aarav.clarke@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e315a4c,User,jack.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e34c05c,User,zara.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb4472e,User,jack.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163edc3022,User,george.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eedaac6,User,finn.thomas@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e595ae4,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e316fbc,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e552a28,User,ethan.jackson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e471595,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e5aec4a,User,ben.davies@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7b6bde,User,lily.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ecc2eeb,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e1975bb,User,arjun.taylor@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed68370,User,thomas.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ed9be49,User,amelia.roberts@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e7ae6a8,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e41768e,User,priya.white@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e58b5c0,User,ella.evans@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eadecae,User,harry.wood@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eb52ba4,User,anika.jones@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e43d677,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e8bd89b,User,anika.green2@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ee376d3,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e43bbe5,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ea0810b,User,sam.wilson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eec7ed3,User,aarav.harris@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e4b459c,User,oscar.lewis@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e96868e,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e406d7f,User,thomas.thompson@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e6affd6,User,emily.wright@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e95e7e3,User,ben.green@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e474782,User,harry.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163e09fa7c,User,jack.patel@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163ec75a0b,User,ethan.khan@bindex-demo.co.uk,,same-row
+ASSIGNED_TO,Device,00163eea76da,User,olivia.shah@bindex-demo.co.uk,,same-row
+RUNS,Device,00163e1b2f5f,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e5e01b9,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eadb7ea,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e270d46,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eb80ef8,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e72060f,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec4c9d5,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e235255,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e4d38f8,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e5f12c4,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e3bb1da,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e624370,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e94bca3,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e24cd17,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e65b710,Application,object-detection@2.1,,same-row
+RUNS,Device,00163efe6ae1,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e954d1d,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e23f3a0,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e36d23a,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e7513df,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e0a5c5d,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee0d246,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ee684ba,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ecb48f1,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ee7a0f0,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e5a1f6d,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e9d5bfd,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e46c9f0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e33787c,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ea58d81,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ee7de7f,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e77ae3b,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e9b0665,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e48d28c,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef902d7,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e52ed43,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e3d5f36,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ebffa7e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e21d2d3,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e5719b2,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e891e6a,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eca9bb0,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e390859,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e311a6f,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee64583,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e36dc13,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e573722,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e568c31,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e6c3f53,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e1e5c87,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e509162,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e7d9039,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e095794,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e47230d,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e9ec98c,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e243323,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e7cb230,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ecb6028,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e01bcbb,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e9990c4,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e7c695a,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e46d436,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163efec94e,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ef0d8ad,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eaa526a,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e2859d1,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ef41d34,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ee1c7e3,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e13d838,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e1ac1f4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e222841,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e26b7ed,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ec88a86,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e148199,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ed95b3f,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ebf9fa1,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eed2049,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eaec0a6,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e269ed7,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e87b4e3,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ecca6d1,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163eaed2e0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5f74f5,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e660358,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e35f4b6,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e755e8e,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eb8b707,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e28687a,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed0b5ad,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e284d22,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e961a33,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e3644fa,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e85de17,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e4d2834,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e558118,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ea96746,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e8c6d57,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ee31a91,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ece50f3,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ea46c57,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e853d80,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ed23784,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eee0bd9,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eec27cc,Application,person-detection@3.2,,same-row
+RUNS,Device,00163edb4eb8,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ed8794a,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e9174f1,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ea23cb2,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e0b5bdd,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e2ed386,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e86312f,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eff4c0a,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e20128c,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8f9b1f,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e301f47,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ef598e0,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ea63446,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e241ee1,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e0b6ae8,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ee18250,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163eadf137,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ef5995e,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e1ef597,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e13d250,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8f9beb,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e17bdef,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ec5eb01,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eacd214,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec0e0a9,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163edbae77,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e6dedd6,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e8873fd,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8e46ca,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ea97ebf,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e1bc0ea,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee0eaf5,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e989068,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ea5570c,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e7aa944,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e3ea9d7,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e85a12a,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ec4222b,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e02d6b4,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eef4bb4,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed93ba3,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e9e0ba9,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ecc11fa,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163edb9dcb,Application,person-detection@3.2,,same-row
+RUNS,Device,00163edc703a,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ebaeda9,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ebb4858,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec4e919,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e2bdbe9,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e18e08a,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e9a38c9,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e2f2507,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed4d7d8,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5562f9,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e327d78,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec5e788,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5630cc,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e01c542,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e3574ef,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ec81836,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163efc3ce4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e6d1bc1,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ec9f74b,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e91c8f4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e543ee1,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ecf25aa,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ecf0d49,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e10f4a1,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e6a73ef,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e18dce0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163efad1a0,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec2bbaa,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e434a3f,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed2b0b1,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e465aed,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e138382,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e0ef10b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163efe5b39,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e66c248,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e7d8bd7,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eaea876,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec3bfa5,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e47ffb2,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eacc139,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e916533,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e4fb2c3,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e6b7eaa,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e80c2cb,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e556f72,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e8edccc,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e744aa3,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e436867,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e392f16,Application,object-detection@2.1,,same-row
+RUNS,Device,00163efa2df6,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e35d5af,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ea17e26,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e9ed015,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eb3a479,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eed4f97,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e082457,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e0f2476,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e88fbec,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ec34461,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e5bce36,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e805bc1,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e776e1b,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e3134f9,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e78506d,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ef9066a,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e281d6b,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e6f9209,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ebf2e7f,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e1bfabd,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ee9a61e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e96a71a,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ea24bf0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ef55a09,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e0a2fd2,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e889a18,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e2632a8,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ec14821,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e703400,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e59d029,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ef5de24,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e3143bc,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e48e7af,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e186618,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ecc627e,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ecb69fb,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e2524b4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e438f97,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e014bbe,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e754067,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e3276eb,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e559f8c,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e3f31fb,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8a6ab0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ebe82e8,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed5094c,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e4d1cbf,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e88a2b2,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef985a0,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e97a0b3,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e8201bd,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e06904c,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ea13ef4,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e64445e,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e3a9c36,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e8a5143,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e9cea68,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ea87a51,Application,object-detection@2.1,,same-row
+RUNS,Device,00163effdea3,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e55ca41,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e81a953,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e8daf07,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ea482d6,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e6e2c4c,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e44c1a1,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e27c1da,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ee6c9a8,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e5464d9,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163edb9478,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec0c404,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ecba0a7,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e63ed06,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e3bff52,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163edbc89e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163edbe4e1,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e55bec7,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e362841,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e4edb5b,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e63f166,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e0d5e7e,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e774d6f,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e77addc,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e4ccc5d,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ef1cd60,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e28c9c3,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ed78dea,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eec4388,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ec0921f,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e5ec1ed,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e0e3ff6,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eee9864,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e0ce26d,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef512b7,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eca3316,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef6f675,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e3f3ab4,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e85e382,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ea9a252,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e18b475,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e34ecd6,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8a4270,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ed5d832,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8c3c04,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e86b8b0,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8d711f,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e41d61c,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ef8542e,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8258f2,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e3a2fd0,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e9771b5,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e75f432,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e21e10b,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e232491,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ecf5ccf,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e713a03,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e411d58,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e16997d,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e41c95a,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163eeea21d,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e76bb1b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e7aaae3,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e09cf64,Application,person-detection@3.2,,same-row
+RUNS,Device,00163eb9493f,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e63ef6c,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec5b8d1,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ec336e9,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e02c1e5,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ebe5c48,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163efcb00a,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eef20ac,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ebf6a01,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ed5dac7,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e3bba38,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ec686dd,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e13a138,Application,person-detection@3.2,,same-row
+RUNS,Device,00163efef246,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e26d543,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eb36674,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed57122,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ed50981,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e5a7667,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ea525ce,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e3b3bc7,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed1edd1,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee808b7,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ea9fda2,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163edfa0fc,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8c2d11,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef935fa,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e49117c,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e6f101b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ec5b1a2,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed2711b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5f12ab,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ee0e5d0,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e9390c6,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e6a89f3,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed49dd6,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e337b05,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e1cc83c,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e2e63f7,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ebf8f9e,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e8b7890,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e4b5f9a,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e95d008,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e515429,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ee25b9f,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e61179d,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e4f3258,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e5e1004,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ec8ca39,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ee7b85b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e991496,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e6629ef,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ed8c7b4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e5f94d4,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ecc7c9e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef0b4a6,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e99c346,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e46d755,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e6adae8,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e3619fe,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eedf873,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e7db7c7,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ebd966a,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ec9ba24,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eb9549d,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee0b5fc,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e6a82b4,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ea62140,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e38930a,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e1e46b0,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e6f404d,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5f9f38,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e4c300c,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e4b2a85,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e1da51e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e4745d8,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e885049,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ee2f90c,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec24d30,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e01450e,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e26ff64,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eede4c2,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e5e7556,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e4bba7a,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e6e9a5d,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e6dcf5f,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163edce177,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e9be7c7,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e32d71f,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec1f647,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e1d01c3,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e5d2a2d,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e346a0c,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee8f249,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e5d96f7,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e75d8a7,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e15d1d2,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e4c7672,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e61353b,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eb13a8a,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e939a7b,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8fe035,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ec4a088,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163edc6c0a,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e34fe3c,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163edc82b5,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e74eccf,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e4d1abc,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e44565e,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163eafa464,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e1a58ed,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ec417fa,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed5c769,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e3c743a,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e6bd9b0,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ef6fe8e,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e99ff52,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e5e4de0,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ed24098,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eb797fb,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e297eb4,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e8f12c8,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e0d8bd0,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e24bdf5,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ee26756,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e34cf2b,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e432dd0,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e5a10c6,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ec0f4db,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ec00d8f,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163ed8bca3,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ee19024,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e88568f,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e73da4f,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e9f3007,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e4e851f,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e875b8b,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eb36fdc,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e816c9e,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e0ea03e,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e8a32ec,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e8f935c,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e0c27c1,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e981400,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e3ae890,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e80b277,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163ee5b6ea,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e315a4c,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e34c05c,Application,object-detection@2.1,,same-row
+RUNS,Device,00163eb4472e,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163edc3022,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eedaac6,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e595ae4,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e60c444,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e316fbc,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e552a28,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e471595,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e5aec4a,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e7b6bde,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163ecc2eeb,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e1975bb,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e22b61d,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ed68370,Application,person-detection@3.2,,same-row
+RUNS,Device,00163ed9be49,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e7ae6a8,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e41768e,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e58b5c0,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eadecae,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163eb52ba4,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e43d677,Application,ppe-detection@1.0,,same-row
+RUNS,Device,00163e8bd89b,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ee376d3,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163e43bbe5,Application,object-detection@2.1,,same-row
+RUNS,Device,00163ea0810b,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eec7ed3,Application,crowd-density@2.0,,same-row
+RUNS,Device,00163e4b459c,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e96868e,Application,person-detection@3.2,,same-row
+RUNS,Device,00163e406d7f,Application,object-detection@2.1,,same-row
+RUNS,Device,00163e6affd6,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e95e7e3,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e474782,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163e09fa7c,Application,vehicle-detection@1.4,,same-row
+RUNS,Device,00163ec75a0b,Application,intrusion-detection@1.3,,same-row
+RUNS,Device,00163eea76da,Application,intrusion-detection@1.3,,same-row
+LOCATED_AT,Device,00163e1b2f5f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5e01b9,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eadb7ea,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e270d46,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eb80ef8,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e72060f,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec4c9d5,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e235255,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e4d38f8,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5f12c4,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e3bb1da,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e624370,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e94bca3,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e24cd17,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e65b710,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163efe6ae1,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e954d1d,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e23f3a0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e36d23a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e7513df,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0a5c5d,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ee0d246,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ee684ba,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ecb48f1,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee7a0f0,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5a1f6d,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9d5bfd,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e46c9f0,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e33787c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ea58d81,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ee7de7f,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e77ae3b,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e9b0665,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e48d28c,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ef902d7,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e52ed43,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e3d5f36,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ebffa7e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e21d2d3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e5719b2,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e891e6a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163eca9bb0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e390859,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e311a6f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee64583,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e36dc13,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e573722,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e568c31,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e6c3f53,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e1e5c87,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e509162,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e7d9039,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e095794,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e47230d,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9ec98c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e243323,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e7cb230,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ecb6028,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e01bcbb,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e9990c4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e7c695a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e46d436,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163efec94e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ef0d8ad,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eaa526a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e2859d1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ef41d34,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee1c7e3,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e13d838,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e1ac1f4,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e222841,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e26b7ed,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec88a86,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e148199,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed95b3f,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ebf9fa1,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eed2049,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163eaec0a6,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e269ed7,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e87b4e3,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ecca6d1,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163eaed2e0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5f74f5,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e660358,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e35f4b6,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e755e8e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eb8b707,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e28687a,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed0b5ad,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e284d22,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e961a33,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3644fa,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e85de17,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e4d2834,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e558118,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea96746,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8c6d57,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ee31a91,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ece50f3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea46c57,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e853d80,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed23784,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eee0bd9,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eec27cc,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163edb4eb8,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed8794a,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9174f1,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea23cb2,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0b5bdd,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e2ed386,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e86312f,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eff4c0a,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e20128c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e8f9b1f,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e301f47,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ef598e0,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ea63446,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e241ee1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e0b6ae8,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee18250,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eadf137,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ef5995e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e1ef597,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e13d250,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8f9beb,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e17bdef,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec5eb01,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eacd214,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec0e0a9,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163edbae77,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e6dedd6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e8873fd,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8e46ca,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ea97ebf,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e1bc0ea,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee0eaf5,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e989068,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ea5570c,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e7aa944,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3ea9d7,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e85a12a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ec4222b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e02d6b4,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eef4bb4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed93ba3,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e9e0ba9,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ecc11fa,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163edb9dcb,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163edc703a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ebaeda9,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ebb4858,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec4e919,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e2bdbe9,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e18e08a,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9a38c9,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e2f2507,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed4d7d8,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5562f9,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e327d78,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec5e788,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e5630cc,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e01c542,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e3574ef,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec81836,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163efc3ce4,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6d1bc1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec9f74b,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e91c8f4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e543ee1,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ecf25aa,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ecf0d49,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e10f4a1,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e6a73ef,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e18dce0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163efad1a0,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec2bbaa,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e434a3f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed2b0b1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e465aed,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e138382,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0ef10b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163efe5b39,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e66c248,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e7d8bd7,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eaea876,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ec3bfa5,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e47ffb2,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eacc139,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e916533,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e4fb2c3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e6b7eaa,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e80c2cb,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e556f72,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e8edccc,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e744aa3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e436867,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e392f16,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163efa2df6,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e35d5af,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea17e26,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e9ed015,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163eb3a479,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eed4f97,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e082457,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0f2476,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e88fbec,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec34461,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e5bce36,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e805bc1,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e776e1b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e3134f9,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e78506d,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ef9066a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e281d6b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e6f9209,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ebf2e7f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e1bfabd,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ee9a61e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e96a71a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea24bf0,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ef55a09,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e0a2fd2,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e889a18,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e2632a8,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec14821,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e703400,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e59d029,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ef5de24,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e3143bc,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e48e7af,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e186618,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ecc627e,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ecb69fb,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e2524b4,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e438f97,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e014bbe,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e754067,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e3276eb,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e559f8c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3f31fb,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8a6ab0,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ebe82e8,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed5094c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e4d1cbf,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e88a2b2,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ef985a0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e97a0b3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e8201bd,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e06904c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ea13ef4,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e64445e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3a9c36,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8a5143,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e9cea68,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ea87a51,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163effdea3,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e55ca41,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e81a953,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e8daf07,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ea482d6,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e6e2c4c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e44c1a1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e27c1da,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee6c9a8,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e5464d9,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163edb9478,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec0c404,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ecba0a7,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e63ed06,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e3bff52,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163edbc89e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163edbe4e1,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e55bec7,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e362841,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4edb5b,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e63f166,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0d5e7e,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e774d6f,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e77addc,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e4ccc5d,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ef1cd60,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e28c9c3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed78dea,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eec4388,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec0921f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5ec1ed,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e0e3ff6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eee9864,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e0ce26d,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ef512b7,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eca3316,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ef6f675,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e3f3ab4,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e85e382,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ea9a252,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e18b475,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e34ecd6,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e8a4270,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed5d832,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e8c3c04,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e86b8b0,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e8d711f,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e41d61c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ef8542e,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8258f2,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e3a2fd0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9771b5,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e75f432,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e21e10b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e232491,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ecf5ccf,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e713a03,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e411d58,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e16997d,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e41c95a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eeea21d,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e76bb1b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e7aaae3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e09cf64,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eb9493f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e63ef6c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ec5b8d1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec336e9,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e02c1e5,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ebe5c48,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163efcb00a,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eef20ac,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ebf6a01,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed5dac7,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e3bba38,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec686dd,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e13a138,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163efef246,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e26d543,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eb36674,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ed57122,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed50981,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5a7667,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ea525ce,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3b3bc7,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ed1edd1,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ee808b7,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ea9fda2,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163edfa0fc,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8c2d11,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ef935fa,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e49117c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e6f101b,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec5b1a2,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed2711b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5f12ab,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee0e5d0,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e9390c6,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6a89f3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed49dd6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e337b05,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e1cc83c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e2e63f7,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ebf8f9e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e8b7890,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e4b5f9a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e95d008,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e515429,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee25b9f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e61179d,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e4f3258,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5e1004,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec8ca39,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee7b85b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e991496,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e6629ef,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ed8c7b4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e5f94d4,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ecc7c9e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ef0b4a6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e99c346,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e46d755,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6adae8,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e3619fe,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eedf873,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e7db7c7,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ebd966a,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec9ba24,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eb9549d,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee0b5fc,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6a82b4,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ea62140,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e38930a,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e1e46b0,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6f404d,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5f9f38,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e4c300c,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e4b2a85,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e1da51e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4745d8,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e885049,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee2f90c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ec24d30,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e01450e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e26ff64,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eede4c2,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5e7556,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4bba7a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e6e9a5d,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e6dcf5f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163edce177,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e9be7c7,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e32d71f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec1f647,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e1d01c3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5d2a2d,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e346a0c,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ee8f249,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e5d96f7,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e75d8a7,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e15d1d2,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e4c7672,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e61353b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eb13a8a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e939a7b,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8fe035,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ec4a088,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163edc6c0a,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e34fe3c,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163edc82b5,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e74eccf,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4d1abc,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e44565e,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eafa464,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e1a58ed,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec417fa,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ed5c769,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e3c743a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6bd9b0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ef6fe8e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e99ff52,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e5e4de0,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed24098,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eb797fb,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e297eb4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8f12c8,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e0d8bd0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e24bdf5,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ee26756,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e34cf2b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e432dd0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e5a10c6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163ec0f4db,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ec00d8f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed8bca3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ee19024,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e88568f,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e73da4f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e9f3007,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4e851f,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e875b8b,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eb36fdc,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e816c9e,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e0ea03e,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e8a32ec,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e8f935c,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e0c27c1,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e981400,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e3ae890,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e80b277,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ee5b6ea,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e315a4c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e34c05c,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163eb4472e,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163edc3022,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eedaac6,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e595ae4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e60c444,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e316fbc,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e552a28,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e471595,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e5aec4a,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e7b6bde,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ecc2eeb,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e1975bb,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e22b61d,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163ed68370,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ed9be49,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e7ae6a8,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e41768e,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e58b5c0,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163eadecae,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eb52ba4,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e43d677,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e8bd89b,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ee376d3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e43bbe5,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163ea0810b,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163eec7ed3,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e4b459c,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e96868e,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e406d7f,Resource,site:NTG-01,,same-row
+LOCATED_AT,Device,00163e6affd6,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163e95e7e3,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163e474782,Resource,site:BHM-04,,same-row
+LOCATED_AT,Device,00163e09fa7c,Resource,site:LDN-02,,same-row
+LOCATED_AT,Device,00163ec75a0b,Resource,site:MAN-03,,same-row
+LOCATED_AT,Device,00163eea76da,Resource,site:BHM-04,,same-row
+MEMBER_OF,User,priya.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,priya.brown@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,lily.williams@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.williams@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,ruby.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ruby.wright@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,sara.johnson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,fatima.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.thompson@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,daniel.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,daniel.patel@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,thomas.robinson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.robinson@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,ruby.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,rohan.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.jones@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,aarav.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,aarav.evans@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,kavya.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.smith@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,aarav.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,aarav.harris@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,amelia.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.jackson@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,amelia.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.thomas@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,jack.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.shah@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,hannah.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,hannah.wood@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,lily.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.clark@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,amelia.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.wilson@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,jack.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.patel@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,grace.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,grace.hall@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,emily.johnson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,oscar.white@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,oscar.white@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,anika.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.clark@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,finn.robinson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.martin@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,mia.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.clarke@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,anika.green@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.clarke@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,olivia.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,emily.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.green@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ruby.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.jones@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.jones@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,finn.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.davies@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,sara.hughes@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sara.hughes@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,diya.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ava.walker@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ava.walker@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,emily.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sara.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lily.evans@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,olivia.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,olivia.shah@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,finn.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.clark@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,daniel.williams@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,daniel.williams@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,priya.williams@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,olivia.roberts@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,olivia.roberts@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,mia.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,noah.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.roberts@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.roberts@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,aarav.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,aarav.clarke@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,jack.patel2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,oscar.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,oscar.lewis@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,george.white@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.thomas@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,george.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.harris@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,sophie.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sophie.davies@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,ava.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,rohan.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,rohan.martin@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,zara.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.khan@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.khan@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,harry.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,hannah.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,hannah.lewis@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,emily.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,emily.wright@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,grace.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,maya.walker@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,emily.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.harris@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,zara.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,zara.wood@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,olivia.white@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.thomas@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,lily.evans2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sophie.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.roberts@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.roberts@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,isla.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.hall@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,thomas.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.taylor@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,ava.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ava.davies@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,maya.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,maya.brown@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,hannah.hughes@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,hannah.hughes@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,daniel.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.khan@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.martin@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,ben.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.davies@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,oscar.white2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,oscar.white2@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,emily.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,emily.thompson@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,finn.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,thomas.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.jackson@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,diya.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.martin@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,daniel.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,daniel.brown@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,harry.jones@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.khan2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,priya.white@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,priya.white@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,isla.roberts@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.roberts@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,jack.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.brown@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,ella.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.williams@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.williams@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,priya.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.thomas@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,james.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.patel@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,thomas.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.khan@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.khan@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,george.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.wood@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,ben.green@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.green@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,grace.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,maya.robinson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,harry.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sam.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sam.wilson@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,ben.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.shah@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,ella.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ella.davies@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,olivia.green@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,zara.walker@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,daniel.williams2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,james.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,james.clark@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,finn.roberts2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,finn.roberts2@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,amelia.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.lewis@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,harry.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,harry.patel@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,ruby.williams@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ava.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ava.wilson@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,priya.brown2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,priya.brown2@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,sara.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,priya.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,jack.wood@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,kavya.roberts@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,chloe.wood@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,sophie.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.roberts2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ella.robinson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,noah.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,leo.davies@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,harry.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,harry.wood@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,fatima.thompson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,fatima.thompson@bindex-demo.co.uk,Group,Site LDN-02 Operators,,via-ad-login
+MEMBER_OF,User,sophie.shah@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,noah.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,harry.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.wright@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.wright@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,ben.clark@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ben.clark@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,kavya.roberts2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mohammed.brown@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,mia.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,isla.wilson@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,lucas.harris@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,zara.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,zara.hall@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,mohammed.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sophie.white@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,sophie.white@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,isla.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,grace.smith@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,james.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.wilson2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,amelia.wilson2@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,sophie.thomas@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.lewis@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,yusuf.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,yusuf.wood@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,george.patel@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,george.patel@bindex-demo.co.uk,Group,Site BHM-04 Operators,,via-ad-login
+MEMBER_OF,User,ava.wright2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,kavya.wilson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.evans@bindex-demo.co.uk,Group,Security Team,,via-ad-login
+MEMBER_OF,User,zara.green@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,olivia.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,olivia.lewis@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,grace.hughes@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,grace.hughes@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,rohan.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ethan.taylor@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,yusuf.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,yusuf.edwards@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,ethan.shah2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.jackson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.jackson@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,zara.hall2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,hannah.clarke@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ella.martin@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ella.martin@bindex-demo.co.uk,Group,IT Platform,,via-ad-login
+MEMBER_OF,User,ella.evans@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,ella.evans@bindex-demo.co.uk,Group,Site NTG-01 Operators,,via-ad-login
+MEMBER_OF,User,daniel.lewis@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,daniel.lewis@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,diya.edwards@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,diya.edwards@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,arjun.taylor@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,arjun.taylor@bindex-demo.co.uk,Group,Camera Admins,,via-ad-login
+MEMBER_OF,User,chloe.hall@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.wood@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,lucas.wood@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,anika.green2@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,User,anika.green2@bindex-demo.co.uk,Group,Site MAN-03 Operators,,via-ad-login
+MEMBER_OF,User,aarav.johnson@bindex-demo.co.uk,Group,All Staff,,via-ad-login
+MEMBER_OF,Group,Camera Admins,Group,Security Team,,explicit-column
+MEMBER_OF,Group,Site NTG-01 Operators,Group,Operators,,explicit-column
+MEMBER_OF,Group,Site LDN-02 Operators,Group,Operators,,explicit-column
+MEMBER_OF,Group,Site MAN-03 Operators,Group,Operators,,explicit-column
+MEMBER_OF,Group,Site BHM-04 Operators,Group,Operators,,explicit-column
+GRANT,Group,Site NTG-01 Operators,Resource,site:NTG-01,configure,explicit-column
+GRANT,Group,Camera Admins,Resource,site:NTG-01,admin,explicit-column
+GRANT,Group,Security Team,Resource,site:NTG-01,view,explicit-column
+GRANT,Group,Site LDN-02 Operators,Resource,site:LDN-02,configure,explicit-column
+GRANT,Group,Camera Admins,Resource,site:LDN-02,admin,explicit-column
+GRANT,Group,Security Team,Resource,site:LDN-02,view,explicit-column
+GRANT,Group,Site MAN-03 Operators,Resource,site:MAN-03,configure,explicit-column
+GRANT,Group,Camera Admins,Resource,site:MAN-03,admin,explicit-column
+GRANT,Group,Security Team,Resource,site:MAN-03,view,explicit-column
+GRANT,Group,Site BHM-04 Operators,Resource,site:BHM-04,configure,explicit-column
+GRANT,Group,Camera Admins,Resource,site:BHM-04,admin,explicit-column
+GRANT,Group,Security Team,Resource,site:BHM-04,view,explicit-column
+GRANT,Group,IT Platform,Resource,site:*,deploy,explicit-column
+GRANT,User,daniel.williams2@bindex-demo.co.uk,Device,00163e8a32ec,configure,serial-lookup
+GRANT,User,ethan.jackson@bindex-demo.co.uk,Device,00163eec7ed3,view,serial-lookup
+GRANT,User,diya.clarke@bindex-demo.co.uk,Device,00163e9ec98c,view,serial-lookup
+GRANT,User,ethan.khan@bindex-demo.co.uk,Device,00163ee0e5d0,configure,serial-lookup
+GRANT,User,sara.johnson@bindex-demo.co.uk,Device,00163ee8f249,view,serial-lookup
+GRANT,User,jack.harris@bindex-demo.co.uk,Device,00163e8a32ec,view,serial-lookup
+GRANT,User,aarav.evans@bindex-demo.co.uk,Device,00163e6629ef,configure,serial-lookup
+GRANT,User,mia.edwards@bindex-demo.co.uk,Device,00163e6dedd6,view,serial-lookup
+GRANT,User,ella.davies@bindex-demo.co.uk,Device,00163e1b2f5f,view,serial-lookup
+GRANT,User,finn.thomas@bindex-demo.co.uk,Device,00163eee0bd9,configure,serial-lookup
+GRANT,User,priya.brown@bindex-demo.co.uk,Device,00163e2ed386,view,serial-lookup
+GRANT,User,thomas.wilson@bindex-demo.co.uk,Device,00163e77addc,view,serial-lookup
+GRANT,User,amelia.roberts@bindex-demo.co.uk,Device,00163ed24098,configure,serial-lookup
+GRANT,User,mia.edwards@bindex-demo.co.uk,Device,00163e87b4e3,view,serial-lookup
+GRANT,User,george.white@bindex-demo.co.uk,Device,00163e4b459c,view,serial-lookup
+GRANT,User,aarav.evans@bindex-demo.co.uk,Device,00163e0b6ae8,configure,serial-lookup
+GRANT,User,thomas.wilson@bindex-demo.co.uk,Device,00163e4745d8,view,serial-lookup
+GRANT,User,hannah.wood@bindex-demo.co.uk,Device,00163e41d61c,view,serial-lookup
+GRANT,User,ella.evans@bindex-demo.co.uk,Device,00163e13d250,configure,serial-lookup
+GRANT,User,ethan.jackson@bindex-demo.co.uk,Device,00163e46d755,view,serial-lookup
+GRANT,User,jack.wood@bindex-demo.co.uk,Device,00163e34c05c,view,serial-lookup
+GRANT,User,mia.edwards@bindex-demo.co.uk,Device,00163eafa464,configure,serial-lookup
+GRANT,User,priya.white@bindex-demo.co.uk,Device,00163ec4222b,view,serial-lookup
+GRANT,User,ava.wright2@bindex-demo.co.uk,Device,00163e315a4c,view,serial-lookup
+GRANT,User,diya.edwards@bindex-demo.co.uk,Device,00163e0a2fd2,configure,serial-lookup
+GRANT,User,hannah.wood@bindex-demo.co.uk,Device,00163e8f9beb,view,serial-lookup
+GRANT,User,amelia.wilson@bindex-demo.co.uk,Device,00163ec88a86,view,serial-lookup
+GRANT,User,finn.thomas@bindex-demo.co.uk,Device,00163ed57122,configure,serial-lookup
+GRANT,User,amelia.roberts@bindex-demo.co.uk,Device,00163e15d1d2,view,serial-lookup
+GRANT,User,jack.hall@bindex-demo.co.uk,Device,00163e8f12c8,view,serial-lookup
+GRANT,User,mia.patel@bindex-demo.co.uk,Device,00163e5f9f38,configure,serial-lookup
+GRANT,User,chloe.thomas@bindex-demo.co.uk,Device,00163ed57122,view,serial-lookup
+GRANT,User,ben.davies@bindex-demo.co.uk,Device,00163e46d436,view,serial-lookup
+GRANT,User,ben.davies@bindex-demo.co.uk,Device,00163e35f4b6,configure,serial-lookup
+GRANT,User,emily.wright@bindex-demo.co.uk,Device,00163ecc7c9e,view,serial-lookup
+GRANT,User,oscar.white2@bindex-demo.co.uk,Device,00163ecb69fb,view,serial-lookup
+GRANT,User,sara.johnson@bindex-demo.co.uk,Device,00163ed24098,configure,serial-lookup
+GRANT,User,finn.clark@bindex-demo.co.uk,Device,00163e297eb4,view,serial-lookup
+GRANT,User,daniel.lewis@bindex-demo.co.uk,Device,00163e0a5c5d,view,serial-lookup
+GRANT,User,diya.edwards@bindex-demo.co.uk,Device,00163e556f72,configure,serial-lookup
+GRANT,User,ethan.wood@bindex-demo.co.uk,Device,00163ed5094c,configure,serial-lookup
+GRANT,User,jack.davies@bindex-demo.co.uk,Device,00163ec4c9d5,configure,serial-lookup
+GRANT,User,oscar.white@bindex-demo.co.uk,Device,00163e18e08a,configure,serial-lookup
+GRANT,User,mia.clarke@bindex-demo.co.uk,Device,00163e7db7c7,configure,serial-lookup
