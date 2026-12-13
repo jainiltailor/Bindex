@@ -12,6 +12,22 @@ jobs:
   dotnet:
     name: .NET build and test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: bindex
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bindex"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      BINDEX_TEST_POSTGRES: Host=localhost;Port=5432;Database=postgres;Username=bindex;Password=ci-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

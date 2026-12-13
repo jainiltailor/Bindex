@@ -32,3 +32,8 @@ dotnet_naming_style.underscore_camel.required_prefix = _
 
 # Library code should not capture the synchronisation context.
 dotnet_diagnostic.CA2007.severity = none
+
+# EF Core migrations are generated code.
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

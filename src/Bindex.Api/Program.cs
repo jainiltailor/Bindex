@@ -1,14 +1,26 @@
 using System.Reflection;
 using Bindex.Api.Contracts;
+using Bindex.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
-builder.Services.AddHealthChecks();
+builder.Services.AddBindexData(
+    builder.Configuration.GetConnectionString("Bindex")
+        ?? throw new InvalidOperationException("Connection string 'Bindex' is missing."));
+builder.Services.AddHealthChecks().AddDbContextCheck<BindexDbContext>("database");
 
 var app = builder.Build();
+
+// Self-hosted installs apply database migrations on start-up (set Bindex:Database:MigrateOnStartup).
+if (app.Configuration.GetValue<bool>("Bindex:Database:MigrateOnStartup"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<BindexDbContext>().Database.MigrateAsync();
+}
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
@@ -23,7 +35,7 @@ var api = app.MapGroup("/api");
 // Liveness: the process is up. Runs no dependency checks.
 api.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 
-// Readiness: every registered dependency check (database, sources) passes.
+// Readiness: every registered dependency check (the database, later the sources) passes.
 api.MapHealthChecks("/health/ready");
 
 api.MapGet("/info", (IHostEnvironment environment) =>
