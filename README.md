@@ -23,11 +23,12 @@ src/
   Bindex.Api                        ASP.NET Core API (REST + OpenAPI)
   Bindex.Worker                     background sync scheduler and pipeline runner
   Bindex.Core                       canonical model, mapping and resolution logic
-  Bindex.Data                       canonical store (PostgreSQL)
+  Bindex.Data                       canonical store: EF Core + PostgreSQL, migrations, as-of graph queries
   Bindex.Connectors.Abstractions    the contract every source connector implements
 tests/
   Bindex.Core.Tests                 unit tests
   Bindex.Api.Tests                  in-memory API integration tests
+  Bindex.Data.Tests                 canonical store tests against a real PostgreSQL
   Bindex.DemoEstate.Tests           checks the demo data generator
 tools/
   Bindex.DemoEstate                 generates the synthetic demo estate
@@ -82,6 +83,22 @@ dotnet build Bindex.slnx       # build everything
 dotnet test Bindex.slnx        # run all tests
 cd web && npm run lint         # lint the front end
 ```
+
+Database tests need a PostgreSQL server and are skipped without one. To run them, point `BINDEX_TEST_POSTGRES` at a user that can create databases (Git Bash):
+
+```bash
+docker compose up -d postgres
+BINDEX_TEST_POSTGRES="Host=localhost;Username=bindex;Password=change-me;Database=postgres" dotnet test Bindex.slnx
+```
+
+Database schema changes are EF Core migrations in `src/Bindex.Data/Migrations`:
+
+```bash
+dotnet tool restore
+dotnet ef migrations add <Name> --project src/Bindex.Data --output-dir Migrations
+```
+
+The API applies pending migrations on start-up when `Bindex:Database:MigrateOnStartup` is `true` (the Docker stack sets it).
 
 - Package versions live in one place: `Directory.Packages.props`.
 - Shared build settings (target framework, nullable, warnings as errors) live in `Directory.Build.props`.

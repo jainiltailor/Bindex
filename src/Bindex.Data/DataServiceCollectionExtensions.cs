@@ -1,0 +1,25 @@
+using Bindex.Data.Queries;
+using Bindex.Data.Store;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Bindex.Data;
+
+public static class DataServiceCollectionExtensions
+{
+    /// <summary>Registers the canonical store against the given PostgreSQL connection string.</summary>
+    public static IServiceCollection AddBindexData(this IServiceCollection services, string connectionString)
+    {
+        services.AddDbContext<BindexDbContext>(options => options.UseBindexPostgres(connectionString));
+        services.AddScoped<GraphStore>();
+        services.AddScoped<GraphQueries>();
+        services.AddSingleton(TimeProvider.System);
+        return services;
+    }
+
+    /// <summary>The one place PostgreSQL options are set, shared by the app, migrations and tests.</summary>
+    public static DbContextOptionsBuilder UseBindexPostgres(this DbContextOptionsBuilder options, string connectionString) =>
+        options
+            .UseNpgsql(connectionString, npgsql => npgsql.MigrationsHistoryTable("__migrations"))
+            .UseSnakeCaseNamingConvention();
+}

@@ -1,12 +1,11 @@
 using System.Net;
 using System.Net.Http.Json;
 using Bindex.Api.Contracts;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Bindex.Api.Tests;
 
-public class ApiEndpointTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public class ApiEndpointTests(ApiFactory factory)
+    : IClassFixture<ApiFactory>
 {
     private readonly HttpClient _client = factory.CreateClient();
 
