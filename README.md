@@ -22,7 +22,7 @@ Most organisations already hold this data, but it sits in separate systems with 
 src/
   Bindex.Api                        ASP.NET Core API (REST + OpenAPI)
   Bindex.Worker                     background sync scheduler and pipeline runner
-  Bindex.Core                       canonical model, mapping and resolution logic
+  Bindex.Core                       canonical model, mapping files (YAML + JSON Schema), sandboxed expressions
   Bindex.Data                       canonical store: EF Core + PostgreSQL, migrations, as-of graph queries
   Bindex.Connectors.Abstractions    the contract every source connector implements, plus the column profiler
   Bindex.Connectors.SqlServer       read-only SQL Server connector (catalog discovery, keyset-paged snapshots)
@@ -75,6 +75,10 @@ cd web
 npm install
 npm run dev
 ```
+
+## Mapping files
+
+Each source is described by a YAML mapping file. See [docs/mapping.md](docs/mapping.md) and the demo mappings in `samples/demo-estate/mappings`.
 
 ## Demo data
 

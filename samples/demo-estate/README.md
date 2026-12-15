@@ -37,6 +37,10 @@ The answer key, keyed by canonical identity (user = lower-case email, device = l
 
 Matching accuracy and inferred-link precision are measured against these files.
 
+## Mappings
+
+`mappings/` holds one mapping file per source (`camera_ops.yaml`, `hr_export.yaml`, `access_control.yaml`). Applied to the demo data, the camera mapping reproduces every `ASSIGNED_TO`, `RUNS` and `LOCATED_AT` link in the ground truth exactly; users and devices in the access control system are reached through the `login` and `serial` match keys.
+
 ## Load the demo sources
 
 ```bash

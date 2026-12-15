@@ -4,4 +4,17 @@
     <RootNamespace>Bindex.Core</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Mapping\mapping.schema.json" LogicalName="Bindex.Core.Mapping.mapping.schema.json" />
+  </ItemGroup>
+
 </Project>

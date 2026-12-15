@@ -1,0 +1,46 @@
+# Access control (PostgreSQL) -> Groups, memberships and grants.
+# People appear here only by directory login, so they are matched through the 'login' key from HR.
+version: 1
+source: access_control
+
+entities:
+  - type: Group
+    from: ac.groups
+    key: group_name
+    display_name: group_name
+
+relationships:
+  - type: MEMBER_OF
+    from_object: ac.group_members
+    from: { type: User, match: { login: norm_login(member_login) } }
+    to: { type: Group, key: group_name }
+
+  - type: MEMBER_OF                         # nested groups
+    from_object: ac.groups
+    from: { type: Group, key: group_name }
+    to: { type: Group, key: parent_group_name }
+
+grants:
+  - from_object: ac.grants
+    where: principal_type == 'group' && resource_type == 'site'
+    principal: { type: Group, key: principal_ref }
+    privilege: privilege
+    resource: { type: Resource, key: "concat('site:', resource_ref)" }
+
+  - from_object: ac.grants
+    where: principal_type == 'group' && resource_type == 'camera'
+    principal: { type: Group, key: principal_ref }
+    privilege: privilege
+    resource: { type: Device, match: { serial: upper(resource_ref) } }
+
+  - from_object: ac.grants
+    where: principal_type == 'user' && resource_type == 'site'
+    principal: { type: User, match: { login: norm_login(principal_ref) } }
+    privilege: privilege
+    resource: { type: Resource, key: "concat('site:', resource_ref)" }
+
+  - from_object: ac.grants
+    where: principal_type == 'user' && resource_type == 'camera'
+    principal: { type: User, match: { login: norm_login(principal_ref) } }
+    privilege: privilege
+    resource: { type: Device, match: { serial: upper(resource_ref) } }

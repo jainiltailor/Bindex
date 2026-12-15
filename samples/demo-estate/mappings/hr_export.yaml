@@ -1,0 +1,18 @@
+# HR export (CSV) -> Users. The only source that holds both a person's email and their directory login.
+version: 1
+source: hr_export
+
+entities:
+  - type: User
+    from: hr_export
+    key: norm_email(work_email)
+    match:
+      login: norm_login(ad_login)
+      employee_id: employee_id
+    display_name: first_name + ' ' + last_name
+    status: status
+    attributes:
+      department: department
+      manager_id: manager_id
+      start_date: start_date
+      leave_date: leave_date

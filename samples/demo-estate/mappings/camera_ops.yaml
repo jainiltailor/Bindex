@@ -1,0 +1,50 @@
+# Camera operations (SQL Server) -> Devices, detection models (Applications) and sites.
+version: 1
+source: camera_ops
+
+entities:
+  - type: Device
+    from: cam.Cameras
+    key: norm_mac(MacAddr)                 # the MAC is the only reliable device identity
+    match:
+      serial: upper(trim(CameraSerial))    # serials have typos, so they are a match key, not the identity
+    display_name: Name
+    status: "IsActive ? 'active' : 'retired'"
+    attributes:
+      site: SiteCode
+      ip_address: IpAddr
+      camera_id: to_text(CameraId)
+
+  - type: Application
+    from: cam.Cameras
+    key: concat(ModelName, '@', ModelVer)
+    display_name: ModelName + ' ' + ModelVer
+    attributes:
+      kind: "'model'"
+      name: ModelName
+      version: ModelVer
+
+  - type: Resource
+    from: cam.Cameras
+    key: concat('site:', SiteCode)
+    display_name: "'Site ' + SiteCode"
+    attributes:
+      kind: "'site'"
+
+relationships:
+  - type: RUNS
+    from_object: cam.Cameras
+    from: { type: Device, key: norm_mac(MacAddr) }
+    to: { type: Application, key: "concat(ModelName, '@', ModelVer)" }
+    properties:
+      deployed_on: norm_date(ModelDeployedOn)
+
+  - type: ASSIGNED_TO
+    from_object: cam.Cameras
+    from: { type: Device, key: norm_mac(MacAddr) }
+    to: { type: User, key: norm_email(OperatorEmail) }   # rows without an operator produce no link
+
+  - type: LOCATED_AT
+    from_object: cam.Cameras
+    from: { type: Device, key: norm_mac(MacAddr) }
+    to: { type: Resource, key: "concat('site:', SiteCode)" }
