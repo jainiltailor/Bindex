@@ -25,10 +25,12 @@ src/
   Bindex.Core                       canonical model, mapping and resolution logic
   Bindex.Data                       canonical store: EF Core + PostgreSQL, migrations, as-of graph queries
   Bindex.Connectors.Abstractions    the contract every source connector implements
+  Bindex.Connectors.SqlServer       read-only SQL Server connector (catalog discovery, keyset-paged snapshots)
 tests/
   Bindex.Core.Tests                 unit tests
   Bindex.Api.Tests                  in-memory API integration tests
   Bindex.Data.Tests                 canonical store tests against a real PostgreSQL
+  Bindex.Connectors.Tests           connector tests (SQL Server ones need a real server)
   Bindex.DemoEstate.Tests           checks the demo data generator
 tools/
   Bindex.DemoEstate                 generates the synthetic demo estate
@@ -89,6 +91,12 @@ Database tests need a PostgreSQL server and are skipped without one. To run them
 ```bash
 docker compose up -d postgres
 BINDEX_TEST_POSTGRES="Host=localhost;Username=bindex;Password=change-me;Database=postgres" dotnet test Bindex.slnx
+```
+
+SQL Server connector tests work the same way with `BINDEX_TEST_SQLSERVER` (for example, the demo SQL Server from `docker compose --profile demo up -d`):
+
+```bash
+BINDEX_TEST_SQLSERVER="Server=localhost,1433;User Id=sa;Password=Demo-Passw0rd!;TrustServerCertificate=true" dotnet test Bindex.slnx
 ```
 
 Database schema changes are EF Core migrations in `src/Bindex.Data/Migrations`:
