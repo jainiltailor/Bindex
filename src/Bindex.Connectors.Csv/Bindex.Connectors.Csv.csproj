@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Bindex.Connectors.Csv</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

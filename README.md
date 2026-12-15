@@ -24,8 +24,10 @@ src/
   Bindex.Worker                     background sync scheduler and pipeline runner
   Bindex.Core                       canonical model, mapping and resolution logic
   Bindex.Data                       canonical store: EF Core + PostgreSQL, migrations, as-of graph queries
-  Bindex.Connectors.Abstractions    the contract every source connector implements
+  Bindex.Connectors.Abstractions    the contract every source connector implements, plus the column profiler
   Bindex.Connectors.SqlServer       read-only SQL Server connector (catalog discovery, keyset-paged snapshots)
+  Bindex.Connectors.Postgres        read-only PostgreSQL connector (read-only sessions, keyset-paged snapshots)
+  Bindex.Connectors.Csv             CSV export connector (RFC 4180 reader, type inference)
 tests/
   Bindex.Core.Tests                 unit tests
   Bindex.Api.Tests                  in-memory API integration tests
