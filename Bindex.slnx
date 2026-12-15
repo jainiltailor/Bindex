@@ -2,6 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/Bindex.Api/Bindex.Api.csproj" />
     <Project Path="src/Bindex.Connectors.Abstractions/Bindex.Connectors.Abstractions.csproj" />
+    <Project Path="src/Bindex.Connectors.Csv/Bindex.Connectors.Csv.csproj" />
+    <Project Path="src/Bindex.Connectors.Postgres/Bindex.Connectors.Postgres.csproj" />
     <Project Path="src/Bindex.Connectors.SqlServer/Bindex.Connectors.SqlServer.csproj" />
     <Project Path="src/Bindex.Core/Bindex.Core.csproj" />
     <Project Path="src/Bindex.Data/Bindex.Data.csproj" />
