@@ -2,12 +2,14 @@
   <Folder Name="/src/">
     <Project Path="src/Bindex.Api/Bindex.Api.csproj" />
     <Project Path="src/Bindex.Connectors.Abstractions/Bindex.Connectors.Abstractions.csproj" />
+    <Project Path="src/Bindex.Connectors.SqlServer/Bindex.Connectors.SqlServer.csproj" />
     <Project Path="src/Bindex.Core/Bindex.Core.csproj" />
     <Project Path="src/Bindex.Data/Bindex.Data.csproj" />
     <Project Path="src/Bindex.Worker/Bindex.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Bindex.Api.Tests/Bindex.Api.Tests.csproj" />
+    <Project Path="tests/Bindex.Connectors.Tests/Bindex.Connectors.Tests.csproj" />
     <Project Path="tests/Bindex.Core.Tests/Bindex.Core.Tests.csproj" />
     <Project Path="tests/Bindex.Data.Tests/Bindex.Data.Tests.csproj" />
     <Project Path="tests/Bindex.DemoEstate.Tests/Bindex.DemoEstate.Tests.csproj" />
