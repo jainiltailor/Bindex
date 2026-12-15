@@ -18,6 +18,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Bindex.Core\Bindex.Core.csproj" />
+    <ProjectReference Include="..\..\src\Bindex.Connectors.Csv\Bindex.Connectors.Csv.csproj" />
+    <ProjectReference Include="..\..\tools\Bindex.DemoEstate\Bindex.DemoEstate.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\samples\demo-estate\mappings\*.yaml" LinkBase="TestData\mappings" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\samples\demo-estate\data\hr_export.csv" Link="TestData\hr_export.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

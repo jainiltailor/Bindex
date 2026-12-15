@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bindex.local/schemas/mapping.schema.json",
+  "title": "Bindex source mapping",
+  "type": "object",
+  "required": ["source"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "enum": [1, "1"] },
+    "source": { "type": "string", "minLength": 1 },
+    "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
+    "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } },
+    "grants": { "type": "array", "items": { "$ref": "#/$defs/grant" } }
+  },
+  "$defs": {
+    "entityType": { "enum": ["User", "Device", "Application", "Group", "Resource"] },
+    "expression": { "type": "string", "minLength": 1 },
+    "expressionMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/expression" }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["type", "from", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/entityType" },
+        "from": { "type": "string", "minLength": 1 },
+        "key": { "$ref": "#/$defs/expression" },
+        "match": { "$ref": "#/$defs/expressionMap" },
+        "display_name": { "$ref": "#/$defs/expression" },
+        "status": { "$ref": "#/$defs/expression" },
+        "attributes": { "$ref": "#/$defs/expressionMap" },
+        "where": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/entityType" },
+        "key": { "$ref": "#/$defs/expression" },
+        "match": {
+          "$ref": "#/$defs/expressionMap",
+          "minProperties": 1,
+          "maxProperties": 1
+        }
+      },
+      "oneOf": [
+        { "required": ["key"], "not": { "required": ["match"] } },
+        { "required": ["match"], "not": { "required": ["key"] } }
+      ]
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["type", "from_object", "from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "pattern": "^[A-Z][A-Z_]*$" },
+        "from_object": { "type": "string", "minLength": 1 },
+        "from": { "$ref": "#/$defs/endpoint" },
+        "to": { "$ref": "#/$defs/endpoint" },
+        "properties": { "$ref": "#/$defs/expressionMap" },
+        "where": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "required": ["from_object", "principal", "privilege", "resource"],
+      "additionalProperties": false,
+      "properties": {
+        "from_object": { "type": "string", "minLength": 1 },
+        "principal": { "$ref": "#/$defs/endpoint" },
+        "privilege": { "$ref": "#/$defs/expression" },
+        "resource": { "$ref": "#/$defs/endpoint" },
+        "scope": { "$ref": "#/$defs/expression" },
+        "where": { "$ref": "#/$defs/expression" }
+      }
+    }
+  }
+}
