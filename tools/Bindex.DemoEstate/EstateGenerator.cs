@@ -284,8 +284,15 @@ public sealed class EstateGenerator(GeneratorOptions options)
 
     private Day2Changes GenerateDay2(List<CameraRow> cameras, List<Person> people)
     {
-        var upgrades = cameras
-            .Take(options.CameraCount)
+        // Day-2 changes only touch cameras with a single, unambiguous registration, so each change
+        // has exactly one expected outcome in the ground truth.
+        var shared = cameras.GroupBy(c => c.Mac).Where(g => g.Count() > 1).SelectMany(g => g)
+            .Concat(cameras.GroupBy(c => c.Serial).Where(g => g.Count() > 1).SelectMany(g => g))
+            .Select(c => c.CameraId)
+            .ToHashSet();
+        var simple = cameras.Take(options.CameraCount).Where(c => !shared.Contains(c.CameraId)).ToList();
+
+        var upgrades = simple
             .Where(c => c.IsActive && Upgrades.ContainsKey(c.Model.Name))
             .Where((_, index) => index % 9 == 0)
             .Take(25)
@@ -293,8 +300,7 @@ public sealed class EstateGenerator(GeneratorOptions options)
             .ToList();
 
         var upgraded = upgrades.Select(u => u.CameraId).ToHashSet();
-        var deleted = cameras
-            .Take(options.CameraCount)
+        var deleted = simple
             .Where(c => !upgraded.Contains(c.CameraId))
             .Where((_, index) => index % 83 == 41)
             .Take(5)

@@ -6,4 +6,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
+  </ItemGroup>
+
 </Project>

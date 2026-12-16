@@ -27,6 +27,9 @@ public sealed class CanonicalEntity
     public DateTimeOffset LastSeen { get; set; }
     public DateTimeOffset? RemovedAt { get; set; }
 
+    /// <summary>Consecutive syncs this entity was missing from. It is removed once this reaches the configured limit.</summary>
+    public int MissedSyncs { get; set; }
+
     public List<EntityVersion> Versions { get; } = [];
 }
 
