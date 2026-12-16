@@ -59,7 +59,8 @@ public class MappingEngineTests
         var output = await MappingEngine.ApplyAllAsync(DemoFiles.Load("access_control.yaml"), DemoFiles.AsAsync(DemoFiles.AccessControlRows()));
 
         Assert.Empty(output.Issues);
-        Assert.Equal(9, output.Entities.Count);
+        Assert.Equal(9, output.Entities.Count(e => e.Type == EntityType.Group));
+        Assert.Equal(5, output.Entities.Where(e => e.Type == EntityType.Resource).Select(e => e.Key).Distinct().Count());
         Assert.Equal(DemoFiles.Estate.Grants.Count, output.Grants.Count);
         Assert.Equal(301 + 5, output.Relationships.Count); // memberships + nested groups (top-level groups have no parent)
 
