@@ -9,6 +9,14 @@ entities:
     key: group_name
     display_name: group_name
 
+  - type: Resource                          # sites named in grants; '*' means every site
+    from: ac.grants
+    where: resource_type == 'site'
+    key: concat('site:', resource_ref)
+    display_name: "resource_ref == '*' ? 'All sites' : 'Site ' + resource_ref"
+    attributes:
+      kind: "'site'"
+
 relationships:
   - type: MEMBER_OF
     from_object: ac.group_members
