@@ -23,7 +23,7 @@ src/
   Bindex.Api                        ASP.NET Core API (REST + OpenAPI)
   Bindex.Worker                     background sync scheduler and pipeline runner
   Bindex.Core                       canonical model, mapping files, sandboxed expressions, identity and link resolution
-  Bindex.Data                       canonical store: EF Core + PostgreSQL, migrations, as-of graph queries
+  Bindex.Data                       canonical store, as-of graph queries, sync applier, hash-chained audit log
   Bindex.Connectors.Abstractions    the contract every source connector implements, plus the column profiler
   Bindex.Connectors.SqlServer       read-only SQL Server connector (catalog discovery, keyset-paged snapshots)
   Bindex.Connectors.Postgres        read-only PostgreSQL connector (read-only sessions, keyset-paged snapshots)
@@ -83,6 +83,10 @@ Each source is described by a YAML mapping file. See [docs/mapping.md](docs/mapp
 ## Identity and link resolution
 
 How records from different sources become one entity, and how links are resolved without guessing: [docs/resolution.md](docs/resolution.md).
+
+## Sync and audit log
+
+How each sync is applied as versions, and how the audit log detects tampering: [docs/sync-and-audit.md](docs/sync-and-audit.md).
 
 ## Demo data
 
