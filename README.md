@@ -6,7 +6,9 @@ Bindex is a self-hosted platform that connects to an organisation's existing dat
 
 Most organisations already hold this data, but it sits in separate systems with different schemas and no binding tables between them. Bindex maps those sources onto a small canonical model, resolves identities across them, explains every relationship it infers, and records every change it sees.
 
-> **Status:** early development (v0.1.0). The repository contains the project skeleton (API, background worker, web app, local stack, CI) and a synthetic demo estate with ground truth.
+> **Status:** early development (v0.1.0). Working end to end on the demo estate: connectors, mapping, identity resolution, temporal store, sync with a hash-chained audit log, API and web app.
+
+![A person in Bindex: their devices, groups, access and timeline](docs/images/entity-view.png)
 
 ## How it works
 
@@ -55,7 +57,7 @@ docker compose up --build
 
 | Service | URL |
 | --- | --- |
-| Web app | http://localhost:8080 |
+| Web app | http://localhost:8080 (press **Load demo: day 1**) |
 | API | http://localhost:5080/api/info (endpoints: [docs/api.md](docs/api.md)) |
 | PostgreSQL | localhost:5432 (user `bindex`) |
 
