@@ -59,6 +59,25 @@ public sealed class GraphQueries(BindexDbContext db)
             .Select(e => (Guid?)e.Id)
             .SingleOrDefaultAsync(ct);
 
+    /// <summary>Finds current entities whose name or key contains the text (case-insensitive), optionally of one type.</summary>
+    public async Task<IReadOnlyList<EntitySnapshot>> SearchAsync(
+        string? text, EntityType? type = null, int limit = 50, CancellationToken ct = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(limit, 1);
+        var pattern = $"%{EscapeLike(text?.Trim() ?? string.Empty)}%";
+
+        return await db.EntityVersions.AsNoTracking()
+            .Where(v => v.ValidTo == null)
+            .Join(db.Entities, v => v.EntityId, e => e.Id, (v, e) => new { v, e })
+            .Where(x => type == null || x.e.Type == type)
+            .Where(x => EF.Functions.ILike(x.v.DisplayName, pattern, "\\") || EF.Functions.ILike(x.e.CanonicalKey, pattern, "\\"))
+            .OrderBy(x => x.v.DisplayName)
+            .ThenBy(x => x.e.Id)
+            .Take(limit)
+            .Select(x => new EntitySnapshot(x.e.Id, x.e.Type, x.e.CanonicalKey, x.v.DisplayName, x.v.Status, x.v.Attributes, x.v.ValidFrom, x.v.ValidTo))
+            .ToListAsync(ct);
+    }
+
     public async Task<EntitySnapshot?> GetEntityAsync(Guid entityId, DateTimeOffset? asOf = null, CancellationToken ct = default)
     {
         var list = await GetEntitiesAsync([entityId], asOf, ct);
@@ -150,6 +169,9 @@ public sealed class GraphQueries(BindexDbContext db)
         var nodes = await GetEntitiesAsync(visited, asOf, ct);
         return new Neighbourhood(focalEntityId, nodes, [.. edges.Values], truncated);
     }
+
+    private static string EscapeLike(string text) =>
+        text.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("%", "\\%", StringComparison.Ordinal).Replace("_", "\\_", StringComparison.Ordinal);
 
     private static Expression<Func<EntityVersion, bool>> VersionValidAt(DateTimeOffset? asOf) =>
         asOf is null

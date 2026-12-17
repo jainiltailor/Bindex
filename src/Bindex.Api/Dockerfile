@@ -3,6 +3,8 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY src/ src/
+COPY tools/ tools/
+COPY samples/demo-estate/mappings/ samples/demo-estate/mappings/
 RUN dotnet restore src/Bindex.Api/Bindex.Api.csproj
 RUN dotnet publish src/Bindex.Api/Bindex.Api.csproj -c Release -o /app --no-restore
 

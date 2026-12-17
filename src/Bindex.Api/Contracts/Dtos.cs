@@ -1,0 +1,74 @@
+using System.Text.Json;
+using Bindex.Core.Model;
+using Bindex.Data.Queries;
+
+namespace Bindex.Api.Contracts;
+
+public sealed record EntityDto(
+    Guid Id,
+    EntityType Type,
+    string Key,
+    string DisplayName,
+    string? Status,
+    JsonElement Attributes,
+    DateTimeOffset ValidFrom,
+    DateTimeOffset? ValidTo)
+{
+    public static EntityDto Of(EntitySnapshot s) =>
+        new(s.Id, s.Type, s.CanonicalKey, s.DisplayName, s.Status, Json.Parse(s.Attributes) ?? default, s.ValidFrom, s.ValidTo);
+}
+
+public sealed record EdgeDto(
+    Guid Id,
+    string Type,
+    Guid From,
+    Guid To,
+    LinkDerivation Derivation,
+    double Confidence,
+    DateTimeOffset ValidFrom,
+    DateTimeOffset? ValidTo)
+{
+    public static EdgeDto Of(EdgeSnapshot e) => new(e.Id, e.Type, e.FromEntityId, e.ToEntityId, e.Derivation, e.Confidence, e.ValidFrom, e.ValidTo);
+}
+
+public sealed record GraphDto(Guid Focal, IReadOnlyList<EntityDto> Nodes, IReadOnlyList<EdgeDto> Edges, bool Truncated);
+
+public sealed record GrantDto(
+    Guid Id,
+    EntityDto? Principal,
+    string Privilege,
+    EntityDto? Resource,
+    LinkDerivation Derivation,
+    double Confidence,
+    DateTimeOffset ValidFrom,
+    DateTimeOffset? ValidTo);
+
+public sealed record AuditEntryDto(
+    long Id,
+    DateTimeOffset OccurredAt,
+    DateTimeOffset ObservedAt,
+    AuditChannel Channel,
+    string EventType,
+    SubjectKind SubjectKind,
+    Guid SubjectId,
+    JsonElement? Before,
+    JsonElement? After,
+    string? Actor)
+{
+    public static AuditEntryDto Of(AuditEntry e) =>
+        new(e.Id, e.OccurredAt, e.ObservedAt, e.Channel, e.EventType, e.SubjectKind, e.SubjectId, Json.Parse(e.Before), Json.Parse(e.After), e.Actor);
+}
+
+internal static class Json
+{
+    public static JsonElement? Parse(string? json)
+    {
+        if (json is null)
+        {
+            return null;
+        }
+
+        using var document = JsonDocument.Parse(json);
+        return document.RootElement.Clone();
+    }
+}

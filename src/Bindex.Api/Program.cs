@@ -1,5 +1,8 @@
 using System.Reflection;
+using System.Text.Json.Serialization;
 using Bindex.Api.Contracts;
+using Bindex.Api.Demo;
+using Bindex.Api.Endpoints;
 using Bindex.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +10,8 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddBindexData(
     builder.Configuration.GetConnectionString("Bindex")
@@ -41,6 +46,14 @@ api.MapHealthChecks("/health/ready");
 api.MapGet("/info", (IHostEnvironment environment) =>
         new ApiInfo("Bindex", ApiVersion.Current, environment.EnvironmentName))
     .WithName("GetInfo");
+
+api.MapEntityEndpoints();
+api.MapAuditEndpoints();
+
+if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
+{
+    api.MapDemoEndpoints();
+}
 
 await app.RunAsync();
 
