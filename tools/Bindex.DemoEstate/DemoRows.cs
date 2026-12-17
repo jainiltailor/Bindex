@@ -77,6 +77,36 @@ public static class DemoRows
         }
     }
 
+    /// <summary>Rows of the HR export (object "hr_export", keyed by employee_id), as the CSV connector returns them.</summary>
+    public static IEnumerable<SourceRow> HrExport(Estate estate, bool day2 = false)
+    {
+        ArgumentNullException.ThrowIfNull(estate);
+        var csv = Writers.HrExportCsv(estate, day2);
+        var lines = csv.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        var header = lines[0].Split(',');
+        foreach (var line in lines.Skip(1))
+        {
+            var fields = line.Split(',');
+            var values = new Dictionary<string, object?>(StringComparer.Ordinal);
+            for (var i = 0; i < header.Length; i++)
+            {
+                values[header[i]] = fields[i].Length == 0 ? null : fields[i];
+            }
+
+            yield return new SourceRow(new SourceObjectRef(null, "hr_export"),
+                new Dictionary<string, object?> { ["employee_id"] = values["employee_id"] }, values);
+        }
+    }
+
+    /// <summary>The text of one demo mapping file: camera_ops.yaml, hr_export.yaml or access_control.yaml.</summary>
+    public static string MappingYaml(string fileName)
+    {
+        using var stream = typeof(DemoRows).Assembly.GetManifestResourceStream($"Bindex.DemoEstate.Mappings.{fileName}")
+            ?? throw new ArgumentException($"No demo mapping named '{fileName}'.", nameof(fileName));
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
     public static async IAsyncEnumerable<SourceRow> AsAsync(IEnumerable<SourceRow> rows)
     {
         ArgumentNullException.ThrowIfNull(rows);

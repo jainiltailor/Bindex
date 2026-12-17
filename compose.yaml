@@ -26,6 +26,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: ${BINDEX_ENVIRONMENT:-Production}
       Bindex__Database__MigrateOnStartup: "true"
+      Bindex__Demo__Enabled: ${BINDEX_DEMO_ENABLED:-true}
       ConnectionStrings__Bindex: Host=postgres;Port=5432;Database=bindex;Username=bindex;Password=${POSTGRES_PASSWORD:-change-me}
     depends_on:
       postgres:

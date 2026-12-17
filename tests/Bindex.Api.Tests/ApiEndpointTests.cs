@@ -37,6 +37,14 @@ public class ApiEndpointTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task DemoEndpointIsOffByDefault()
+    {
+        var response = await _client.PostAsync(new Uri("/api/demo/sync", UriKind.Relative), null);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
     public async Task UnknownRouteReturnsNotFound()
     {
         var response = await _client.GetAsync(new Uri("/api/does-not-exist", UriKind.Relative));

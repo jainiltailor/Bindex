@@ -13,6 +13,7 @@ public static class DataServiceCollectionExtensions
         services.AddDbContext<BindexDbContext>(options => options.UseBindexPostgres(connectionString));
         services.AddScoped<GraphStore>();
         services.AddScoped<GraphQueries>();
+        services.AddScoped<AuditQueries>();
         services.AddScoped<Sync.AuditLog>();
         services.AddScoped<Sync.SnapshotApplier>();
         services.AddSingleton(TimeProvider.System);

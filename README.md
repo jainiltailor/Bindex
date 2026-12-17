@@ -56,8 +56,15 @@ docker compose up --build
 | Service | URL |
 | --- | --- |
 | Web app | http://localhost:8080 |
-| API | http://localhost:5080/api/info |
+| API | http://localhost:5080/api/info (endpoints: [docs/api.md](docs/api.md)) |
 | PostgreSQL | localhost:5432 (user `bindex`) |
+
+Load the demo estate into the running stack:
+
+```bash
+curl -X POST "http://localhost:5080/api/demo/sync?day=1"
+curl -X POST "http://localhost:5080/api/demo/sync?day=2"   # optional: the next day's changes
+```
 
 ### Option B: run from source
 

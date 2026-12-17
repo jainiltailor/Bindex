@@ -10,4 +10,8 @@
     <ProjectReference Include="..\..\src\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\samples\demo-estate\mappings\*.yaml" LogicalName="Bindex.DemoEstate.Mappings.%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>
