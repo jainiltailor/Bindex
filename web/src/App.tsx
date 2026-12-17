@@ -1,59 +1,55 @@
 import { useEffect, useState } from 'react'
+import { api, type ApiInfo } from './api/client'
+import { EntityView } from './components/EntityView'
+import { HomeView } from './components/HomeView'
+import { SearchPanel } from './components/SearchPanel'
 
-type ApiInfo = {
-  name: string
-  version: string
-  environment: string
+// The selected entity lives in the URL hash (#/entity/<id>), so views can be bookmarked and shared.
+function readHash(): string | null {
+  const match = /^#\/entity\/([0-9a-f-]{36})$/i.exec(window.location.hash)
+  return match ? match[1] : null
 }
 
-type ApiState =
-  | { kind: 'loading' }
-  | { kind: 'ok'; info: ApiInfo }
-  | { kind: 'error'; message: string }
-
 function App() {
-  const [api, setApi] = useState<ApiState>({ kind: 'loading' })
+  const [selected, setSelected] = useState<string | null>(readHash)
+  const [info, setInfo] = useState<ApiInfo | null>(null)
+  const [apiDown, setApiDown] = useState(false)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    fetch('/api/info', { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error(`API answered ${response.status}`)
-        }
-        const info = (await response.json()) as ApiInfo
-        setApi({ kind: 'ok', info })
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return
-        const message = error instanceof Error ? error.message : 'Unknown error'
-        setApi({ kind: 'error', message })
-      })
-
-    return () => controller.abort()
+    api.info().then(setInfo).catch(() => setApiDown(true))
+    const onHash = () => setSelected(readHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  return (
-    <main className="shell">
-      <h1>Bindex</h1>
-      <p className="tagline">See who has what, on which device, and why.</p>
+  function select(id: string | null) {
+    window.location.hash = id ? `/entity/${id}` : ''
+    setSelected(id)
+  }
 
-      <section className="card" aria-live="polite">
-        {api.kind === 'loading' && <p>Connecting to the API…</p>}
-        {api.kind === 'ok' && (
-          <p>
-            API status: <span className="status ok">online</span> · {api.info.name}{' '}
-            {api.info.version} ({api.info.environment})
-          </p>
-        )}
-        {api.kind === 'error' && (
-          <p>
-            API status: <span className="status bad">unreachable</span> · {api.message}
-          </p>
-        )}
-      </section>
-    </main>
+  return (
+    <div className="app">
+      <header className="topbar">
+        <button className="brand" onClick={() => select(null)}>
+          Bindex
+        </button>
+        <span className="tagline">See who has what, on which device, and why.</span>
+        <span className={apiDown ? 'status bad' : 'status ok'}>
+          {apiDown ? 'API unreachable' : info ? `v${info.version}` : '…'}
+        </span>
+      </header>
+      <div className="layout">
+        <SearchPanel selectedId={selected} onSelect={select} refreshKey={refreshKey} />
+        <main>
+          {selected ? (
+            <EntityView id={selected} onSelect={select} />
+          ) : (
+            <HomeView onDataChanged={() => setRefreshKey((k) => k + 1)} />
+          )}
+        </main>
+      </div>
+    </div>
   )
 }
 
