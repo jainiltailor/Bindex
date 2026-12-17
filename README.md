@@ -23,7 +23,8 @@ Most organisations already hold this data, but it sits in separate systems with 
 ```text
 src/
   Bindex.Api                        ASP.NET Core API (REST + OpenAPI)
-  Bindex.Worker                     background sync scheduler and pipeline runner
+  Bindex.Worker                     runs due syncs on a schedule
+  Bindex.Pipeline                   sync runner: connectors, mapping, resolution and apply, with drift protection
   Bindex.Core                       canonical model, mapping files, sandboxed expressions, identity and link resolution
   Bindex.Data                       canonical store, as-of graph queries, sync applier, hash-chained audit log
   Bindex.Connectors.Abstractions    the contract every source connector implements, plus the column profiler
@@ -35,6 +36,7 @@ tests/
   Bindex.Api.Tests                  in-memory API integration tests
   Bindex.Data.Tests                 canonical store tests against a real PostgreSQL
   Bindex.Connectors.Tests           connector tests (SQL Server ones need a real server)
+  Bindex.Pipeline.Tests             end-to-end sync runs with real connectors, drift and failure cases
   Bindex.DemoEstate.Tests           checks the demo data generator
 tools/
   Bindex.DemoEstate                 generates the synthetic demo estate

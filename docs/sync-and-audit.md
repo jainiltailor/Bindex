@@ -11,6 +11,23 @@ Each sync turns the latest snapshot of every source into the canonical store, re
 
 Applying the same snapshot twice changes nothing and writes no events.
 
+## Scheduled syncs
+
+Sources are registered in the `sources` table: kind (`sqlserver`, `postgres` or `csv`), mapping YAML, schedule in minutes, and non-secret settings (a CSV file's path and key columns).
+
+**Secrets are never stored in the database.** A source's `connection_ref` names a configuration key, such as `Sources:camera_ops`, and the connection string is supplied as an environment variable (`Sources__camera_ops`) or from a secret store.
+
+The worker checks every 30 seconds (`Bindex:SyncScheduler:PollIntervalSeconds`). When any source is due, it runs one full sync across every enabled source: extract every mapped object, map, resolve all sources together, apply. Sources registered earlier are trusted more when values disagree.
+
+Two safety rules protect the graph:
+
+| Situation | What happens |
+| --- | --- |
+| A source fails (unreachable, file missing, secret not set) | Nothing is applied this run; the source records the error. A missing source must never look like deleted data. |
+| The columns a mapping reads were renamed, dropped or retyped | The source is **paused** with the reason and nothing is applied until a person reviews the mapping and resumes it. Unrelated new columns do not pause anything. |
+
+Drift is detected with a fingerprint: a hash of the object, name and declared type of exactly the columns the mapping reads.
+
 ## Audit events
 
 | Event | When |

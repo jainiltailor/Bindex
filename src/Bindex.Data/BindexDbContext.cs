@@ -25,6 +25,12 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
             b.HasIndex(x => x.Name).IsUnique();
             b.Property(x => x.Name).HasMaxLength(200);
             b.Property(x => x.Kind).HasMaxLength(50);
+            b.Property(x => x.ConnectionRef).HasMaxLength(200);
+            b.Property(x => x.Settings).HasColumnType("jsonb");
+            b.Property(x => x.SchemaFingerprint).HasMaxLength(64);
+            b.Property(x => x.PausedReason).HasMaxLength(2000);
+            b.Property(x => x.LastStatus).HasMaxLength(50);
+            b.Property(x => x.LastError).HasMaxLength(4000);
         });
 
         modelBuilder.Entity<CanonicalEntity>(b =>
