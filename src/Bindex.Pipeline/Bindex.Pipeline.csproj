@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Bindex.Pipeline</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bindex.Core\Bindex.Core.csproj" />
+    <ProjectReference Include="..\Bindex.Data\Bindex.Data.csproj" />
+    <ProjectReference Include="..\Bindex.Connectors.SqlServer\Bindex.Connectors.SqlServer.csproj" />
+    <ProjectReference Include="..\Bindex.Connectors.Postgres\Bindex.Connectors.Postgres.csproj" />
+    <ProjectReference Include="..\Bindex.Connectors.Csv\Bindex.Connectors.Csv.csproj" />
+  </ItemGroup>
+
+</Project>

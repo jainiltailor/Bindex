@@ -2,13 +2,39 @@ using Bindex.Core.Model;
 
 namespace Bindex.Data.Store;
 
-/// <summary>A connected customer data source.</summary>
+/// <summary>
+/// A connected customer data source: how to reach it, how to map it, and how it is doing.
+/// Secrets are never stored here: <see cref="ConnectionRef"/> names a configuration key
+/// (an environment variable or secret store entry) that holds the connection string.
+/// </summary>
 public sealed class SourceSystem
 {
     public Guid Id { get; set; }
     public required string Name { get; set; }
     public required string Kind { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
+
+    /// <summary>Configuration key holding the connection string, for example "Sources:camera_ops".</summary>
+    public string? ConnectionRef { get; set; }
+
+    /// <summary>Non-secret settings as JSON, for example a CSV path and its key columns.</summary>
+    public string Settings { get; set; } = "{}";
+
+    /// <summary>The YAML mapping for this source.</summary>
+    public string? MappingYaml { get; set; }
+
+    public bool Enabled { get; set; } = true;
+    public int ScheduleMinutes { get; set; } = 60;
+
+    /// <summary>Hash of the columns the mapping reads; a change means the source schema drifted.</summary>
+    public string? SchemaFingerprint { get; set; }
+
+    /// <summary>Set when syncing is paused, with the reason (for example schema drift). Cleared by a person.</summary>
+    public string? PausedReason { get; set; }
+
+    public DateTimeOffset? LastSyncAt { get; set; }
+    public string? LastStatus { get; set; }
+    public string? LastError { get; set; }
 }
 
 /// <summary>

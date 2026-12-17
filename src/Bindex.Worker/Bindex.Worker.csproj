@@ -12,6 +12,7 @@
     <ProjectReference Include="..\Bindex.Core\Bindex.Core.csproj" />
     <ProjectReference Include="..\Bindex.Data\Bindex.Data.csproj" />
     <ProjectReference Include="..\Bindex.Connectors.Abstractions\Bindex.Connectors.Abstractions.csproj" />
+    <ProjectReference Include="..\Bindex.Pipeline\Bindex.Pipeline.csproj" />
   </ItemGroup>
 
 </Project>
