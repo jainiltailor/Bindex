@@ -101,6 +101,12 @@ Each source is described by a YAML mapping file. See [docs/mapping.md](docs/mapp
 
 How records from different sources become one entity, and how links are resolved without guessing: [docs/resolution.md](docs/resolution.md).
 
+## Review and hidden links
+
+Anything Bindex could not decide with certainty (an identifier two entities share, a link to something no source describes) waits on the **Review** page until a later sync clears it or you dismiss it. The same page can scan your sources for columns that look like undeclared references: [docs/discovery.md](docs/discovery.md).
+
+![The Review page with open conflicts and suggested hidden links](docs/images/review.png)
+
 ## Sync and audit log
 
 How each sync is applied as versions, and how the audit log detects tampering: [docs/sync-and-audit.md](docs/sync-and-audit.md).

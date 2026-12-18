@@ -169,7 +169,7 @@ public class SyncRunnerTests
                 .AddInMemoryCollection(withSecret ? new Dictionary<string, string?> { ["Sources:access_control"] = accessDb.ConnectionString } : [])
                 .Build();
             var clock = new ManualClock(Start);
-            var runner = new SyncRunner(store, new SnapshotApplier(store, new AuditLog(store)), new ConnectorFactory(configuration), clock, NullLogger<SyncRunner>.Instance);
+            var runner = new SyncRunner(store, new SnapshotApplier(store, new AuditLog(store)), new ReviewTracker(store), new ConnectorFactory(configuration), clock, NullLogger<SyncRunner>.Instance);
             return new Environment(storeDb, accessDb, store, clock, runner);
         }
 

@@ -149,3 +149,35 @@ public sealed class AuditEvent
     public byte[] PreviousHash { get; set; } = [];
     public byte[] Hash { get; set; } = [];
 }
+
+/// <summary>
+/// Something a person should look at, kept across syncs: an identity conflict, a link that matched several
+/// entities or none, or a row a mapping could not use. It resolves itself when a later sync no longer sees it.
+/// </summary>
+public sealed class ReviewRecord
+{
+    public Guid Id { get; set; }
+    public required string Kind { get; set; }
+
+    /// <summary>Hash of what the item is about, so the same problem is one item across syncs.</summary>
+    public required string Fingerprint { get; set; }
+
+    public required string Description { get; set; }
+    public string? Source { get; set; }
+    public string? SourceObject { get; set; }
+    public string? RowKey { get; set; }
+
+    /// <summary>open, dismissed (a person decided it is fine) or resolved (no longer seen).</summary>
+    public string Status { get; set; } = ReviewStatus.Open;
+
+    public DateTimeOffset FirstSeen { get; set; }
+    public DateTimeOffset LastSeen { get; set; }
+    public DateTimeOffset? ClosedAt { get; set; }
+}
+
+public static class ReviewStatus
+{
+    public const string Open = "open";
+    public const string Dismissed = "dismissed";
+    public const string Resolved = "resolved";
+}

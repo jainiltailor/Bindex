@@ -53,6 +53,7 @@ api.MapGet("/info", (IHostEnvironment environment) =>
 api.MapEntityEndpoints();
 api.MapAuditEndpoints();
 api.MapSourceEndpoints();
+api.MapReviewEndpoints();
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {
