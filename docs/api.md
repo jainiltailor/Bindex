@@ -10,6 +10,8 @@ All endpoints are under `/api` and return JSON. Enum values (entity types, deriv
 | `GET /api/entities/{id}?asOf=` | One entity now, or as it stood at `asOf` |
 | `GET /api/entities/{id}/graph?depth=&maxNodes=&asOf=` | The neighbourhood: nodes and edges up to `depth` hops (1 to 3, default 1), capped at `maxNodes` (default 200, maximum 500). `truncated` is true when the cap was hit |
 | `GET /api/entities/{id}/grants?asOf=` | Grants where the entity is the principal or the resource, with both ends described |
+| `GET /api/entities/{id}/access?asOf=` | Effective access for a user or group: every group it belongs to (including groups nested in groups) and every grant it can use, each with `via` (the chain of groups, nearest first; empty for a direct grant) and `wildcard` (true for grants on a covers-everything resource such as `site:*`). `truncated` is true if nesting deeper than 16 levels was cut off |
+| `GET /api/entities/{id}/holders?type=&asOf=` | Who can reach a resource: every entity holding a grant on it, directly, through nested groups, or through a covering wildcard such as `site:*`. Optionally only one `type` (for example `User`) |
 | `GET /api/entities/{id}/timeline?limit=` | Audit events for the entity and every edge or grant that touches it, newest first |
 
 ## Audit log

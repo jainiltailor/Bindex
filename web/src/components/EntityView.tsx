@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, type AuditEntry, type Entity, type Grant, type Graph } from '../api/client'
+import { api, type AccessHolder, type AuditEntry, type EffectiveAccess, type Entity, type Grant, type Graph } from '../api/client'
 import { formatDateTime, toIsoUtc } from '../lib/format'
 import { GraphView } from './GraphView'
 import { Timeline } from './Timeline'
@@ -12,7 +12,16 @@ type Props = {
 
 type Loaded =
   | { kind: 'error'; key: string; message: string }
-  | { kind: 'ready'; key: string; entity: Entity; graph: Graph; grants: Grant[]; timeline: AuditEntry[] }
+  | {
+      kind: 'ready'
+      key: string
+      entity: Entity
+      graph: Graph
+      grants: Grant[]
+      access: EffectiveAccess
+      holders: AccessHolder[]
+      timeline: AuditEntry[]
+    }
 
 type State = { kind: 'loading' } | Loaded
 
@@ -27,9 +36,16 @@ export function EntityView({ id, onSelect }: Props) {
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([api.entity(id, asOf), api.graph(id, depth, asOf), api.grants(id, asOf), api.timeline(id)])
-      .then(([entity, graph, grants, timeline]) => {
-        if (!cancelled) setLoaded({ kind: 'ready', key: requestKey, entity, graph, grants, timeline })
+    Promise.all([
+      api.entity(id, asOf),
+      api.graph(id, depth, asOf),
+      api.grants(id, asOf),
+      api.access(id, asOf),
+      api.holders(id, asOf),
+      api.timeline(id),
+    ])
+      .then(([entity, graph, grants, access, holders, timeline]) => {
+        if (!cancelled) setLoaded({ kind: 'ready', key: requestKey, entity, graph, grants, access, holders, timeline })
       })
       .catch((e: unknown) => {
         if (!cancelled) setLoaded({ kind: 'error', key: requestKey, message: e instanceof Error ? e.message : 'Failed to load' })
@@ -99,33 +115,7 @@ export function EntityView({ id, onSelect }: Props) {
 
           <div className="columns">
             <div className="card">
-              <h3>Access</h3>
-              {state.grants.length === 0 ? (
-                <p className="muted">No grants.</p>
-              ) : (
-                <table className="grants">
-                  <thead>
-                    <tr>
-                      <th>Who</th>
-                      <th>Can</th>
-                      <th>On</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {state.grants.map((g) => (
-                      <tr key={g.id}>
-                        <td>
-                          <EntityLink entity={g.principal} focal={id} onSelect={onSelect} />
-                        </td>
-                        <td>{g.privilege}</td>
-                        <td>
-                          <EntityLink entity={g.resource} focal={id} onSelect={onSelect} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
+              <AccessCard state={state} focal={id} onSelect={onSelect} />
             </div>
             <div className="card">
               <h3>Timeline</h3>
@@ -135,6 +125,136 @@ export function EntityView({ id, onSelect }: Props) {
         </>
       )}
     </section>
+  )
+}
+
+type Ready = Extract<Loaded, { kind: 'ready' }>
+
+function AccessCard({ state, focal, onSelect }: { state: Ready; focal: string; onSelect: (id: string) => void }) {
+  const type = state.entity.type
+  if (type === 'User' || type === 'Group') {
+    const { access } = state
+    return (
+      <>
+        <h3>Effective access</h3>
+        {access.groups.length > 0 && (
+          <p className="muted small">
+            Member of {access.groups.length} group{access.groups.length === 1 ? '' : 's'}, including nested ones
+            {access.truncated && ' (nesting is deeper than shown)'}.
+          </p>
+        )}
+        {access.grants.length === 0 ? (
+          <p className="muted">No access.</p>
+        ) : (
+          <table className="grants">
+            <thead>
+              <tr>
+                <th>Can</th>
+                <th>On</th>
+                <th>Through</th>
+              </tr>
+            </thead>
+            <tbody>
+              {access.grants.map((g) => (
+                <tr key={g.grant.id}>
+                  <td>{g.grant.privilege}</td>
+                  <td>
+                    <EntityLink entity={g.grant.resource} focal={focal} onSelect={onSelect} />
+                    {g.wildcard && <span className="muted small"> (covers all)</span>}
+                  </td>
+                  <td>
+                    <Path via={g.via} focal={focal} onSelect={onSelect} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </>
+    )
+  }
+
+  if (type === 'Resource' || type === 'Device') {
+    return (
+      <>
+        <h3>Who can reach it</h3>
+        {state.holders.length === 0 ? (
+          <p className="muted">Nobody has access.</p>
+        ) : (
+          <table className="grants">
+            <thead>
+              <tr>
+                <th>Who</th>
+                <th>Can</th>
+                <th>Through</th>
+              </tr>
+            </thead>
+            <tbody>
+              {state.holders.map((h) => (
+                <tr key={`${h.entity.id}|${h.grant.id}`}>
+                  <td>
+                    <EntityLink entity={h.entity} focal={focal} onSelect={onSelect} />
+                  </td>
+                  <td>
+                    {h.grant.privilege}
+                    {h.wildcard && <span className="muted small"> (on {h.grant.resource?.displayName})</span>}
+                  </td>
+                  <td>
+                    <Path via={h.via} focal={focal} onSelect={onSelect} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </>
+    )
+  }
+
+  return (
+    <>
+      <h3>Access</h3>
+      {state.grants.length === 0 ? (
+        <p className="muted">No grants.</p>
+      ) : (
+        <table className="grants">
+          <thead>
+            <tr>
+              <th>Who</th>
+              <th>Can</th>
+              <th>On</th>
+            </tr>
+          </thead>
+          <tbody>
+            {state.grants.map((g) => (
+              <tr key={g.id}>
+                <td>
+                  <EntityLink entity={g.principal} focal={focal} onSelect={onSelect} />
+                </td>
+                <td>{g.privilege}</td>
+                <td>
+                  <EntityLink entity={g.resource} focal={focal} onSelect={onSelect} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </>
+  )
+}
+
+function Path({ via, focal, onSelect }: { via: Entity[]; focal: string; onSelect: (id: string) => void }) {
+  if (via.length === 0) return <span className="muted">directly</span>
+  return (
+    <span className="path">
+      {via.map((group, i) => (
+        <span key={group.id}>
+          {i > 0 && <span className="muted"> › </span>}
+          <EntityLink entity={group} focal={focal} onSelect={onSelect} />
+        </span>
+      ))}
+    </span>
   )
 }
 
