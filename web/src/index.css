@@ -513,3 +513,127 @@ main {
   border-radius: 6px;
   background: var(--bg);
 }
+
+/* ---- Navigation and sources ------------------------------------------------------------------ */
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav button {
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.nav button.active,
+.nav button:hover {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions.inline {
+  margin-top: 0;
+}
+
+.sources {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.sources th,
+.sources td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.link.danger {
+  color: var(--bad);
+}
+
+.badge.warn {
+  color: var(--warn);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.plain li {
+  padding: 4px 0;
+}
+
+code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+}
+
+.source-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.source-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.source-form input,
+.source-form select,
+.source-form textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.source-form textarea {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+}
+
+.source-form .wide {
+  grid-column: 1 / -1;
+}

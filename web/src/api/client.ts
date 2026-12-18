@@ -80,6 +80,43 @@ export type DemoSyncResult = {
   mappingIssues: number
 }
 
+export type Source = {
+  id: string
+  name: string
+  kind: 'sqlserver' | 'postgres' | 'csv'
+  connectionRef: string | null
+  settings: Record<string, unknown>
+  enabled: boolean
+  scheduleMinutes: number
+  pausedReason: string | null
+  lastSyncAt: string | null
+  lastStatus: string | null
+  lastError: string | null
+  mappingYaml: string | null
+}
+
+export type SourceRequest = {
+  name: string
+  kind: string
+  connectionRef?: string
+  settings?: Record<string, unknown>
+  mappingYaml: string
+  scheduleMinutes: number
+  enabled: boolean
+}
+
+export type ConnectionTest = { succeeded: boolean; message: string; elapsed: string }
+
+export type SyncRun = {
+  at: string
+  applied: boolean
+  skippedReason: string | null
+  sources: { source: string; status: string; message: string | null; rows: number; mappingIssues: number }[]
+  report: DemoSyncResult['report'] | null
+  conflicts: number
+  reviewItems: number
+}
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -91,11 +128,13 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, init)
+  if (response.status === 204) return undefined as T
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`
     try {
-      const problem = (await response.json()) as { title?: string; detail?: string }
-      message = problem.detail ?? problem.title ?? message
+      const problem = (await response.json()) as { title?: string; detail?: string; error?: string; errors?: Record<string, string[]> }
+      const fieldErrors = problem.errors ? Object.entries(problem.errors).map(([field, list]) => `${field}: ${list.join(' ')}`) : []
+      message = fieldErrors.length > 0 ? fieldErrors.join('\n') : (problem.error ?? problem.detail ?? problem.title ?? message)
     } catch {
       // not JSON; keep the status text
     }
@@ -125,4 +164,16 @@ export const api = {
   audit: (limit = 50, beforeId?: number) => request<AuditEntry[]>(`/audit${query({ limit, beforeId })}`),
   verify: () => request<ChainVerification>('/audit/verify'),
   loadDemo: (day: 1 | 2) => request<DemoSyncResult>(`/demo/sync?day=${day}`, { method: 'POST' }),
+  sources: () => request<Source[]>('/sources'),
+  source: (id: string) => request<Source>(`/sources/${id}`),
+  createSource: (body: SourceRequest) => request<Source>('/sources', json('POST', body)),
+  updateSource: (id: string, body: SourceRequest) => request<Source>(`/sources/${id}`, json('PUT', body)),
+  deleteSource: (id: string) => request<void>(`/sources/${id}`, { method: 'DELETE' }),
+  testSource: (id: string) => request<ConnectionTest>(`/sources/${id}/test`, { method: 'POST' }),
+  resumeSource: (id: string) => request<Source>(`/sources/${id}/resume`, { method: 'POST' }),
+  syncNow: () => request<SyncRun>('/sync', { method: 'POST' }),
+}
+
+function json(method: string, body: unknown): RequestInit {
+  return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
 }

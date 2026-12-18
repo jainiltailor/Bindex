@@ -21,4 +21,8 @@
     <ProjectReference Include="..\..\src\Bindex.Api\Bindex.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\samples\demo-estate\data\hr_export.csv" Link="TestData\hr_export.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

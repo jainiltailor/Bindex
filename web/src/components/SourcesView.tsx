@@ -1,0 +1,258 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { api, type Source, type SyncRun } from '../api/client'
+import { formatDateTime } from '../lib/format'
+
+const exampleMapping = `version: 1
+source: hr_export
+entities:
+  - type: User
+    from: hr_export
+    key: norm_email(work_email)
+    match:
+      login: norm_login(ad_login)
+    display_name: first_name + ' ' + last_name
+    status: status
+`
+
+type Props = { onDataChanged: () => void }
+
+export function SourcesView({ onDataChanged }: Props) {
+  const [sources, setSources] = useState<Source[]>([])
+  const [version, setVersion] = useState(0)
+  const [message, setMessage] = useState<string | null>(null)
+  const [lastRun, setLastRun] = useState<SyncRun | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [adding, setAdding] = useState(false)
+
+  useEffect(() => {
+    api.sources().then(setSources).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'Could not load sources'))
+  }, [version])
+
+  async function run(action: () => Promise<string>) {
+    setBusy(true)
+    setMessage(null)
+    try {
+      setMessage(await action())
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : 'Something went wrong')
+    } finally {
+      setBusy(false)
+      setVersion((v) => v + 1)
+    }
+  }
+
+  return (
+    <section>
+      <div className="card">
+        <div className="card-head">
+          <h2>Sources</h2>
+          <div className="actions inline">
+            <button disabled={busy} onClick={() => setAdding((a) => !a)}>
+              {adding ? 'Close' : 'Add source'}
+            </button>
+            <button
+              disabled={busy || sources.length === 0}
+              onClick={() =>
+                run(async () => {
+                  const result = await api.syncNow()
+                  setLastRun(result)
+                  if (result.applied) onDataChanged()
+                  return result.applied
+                    ? `Sync applied: ${result.report?.auditEvents ?? 0} changes recorded.`
+                    : `Sync not applied: ${result.skippedReason ?? ''}`
+                })
+              }
+            >
+              Sync now
+            </button>
+          </div>
+        </div>
+        <p className="muted">
+          Connection strings never go in here. A database source names a configuration key (for example{' '}
+          <code>Sources:camera_ops</code>) whose value is set as an environment variable on the server.
+        </p>
+        {message && <p className="notice pre">{message}</p>}
+        {adding && (
+          <AddSourceForm
+            onSaved={(name) => {
+              setAdding(false)
+              setVersion((v) => v + 1)
+              setMessage(`Added ${name}. Test it, then sync.`)
+            }}
+          />
+        )}
+        <table className="sources">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Kind</th>
+              <th>Status</th>
+              <th>Last sync</th>
+              <th>Every</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {sources.map((s) => (
+              <tr key={s.id}>
+                <td>
+                  <strong>{s.name}</strong>
+                  {s.connectionRef && <div className="muted mono">{s.connectionRef}</div>}
+                </td>
+                <td>{s.kind}</td>
+                <td>
+                  <StatusBadge source={s} />
+                  {(s.pausedReason ?? s.lastError) && <div className="muted small">{s.pausedReason ?? s.lastError}</div>}
+                </td>
+                <td>{s.lastSyncAt ? formatDateTime(s.lastSyncAt) : 'never'}</td>
+                <td>{s.scheduleMinutes} min</td>
+                <td>
+                  <div className="row-actions">
+                    <button
+                      className="link"
+                      disabled={busy}
+                      onClick={() =>
+                        run(async () => {
+                          const t = await api.testSource(s.id)
+                          return `${s.name}: ${t.succeeded ? 'connected' : 'failed'} · ${t.message}`
+                        })
+                      }
+                    >
+                      Test
+                    </button>
+                    {s.pausedReason && (
+                      <button className="link" disabled={busy} onClick={() => run(async () => (await api.resumeSource(s.id), `Resumed ${s.name}.`))}>
+                        Resume
+                      </button>
+                    )}
+                    <button
+                      className="link danger"
+                      disabled={busy}
+                      onClick={() => {
+                        if (window.confirm(`Remove the source ${s.name}? Its data leaves the graph on the next sync.`)) {
+                          void run(async () => (await api.deleteSource(s.id), `Removed ${s.name}.`))
+                        }
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {sources.length === 0 && (
+              <tr>
+                <td colSpan={6} className="muted">
+                  No sources yet. Add one, or use the demo buttons on the home page.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {lastRun && (
+        <div className="card">
+          <h3>Last run · {formatDateTime(lastRun.at)}</h3>
+          <ul className="plain">
+            {lastRun.sources.map((s) => (
+              <li key={s.source}>
+                <strong>{s.source}</strong>: {s.status}, {s.rows} rows{s.mappingIssues > 0 && `, ${s.mappingIssues} mapping issues`}
+                {s.message && <div className="muted small">{s.message}</div>}
+              </li>
+            ))}
+          </ul>
+          {lastRun.applied && (
+            <p className="muted">
+              {lastRun.conflicts} identity conflicts, {lastRun.reviewItems} links waiting for review.
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function StatusBadge({ source }: { source: Source }) {
+  if (!source.enabled) return <span className="badge">disabled</span>
+  if (source.pausedReason) return <span className="badge warn">paused</span>
+  if (source.lastStatus === 'failed') return <span className="badge bad">failed</span>
+  if (source.lastStatus === 'ok') return <span className="badge ok">ok</span>
+  return <span className="badge">not synced</span>
+}
+
+function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
+  const [name, setName] = useState('hr_export')
+  const [kind, setKind] = useState('csv')
+  const [connectionRef, setConnectionRef] = useState('')
+  const [path, setPath] = useState('')
+  const [keyColumns, setKeyColumns] = useState('employee_id')
+  const [schedule, setSchedule] = useState(60)
+  const [mapping, setMapping] = useState(exampleMapping)
+  const [error, setError] = useState<string | null>(null)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setError(null)
+    try {
+      await api.createSource({
+        name,
+        kind,
+        connectionRef: kind === 'csv' ? undefined : connectionRef,
+        settings: kind === 'csv' ? { path, key_columns: keyColumns.split(',').map((c) => c.trim()).filter(Boolean) } : {},
+        mappingYaml: mapping,
+        scheduleMinutes: schedule,
+        enabled: true,
+      })
+      onSaved(name)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save')
+    }
+  }
+
+  return (
+    <form className="source-form" onSubmit={submit}>
+      <label>
+        Name
+        <input value={name} onChange={(e) => setName(e.target.value)} required pattern="[a-z0-9_]{1,64}" />
+      </label>
+      <label>
+        Kind
+        <select value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option value="csv">CSV file</option>
+          <option value="sqlserver">SQL Server</option>
+          <option value="postgres">PostgreSQL</option>
+        </select>
+      </label>
+      {kind === 'csv' ? (
+        <>
+          <label>
+            File path on the server
+            <input value={path} onChange={(e) => setPath(e.target.value)} required placeholder="/data/hr_export.csv" />
+          </label>
+          <label>
+            Key columns
+            <input value={keyColumns} onChange={(e) => setKeyColumns(e.target.value)} placeholder="employee_id" />
+          </label>
+        </>
+      ) : (
+        <label>
+          Connection key
+          <input value={connectionRef} onChange={(e) => setConnectionRef(e.target.value)} required placeholder="Sources:camera_ops" />
+        </label>
+      )}
+      <label>
+        Sync every (minutes)
+        <input type="number" min={5} max={10080} value={schedule} onChange={(e) => setSchedule(Number(e.target.value))} />
+      </label>
+      <label className="wide">
+        Mapping (YAML)
+        <textarea rows={14} value={mapping} onChange={(e) => setMapping(e.target.value)} spellCheck={false} />
+      </label>
+      {error && <p className="error pre wide">{error}</p>}
+      <div className="actions wide">
+        <button type="submit">Save source</button>
+      </div>
+    </form>
+  )
+}
