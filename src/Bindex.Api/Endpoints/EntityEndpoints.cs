@@ -58,12 +58,58 @@ public static class EntityEndpoints
                 g.Derivation, g.Confidence, g.ValidFrom, g.ValidTo)));
         }).WithName("GetEntityGrants");
 
+        entities.MapGet("/{id:guid}/access", async (Guid id, DateTimeOffset? asOf, GraphQueries queries, AccessQueries access, CancellationToken ct) =>
+        {
+            var principal = await queries.GetEntityAsync(id, asOf, ct);
+            if (principal is null)
+            {
+                return Results.NotFound();
+            }
+
+            var effective = await access.GetEffectiveAccessAsync(id, asOf, ct);
+            var related = await RelatedAsync(
+                queries,
+                effective.Groups.Concat(effective.Grants.SelectMany(g => new[] { g.Grant.PrincipalId, g.Grant.ResourceId })),
+                asOf,
+                ct);
+            return Results.Ok(new EffectiveAccessDto(
+                EntityDto.Of(principal),
+                [.. effective.Groups.Where(related.ContainsKey).Select(g => related[g]).OrderBy(g => g.DisplayName, StringComparer.OrdinalIgnoreCase)],
+                [.. effective.Grants.Select(g => new EffectiveGrantDto(Grant(g.Grant, related), [.. g.Via.Where(related.ContainsKey).Select(v => related[v])], g.Wildcard))],
+                effective.Truncated));
+        }).WithName("GetEffectiveAccess");
+
+        entities.MapGet("/{id:guid}/holders", async (Guid id, string? type, DateTimeOffset? asOf, GraphQueries queries, AccessQueries access, CancellationToken ct) =>
+        {
+            if (!TryParseType(type, out var entityType))
+            {
+                return Results.ValidationProblem(new Dictionary<string, string[]> { ["type"] = [$"Unknown entity type '{type}'."] });
+            }
+
+            var holders = await access.GetHoldersAsync(id, asOf, ct);
+            var related = await RelatedAsync(
+                queries,
+                holders.SelectMany(h => h.Via.Append(h.EntityId).Append(h.Grant.PrincipalId).Append(h.Grant.ResourceId)),
+                asOf,
+                ct);
+            return Results.Ok(holders
+                .Where(h => related.TryGetValue(h.EntityId, out var e) && (entityType is null || e.Type == entityType))
+                .Select(h => new AccessHolderDto(related[h.EntityId], Grant(h.Grant, related), [.. h.Via.Where(related.ContainsKey).Select(v => related[v])], h.Wildcard)));
+        }).WithName("GetResourceHolders");
+
         entities.MapGet("/{id:guid}/timeline", async (Guid id, int? limit, AuditQueries audit, CancellationToken ct) =>
             Results.Ok((await audit.TimelineAsync(id, limit ?? 200, ct)).Select(AuditEntryDto.Of)))
             .WithName("GetEntityTimeline");
 
         return api;
     }
+
+    private static async Task<Dictionary<Guid, EntityDto>> RelatedAsync(
+        GraphQueries queries, IEnumerable<Guid> ids, DateTimeOffset? asOf, CancellationToken ct) =>
+        (await queries.GetEntitiesAsync([.. ids.Distinct()], asOf, ct)).ToDictionary(e => e.Id, EntityDto.Of);
+
+    private static GrantDto Grant(GrantSnapshot g, Dictionary<Guid, EntityDto> related) =>
+        new(g.Id, related.GetValueOrDefault(g.PrincipalId), g.Privilege, related.GetValueOrDefault(g.ResourceId), g.Derivation, g.Confidence, g.ValidFrom, g.ValidTo);
 
     private static bool TryParseType(string? text, out EntityType? type)
     {

@@ -117,6 +117,12 @@ export type SyncRun = {
   reviewItems: number
 }
 
+export type EffectiveGrant = { grant: Grant; via: Entity[]; wildcard: boolean }
+
+export type EffectiveAccess = { principal: Entity; groups: Entity[]; grants: EffectiveGrant[]; truncated: boolean }
+
+export type AccessHolder = { entity: Entity; grant: Grant; via: Entity[]; wildcard: boolean }
+
 export type ReviewItem = {
   id: string
   kind: string
@@ -192,6 +198,8 @@ export const api = {
   graph: (id: string, depth = 1, asOf?: string) =>
     request<Graph>(`/entities/${id}/graph${query({ depth, maxNodes: 200, asOf })}`),
   grants: (id: string, asOf?: string) => request<Grant[]>(`/entities/${id}/grants${query({ asOf })}`),
+  access: (id: string, asOf?: string) => request<EffectiveAccess>(`/entities/${id}/access${query({ asOf })}`),
+  holders: (id: string, asOf?: string) => request<AccessHolder[]>(`/entities/${id}/holders${query({ type: 'User', asOf })}`),
   timeline: (id: string) => request<AuditEntry[]>(`/entities/${id}/timeline`),
   audit: (limit = 50, beforeId?: number) => request<AuditEntry[]>(`/audit${query({ limit, beforeId })}`),
   verify: () => request<ChainVerification>('/audit/verify'),

@@ -72,3 +72,15 @@ internal static class Json
         return document.RootElement.Clone();
     }
 }
+
+/// <summary>A grant that reaches a principal; <see cref="Via"/> names the groups in between, nearest first.</summary>
+public sealed record EffectiveGrantDto(GrantDto Grant, IReadOnlyList<EntityDto> Via, bool Wildcard);
+
+public sealed record EffectiveAccessDto(
+    EntityDto Principal,
+    IReadOnlyList<EntityDto> Groups,
+    IReadOnlyList<EffectiveGrantDto> Grants,
+    bool Truncated);
+
+/// <summary>An entity that can reach a resource through <see cref="Grant"/>.</summary>
+public sealed record AccessHolderDto(EntityDto Entity, GrantDto Grant, IReadOnlyList<EntityDto> Via, bool Wildcard);

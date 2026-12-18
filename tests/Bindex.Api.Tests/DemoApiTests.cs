@@ -75,6 +75,32 @@ public class DemoApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFactory
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}/graph", UriKind.Relative))).StatusCode);
     }
 
+    [PostgresFact]
+    public async Task ShowsEffectiveAccessThroughNestedGroups()
+    {
+        var client = factory.CreateClient();
+        await Post(client, "/api/demo/sync?day=1");
+
+        // Somebody who reaches a site through more than one group.
+        var site = (await Get(client, "/api/entities?type=resource&q=NTG-01")).EnumerateArray()
+            .First(e => e.GetProperty("key").GetString() == "site:NTG-01");
+        var holders = (await Get(client, $"/api/entities/{site.GetProperty("id").GetString()}/holders?type=user")).EnumerateArray().ToList();
+        Assert.NotEmpty(holders);
+        Assert.All(holders, h => Assert.Equal("User", h.GetProperty("entity").GetProperty("type").GetString()));
+        var nested = holders.First(h => h.GetProperty("via").GetArrayLength() >= 2);
+
+        var userId = nested.GetProperty("entity").GetProperty("id").GetString();
+        var access = await Get(client, $"/api/entities/{userId}/access");
+        Assert.Equal(userId, access.GetProperty("principal").GetProperty("id").GetString());
+        Assert.True(access.GetProperty("groups").GetArrayLength() >= 2);
+        Assert.Contains(access.GetProperty("grants").EnumerateArray(), g =>
+            g.GetProperty("grant").GetProperty("id").GetString() == nested.GetProperty("grant").GetProperty("id").GetString());
+
+        var badType = await client.GetAsync(new Uri($"/api/entities/{site.GetProperty("id").GetString()}/holders?type=planet", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.BadRequest, badType.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}/access", UriKind.Relative))).StatusCode);
+    }
+
     private static async Task<JsonElement> Get(HttpClient client, string url)
     {
         var response = await client.GetAsync(new Uri(url, UriKind.Relative));
