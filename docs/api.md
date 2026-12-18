@@ -35,6 +35,20 @@ All endpoints are under `/api` and return JSON. Enum values (entity types, deriv
 
 Only one sync applies at a time: the worker and "sync now" queue behind a database lock.
 
+## Review
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| GET | `/api/review?status=open&kind=&limit=200` | Items Bindex could not decide on: match-key conflicts, ambiguous or unresolved link endpoints, rows a mapping could not use. `status` is `open`, `dismissed` or `resolved`. |
+| GET | `/api/review/summary` | Counts by kind and status. |
+| POST | `/api/review/{id}/dismiss` | Hides an item. A dismissed item stays dismissed even if later syncs still see it. |
+| POST | `/api/review/{id}/reopen` | Moves a dismissed item back to open. |
+| POST | `/api/discovery/links?minContainment=0.8` | Scans every enabled source and suggests columns that probably refer to a unique column elsewhere. Read-only; see [discovery.md](discovery.md). |
+
+Every sync records its review items. Items are identified by a fingerprint of their kind and content, so the same problem seen
+again keeps its id and first-seen time. An open item that a later sync no longer sees is marked resolved; a resolved item that
+comes back is reopened.
+
 ## Health and info
 
 | Method and path | Returns |

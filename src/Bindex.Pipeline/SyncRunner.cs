@@ -37,6 +37,7 @@ public sealed record SyncRunResult(
 public sealed partial class SyncRunner(
     BindexDbContext db,
     SnapshotApplier applier,
+    ReviewTracker review,
     ConnectorFactory connectors,
     TimeProvider time,
     ILogger<SyncRunner> logger)
@@ -104,6 +105,7 @@ public sealed partial class SyncRunner(
         var policy = new SurvivorshipPolicy { SourcePriority = [.. sources.Select(s => s.Name)] };
         var snapshot = SnapshotResolver.Resolve(outputs, policy);
         var report = await applier.ApplyAsync(snapshot.Identities, snapshot.Links, at, options, ct);
+        await review.RecordAsync(ReviewTracker.FromSnapshot(snapshot), at, ct);
 
         foreach (var source in sources)
         {

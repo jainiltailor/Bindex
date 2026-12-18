@@ -117,6 +117,38 @@ export type SyncRun = {
   reviewItems: number
 }
 
+export type ReviewItem = {
+  id: string
+  kind: string
+  description: string
+  source: string | null
+  sourceObject: string | null
+  rowKey: string | null
+  status: 'open' | 'dismissed' | 'resolved'
+  firstSeen: string
+  lastSeen: string
+  closedAt: string | null
+}
+
+export type ReviewSummary = { kind: string; status: string; count: number }
+
+export type LinkSuggestion = {
+  dependent: string
+  referenced: string
+  containment: number
+  dependentDistinct: number
+  matched: number
+  unmatchedExamples: string[]
+  explanation: string
+}
+
+export type LinkDiscovery = {
+  columnsScanned: number
+  sourcesScanned: string[]
+  failures: Record<string, string>
+  suggestions: LinkSuggestion[]
+}
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -172,6 +204,11 @@ export const api = {
   testSource: (id: string) => request<ConnectionTest>(`/sources/${id}/test`, { method: 'POST' }),
   resumeSource: (id: string) => request<Source>(`/sources/${id}/resume`, { method: 'POST' }),
   syncNow: () => request<SyncRun>('/sync', { method: 'POST' }),
+  review: (status = 'open', kind?: string) => request<ReviewItem[]>(`/review${query({ status, kind })}`),
+  reviewSummary: () => request<ReviewSummary[]>('/review/summary'),
+  dismiss: (id: string) => request<ReviewItem>(`/review/${id}/dismiss`, { method: 'POST' }),
+  reopen: (id: string) => request<ReviewItem>(`/review/${id}/reopen`, { method: 'POST' }),
+  discoverLinks: () => request<LinkDiscovery>('/discovery/links', { method: 'POST' }),
 }
 
 function json(method: string, body: unknown): RequestInit {

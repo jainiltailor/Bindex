@@ -19,7 +19,7 @@ public static class DemoSync
     public static RouteGroupBuilder MapDemoEndpoints(this RouteGroupBuilder api)
     {
         ArgumentNullException.ThrowIfNull(api);
-        api.MapPost("/demo/sync", async (int? day, SnapshotApplier applier, CancellationToken ct) =>
+        api.MapPost("/demo/sync", async (int? day, SnapshotApplier applier, ReviewTracker review, CancellationToken ct) =>
         {
             var d = day ?? 1;
             if (d is not (1 or 2))
@@ -28,7 +28,9 @@ public static class DemoSync
             }
 
             var snapshot = await BuildAsync(d == 2, ct);
-            var report = await applier.ApplyAsync(snapshot.Identities, snapshot.Links, d == 2 ? Day2 : Day1, new SyncOptions(Actor: "demo"), ct);
+            var at = d == 2 ? Day2 : Day1;
+            var report = await applier.ApplyAsync(snapshot.Identities, snapshot.Links, at, new SyncOptions(Actor: "demo"), ct);
+            await review.RecordAsync(ReviewTracker.FromSnapshot(snapshot), at, ct);
             return Results.Ok(new { report, review = snapshot.Links.Review.Count, conflicts = snapshot.Identities.Conflicts.Count, mappingIssues = snapshot.MappingIssues.Count });
         }).WithTags("Demo").WithName("SyncDemoEstate");
 

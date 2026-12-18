@@ -14,6 +14,7 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
     public DbSet<AccessGrant> Grants => Set<AccessGrant>();
     public DbSet<Evidence> Evidence => Set<Evidence>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+    public DbSet<ReviewRecord> ReviewItems => Set<ReviewRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -97,6 +98,20 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
             b.ToTable("evidence");
             b.HasIndex(x => new { x.OwnerKind, x.OwnerId });
             b.HasOne<SourceRecord>().WithMany().HasForeignKey(x => x.SourceRecordId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ReviewRecord>(b =>
+        {
+            b.ToTable("review_items");
+            b.Property(x => x.Kind).HasMaxLength(50);
+            b.Property(x => x.Fingerprint).HasMaxLength(64);
+            b.Property(x => x.Description).HasMaxLength(2000);
+            b.Property(x => x.Source).HasMaxLength(200);
+            b.Property(x => x.SourceObject).HasMaxLength(300);
+            b.Property(x => x.RowKey).HasMaxLength(500);
+            b.Property(x => x.Status).HasMaxLength(20);
+            b.HasIndex(x => x.Fingerprint).IsUnique();
+            b.HasIndex(x => new { x.Status, x.Kind });
         });
 
         modelBuilder.Entity<AuditEvent>(b =>

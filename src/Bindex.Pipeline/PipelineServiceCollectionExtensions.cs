@@ -9,6 +9,7 @@ public static class PipelineServiceCollectionExtensions
     {
         services.AddSingleton<ConnectorFactory>();
         services.AddScoped<SyncRunner>();
+        services.AddScoped<LinkDiscovery>();
         return services;
     }
 }
