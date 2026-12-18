@@ -87,6 +87,12 @@ npm install
 npm run dev
 ```
 
+## Connecting your own sources
+
+Open **Sources** in the web app (or use the API in [docs/api.md](docs/api.md)) to register a CSV file, PostgreSQL or SQL Server database with its mapping. Connection strings stay out of the database: set them as environment variables named after the source's connection key, for example `Sources__camera_ops`.
+
+![The Sources page with a paused source and its reason](docs/images/sources.png)
+
 ## Mapping files
 
 Each source is described by a YAML mapping file. See [docs/mapping.md](docs/mapping.md) and the demo mappings in `samples/demo-estate/mappings`.

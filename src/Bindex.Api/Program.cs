@@ -3,7 +3,9 @@ using System.Text.Json.Serialization;
 using Bindex.Api.Contracts;
 using Bindex.Api.Demo;
 using Bindex.Api.Endpoints;
+using Bindex.Api.Sources;
 using Bindex.Data;
+using Bindex.Pipeline;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +18,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddBindexData(
     builder.Configuration.GetConnectionString("Bindex")
         ?? throw new InvalidOperationException("Connection string 'Bindex' is missing."));
+builder.Services.AddBindexPipeline();
 builder.Services.AddHealthChecks().AddDbContextCheck<BindexDbContext>("database");
 
 var app = builder.Build();
@@ -49,6 +52,7 @@ api.MapGet("/info", (IHostEnvironment environment) =>
 
 api.MapEntityEndpoints();
 api.MapAuditEndpoints();
+api.MapSourceEndpoints();
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {

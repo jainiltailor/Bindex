@@ -34,6 +34,8 @@ public sealed record SyncReport(
 /// </summary>
 public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
 {
+    private const long ApplyLockId = 7_426_002;
+
     public static class EventTypes
     {
         public const string EntityAdded = "entity_added";
@@ -59,6 +61,10 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         at = at.ToUniversalTime();
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
+
+        // One sync at a time: a second caller (the worker and a "sync now" request) waits here, then
+        // diffs against the state the first one committed.
+        await db.Database.ExecuteSqlRawAsync($"SELECT pg_advisory_xact_lock({ApplyLockId})", ct);
         var drafts = new List<AuditEventDraft>();
         int added = 0, changed = 0, removed = 0, edgesAdded = 0, edgesRemoved = 0, grantsAdded = 0, grantsRemoved = 0;
 
