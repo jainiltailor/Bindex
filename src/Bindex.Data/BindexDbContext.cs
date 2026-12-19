@@ -1,10 +1,11 @@
 using Bindex.Data.Store;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bindex.Data;
 
 /// <summary>The canonical store: Bindex's own PostgreSQL database.</summary>
-public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) : DbContext(options)
+public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) : DbContext(options), IDataProtectionKeyContext
 {
     public DbSet<SourceSystem> Sources => Set<SourceSystem>();
     public DbSet<CanonicalEntity> Entities => Set<CanonicalEntity>();
@@ -15,10 +16,26 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
     public DbSet<Evidence> Evidence => Set<Evidence>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
     public DbSet<ReviewRecord> ReviewItems => Set<ReviewRecord>();
+    public DbSet<PlatformUser> PlatformUsers => Set<PlatformUser>();
+
+    /// <summary>Keys that sign session cookies and protect stored secrets, shared by every API instance and kept across restarts.</summary>
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         ArgumentNullException.ThrowIfNull(modelBuilder);
+
+        modelBuilder.Entity<DataProtectionKey>(b => b.ToTable("data_protection_keys"));
+
+        modelBuilder.Entity<PlatformUser>(b =>
+        {
+            b.ToTable("platform_users");
+            b.Property(x => x.UserName).HasMaxLength(100);
+            b.Property(x => x.NormalizedUserName).HasMaxLength(100);
+            b.Property(x => x.DisplayName).HasMaxLength(200);
+            b.Property(x => x.PasswordHash).HasMaxLength(500);
+            b.HasIndex(x => x.NormalizedUserName).IsUnique();
+        });
 
         modelBuilder.Entity<SourceSystem>(b =>
         {

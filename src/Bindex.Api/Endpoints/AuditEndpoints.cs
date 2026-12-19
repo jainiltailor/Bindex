@@ -1,3 +1,4 @@
+using Bindex.Api.Auth;
 using Bindex.Api.Contracts;
 using Bindex.Data.Export;
 using Bindex.Data.Queries;
@@ -33,10 +34,11 @@ public static class AuditEndpoints
                 stream => exporter.WriteAsync(stream, parsed, from, to),
                 contentType,
                 $"bindex-audit-{stamp}.{extension}");
-        }).WithName("ExportAudit");
+        }).RequireAuthorization(BindexPolicies.Audit).WithName("ExportAudit");
 
         audit.MapGet("/report", async (DateTimeOffset? from, DateTimeOffset? to, AuditExporter exporter, TimeProvider clock, CancellationToken ct) =>
             Results.Ok(await exporter.ReportAsync(from, to, clock.GetUtcNow(), ct)))
+            .RequireAuthorization(BindexPolicies.Audit)
             .WithName("AuditRangeReport");
 
         return api;

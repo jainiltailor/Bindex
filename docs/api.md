@@ -2,6 +2,22 @@
 
 All endpoints are under `/api` and return JSON. Enum values (entity types, derivations) are strings. Times are ISO 8601 in UTC. In development the OpenAPI document is served at `/openapi/v1.json`.
 
+## Sign-in and accounts
+
+All endpoints need a signed-in user (see `docs/security.md`), except health, info and the first four below.
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /api/auth/status` | `{ setupRequired, mode }`: whether the first administrator still has to be created |
+| `POST /api/auth/setup` | `{ userName, displayName, password }`: creates the first administrator and signs in. 409 once any account exists |
+| `POST /api/auth/login` | `{ userName, password }`: signs in (sets the session cookie). 401 with one generic message on any failure |
+| `POST /api/auth/logout` | Ends the session |
+| `GET /api/auth/me` | The signed-in account: id, user name, display name, role |
+| `GET /api/users` | Admin: every account with role, status, lock and last sign-in |
+| `POST /api/users` | Admin: `{ userName, displayName, password, role }` |
+| `PATCH /api/users/{id}` | Admin: any of `{ role, isDisabled, displayName }` |
+| `POST /api/users/{id}/password` | Admin: `{ password }`; also unlocks the account and ends its sessions |
+
 ## Entities
 
 | Method and path | Returns |

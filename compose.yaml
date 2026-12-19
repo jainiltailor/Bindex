@@ -28,6 +28,9 @@ services:
       Bindex__Database__MigrateOnStartup: "true"
       Bindex__Demo__Enabled: ${BINDEX_DEMO_ENABLED:-true}
       ConnectionStrings__Bindex: Host=postgres;Port=5432;Database=bindex;Username=bindex;Password=${POSTGRES_PASSWORD:-change-me}
+      # Optional: create the first administrator at start-up instead of through the web app's setup page.
+      Bindex__Auth__BootstrapAdminUserName: ${BINDEX_ADMIN_USER:-}
+      Bindex__Auth__BootstrapAdminPassword: ${BINDEX_ADMIN_PASSWORD:-}
     depends_on:
       postgres:
         condition: service_healthy

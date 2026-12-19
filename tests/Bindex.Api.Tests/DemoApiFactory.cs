@@ -5,8 +5,11 @@ using Npgsql;
 namespace Bindex.Api.Tests;
 
 /// <summary>Hosts the API against a fresh PostgreSQL database, migrated on start-up, with the demo enabled.</summary>
-public sealed class DemoApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
+public class DemoApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    /// <summary>Most API tests run with sign-in disabled; <see cref="AuthApiFactory"/> turns it on.</summary>
+    protected virtual string AuthMode => "Disabled";
+
     private readonly string _name = $"bindex_api_{Guid.NewGuid():N}";
     private string? _admin;
     private string _connectionString = string.Empty;
@@ -38,6 +41,7 @@ public sealed class DemoApiFactory : WebApplicationFactory<Program>, IAsyncLifet
         builder.UseSetting("ConnectionStrings:Bindex", _connectionString);
         builder.UseSetting("Bindex:Database:MigrateOnStartup", "true");
         builder.UseSetting("Bindex:Demo:Enabled", "true");
+        builder.UseSetting("Bindex:Auth:Mode", AuthMode);
     }
 
     private static async Task Execute(string connectionString, string sql)
