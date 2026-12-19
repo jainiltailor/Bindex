@@ -155,6 +155,36 @@ export type LinkDiscovery = {
   suggestions: LinkSuggestion[]
 }
 
+export type Role = 'Admin' | 'Mapper' | 'Auditor' | 'Viewer'
+export const roles: Role[] = ['Admin', 'Mapper', 'Auditor', 'Viewer']
+
+export type Me = {
+  id: string
+  userName: string
+  displayName: string
+  role: Role
+  authDisabled: boolean
+}
+
+export type AuthStatus = {
+  setupRequired: boolean
+  mode: 'Local' | 'Disabled'
+}
+
+export type PlatformUser = {
+  id: string
+  userName: string
+  displayName: string
+  role: Role
+  isDisabled: boolean
+  isLocked: boolean
+  createdAt: string
+  lastSignInAt: string | null
+}
+
+/** Fired when the API answers 401 to a signed-in call, so the app can show the sign-in page again. */
+export const unauthorizedEvent = 'bindex:unauthorized'
+
 export class ApiError extends Error {
   readonly status: number
 
@@ -167,6 +197,9 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, init)
   if (response.status === 204) return undefined as T
+  if (response.status === 401 && !path.startsWith('/auth/')) {
+    window.dispatchEvent(new Event(unauthorizedEvent))
+  }
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`
     try {
@@ -217,6 +250,18 @@ export const api = {
   dismiss: (id: string) => request<ReviewItem>(`/review/${id}/dismiss`, { method: 'POST' }),
   reopen: (id: string) => request<ReviewItem>(`/review/${id}/reopen`, { method: 'POST' }),
   discoverLinks: () => request<LinkDiscovery>('/discovery/links', { method: 'POST' }),
+  authStatus: () => request<AuthStatus>('/auth/status'),
+  me: () => request<Me>('/auth/me'),
+  login: (userName: string, password: string) => request<Me>('/auth/login', json('POST', { userName, password })),
+  setup: (userName: string, displayName: string, password: string) =>
+    request<Me>('/auth/setup', json('POST', { userName, displayName, password })),
+  logout: () => request<void>('/auth/logout', { method: 'POST' }),
+  users: () => request<PlatformUser[]>('/users'),
+  createUser: (body: { userName: string; displayName: string; password: string; role: Role }) =>
+    request<PlatformUser>('/users', json('POST', body)),
+  updateUser: (id: string, body: { role?: Role; isDisabled?: boolean; displayName?: string }) =>
+    request<PlatformUser>(`/users/${id}`, json('PATCH', body)),
+  setPassword: (id: string, password: string) => request<PlatformUser>(`/users/${id}/password`, json('POST', { password })),
 }
 
 function json(method: string, body: unknown): RequestInit {

@@ -115,6 +115,10 @@ How each sync is applied as versions, and how the audit log detects tampering: [
 
 A deliberately messy demo estate (SQL Server, PostgreSQL and CSV sources plus an answer key) lives in [`samples/demo-estate`](samples/demo-estate/README.md). Load it with `docker compose --profile demo up -d`.
 
+## Sign-in
+
+The first visit to the web app asks you to create the first administrator. Roles, sessions and lockout are described in [docs/security.md](docs/security.md).
+
 ## Develop
 
 ```bash

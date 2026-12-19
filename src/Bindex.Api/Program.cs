@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json.Serialization;
+using Bindex.Api.Auth;
 using Bindex.Api.Contracts;
 using Bindex.Api.Demo;
 using Bindex.Api.Endpoints;
@@ -19,6 +20,7 @@ builder.Services.AddBindexData(
     builder.Configuration.GetConnectionString("Bindex")
         ?? throw new InvalidOperationException("Connection string 'Bindex' is missing."));
 builder.Services.AddBindexPipeline();
+builder.Services.AddBindexAuth(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<BindexDbContext>("database");
 
 var app = builder.Build();
@@ -30,8 +32,12 @@ if (app.Configuration.GetValue<bool>("Bindex:Database:MigrateOnStartup"))
     await scope.ServiceProvider.GetRequiredService<BindexDbContext>().Database.MigrateAsync();
 }
 
+await app.InitialiseBindexAuthAsync();
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
@@ -50,14 +56,18 @@ api.MapGet("/info", (IHostEnvironment environment) =>
         new ApiInfo("Bindex", ApiVersion.Current, environment.EnvironmentName))
     .WithName("GetInfo");
 
-api.MapEntityEndpoints();
-api.MapAuditEndpoints();
-api.MapSourceEndpoints();
-api.MapReviewEndpoints();
+api.MapAuthEndpoints();
+
+// Everything below needs a signed-in user; anything that changes data also needs the Mapper or Admin role.
+var secured = api.MapGroup(string.Empty).RequireReadAndMapperForWrites();
+secured.MapEntityEndpoints();
+secured.MapAuditEndpoints();
+secured.MapSourceEndpoints();
+secured.MapReviewEndpoints();
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {
-    api.MapDemoEndpoints();
+    secured.MapDemoEndpoints();
 }
 
 await app.RunAsync();

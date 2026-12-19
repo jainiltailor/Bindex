@@ -660,3 +660,32 @@ code {
   font-size: 14px;
   color: var(--text-muted);
 }
+
+/* ---- Sign-in -------------------------------------------------------------------------------- */
+
+.signin {
+  max-width: 440px;
+  margin: 10vh auto 0;
+  padding: 0 16px;
+}
+
+.signin h1 {
+  margin: 0 0 4px;
+}
+
+.signin .source-form {
+  grid-template-columns: 1fr;
+}
+
+.signin-wait {
+  margin: 20vh auto;
+  text-align: center;
+}
+
+.topbar .user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
