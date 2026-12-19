@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bindex.AuditVerify</RootNamespace>
+    <AssemblyName>bindex-audit-verify</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bindex.Data\Bindex.Data.csproj" />
+  </ItemGroup>
+
+</Project>

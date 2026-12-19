@@ -20,6 +20,8 @@ All endpoints are under `/api` and return JSON. Enum values (entity types, deriv
 | --- | --- |
 | `GET /api/audit?limit=&beforeId=&eventType=` | Events newest first. For the next page, pass the last `id` you received as `beforeId` |
 | `GET /api/audit/verify` | `{ isValid, eventsChecked, firstBrokenEventId }` after recomputing the whole hash chain |
+| `GET /api/audit/export?format=&from=&to=` | Downloads the audit log as `csv` (default) or `ndjson`, oldest first, streamed. `from` (inclusive) and `to` (exclusive) filter on when Bindex recorded the event. Every row carries `previous_hash` and `hash`, so the file can be verified offline |
+| `GET /api/audit/report?from=&to=` | A report to file with an export: event counts by type and channel, first and last event id, whether the range chains correctly on its own, and whether the whole chain is intact |
 
 ## Sources
 

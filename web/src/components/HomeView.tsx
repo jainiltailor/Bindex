@@ -59,6 +59,12 @@ export function HomeView({ onDataChanged }: Props) {
             </span>
           )}
         </h3>
+        <p className="export-links">
+          Export: <a href="/api/audit/export?format=csv">CSV</a> · <a href="/api/audit/export?format=ndjson">NDJSON</a> ·{' '}
+          <a href="/api/audit/report" target="_blank" rel="noreferrer">
+            verification report
+          </a>
+        </p>
         <Timeline entries={recent} />
       </div>
     </section>
