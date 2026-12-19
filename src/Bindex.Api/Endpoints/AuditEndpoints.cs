@@ -1,4 +1,5 @@
 using Bindex.Api.Contracts;
+using Bindex.Data.Export;
 using Bindex.Data.Queries;
 using Bindex.Data.Sync;
 
@@ -19,6 +20,42 @@ public static class AuditEndpoints
         audit.MapGet("/verify", async (AuditLog log, CancellationToken ct) => Results.Ok(await log.VerifyAsync(ct)))
             .WithName("VerifyAuditChain");
 
+        audit.MapGet("/export", (string? format, DateTimeOffset? from, DateTimeOffset? to, AuditExporter exporter, TimeProvider clock) =>
+        {
+            if (!TryParseFormat(format, out var parsed))
+            {
+                return Results.ValidationProblem(new Dictionary<string, string[]> { ["format"] = ["Use 'csv' or 'ndjson'."] });
+            }
+
+            var stamp = clock.GetUtcNow().ToString("yyyyMMdd'T'HHmmss'Z'", System.Globalization.CultureInfo.InvariantCulture);
+            var (contentType, extension) = parsed == AuditExportFormat.Csv ? ("text/csv", "csv") : ("application/x-ndjson", "ndjson");
+            return Results.Stream(
+                stream => exporter.WriteAsync(stream, parsed, from, to),
+                contentType,
+                $"bindex-audit-{stamp}.{extension}");
+        }).WithName("ExportAudit");
+
+        audit.MapGet("/report", async (DateTimeOffset? from, DateTimeOffset? to, AuditExporter exporter, TimeProvider clock, CancellationToken ct) =>
+            Results.Ok(await exporter.ReportAsync(from, to, clock.GetUtcNow(), ct)))
+            .WithName("AuditRangeReport");
+
         return api;
+    }
+
+    private static bool TryParseFormat(string? text, out AuditExportFormat format)
+    {
+        format = AuditExportFormat.Csv;
+        if (string.IsNullOrWhiteSpace(text) || text.Equals("csv", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (text.Equals("ndjson", StringComparison.OrdinalIgnoreCase) || text.Equals("jsonl", StringComparison.OrdinalIgnoreCase))
+        {
+            format = AuditExportFormat.Ndjson;
+            return true;
+        }
+
+        return false;
     }
 }

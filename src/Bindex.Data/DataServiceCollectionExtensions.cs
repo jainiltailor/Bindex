@@ -16,6 +16,7 @@ public static class DataServiceCollectionExtensions
         services.AddScoped<AccessQueries>();
         services.AddScoped<AuditQueries>();
         services.AddScoped<Sync.AuditLog>();
+        services.AddScoped<Export.AuditExporter>();
         services.AddScoped<Sync.SnapshotApplier>();
         services.AddScoped<Sync.ReviewTracker>();
         services.AddSingleton(TimeProvider.System);

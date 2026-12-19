@@ -65,3 +65,28 @@ Day 1 records all 723 entities, every link and all 57 grants. Day 2 then detects
 | Other closed links | only those of removed cameras |
 
 The graph can still be read as it stood on day 1: an upgraded camera shows its old model at day-1 times and its new model now.
+
+## Exporting and verifying offline
+
+Auditors usually want the log outside the product. Bindex exports it as CSV (for spreadsheets) or NDJSON (for tools), from the API (`GET /api/audit/export`) or the web app's home page. Each row includes the event's `previous_hash` and `hash`.
+
+That makes an export verifiable **without access to Bindex**:
+
+```bash
+dotnet run --project tools/Bindex.AuditVerify -- bindex-audit-20260105T090000Z.ndjson
+```
+
+```text
+Records checked : 2657
+Anchor hash     : 0000000000000000000000000000000000000000000000000000000000000000
+Last hash       : 9303a8c3...
+RESULT          : VALID
+```
+
+The tool recomputes every hash and checks that each event points at the one before it. Edited, inserted or deleted rows are reported as `BROKEN at event N`, and the tool exits with code 1.
+
+- **Anchor hash:** the hash the slice continues from. An export that starts at the first event anchors to the genesis hash (all zeros).
+- **Chaining exports:** keep the last hash of each export. Pass it as `--anchor <hash>` when verifying the next export of a later range, to prove nothing was removed in between.
+- **Range report:** `GET /api/audit/report?from=&to=` gives counts by event type, the first and last event id, and both checks (the range on its own, and the whole chain). File it with the export.
+
+CSV cells that a spreadsheet would read as a formula (starting with `=`, `+`, `-` or `@`) are prefixed with an apostrophe, so opening an export can never run anything.
