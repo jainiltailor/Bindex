@@ -154,6 +154,22 @@ public sealed class AuditEvent
 }
 
 /// <summary>
+/// One thing a policy rule flagged, kept across syncs: it stays open while the rule still matches the subject
+/// and resolves itself when a later evaluation no longer finds it.
+/// </summary>
+public sealed class PolicyFinding
+{
+    public Guid Id { get; set; }
+    public required string RuleId { get; set; }
+    public Guid SubjectId { get; set; }
+    public required string Severity { get; set; }
+    public required string Message { get; set; }
+    public DateTimeOffset FirstSeenAt { get; set; }
+    public DateTimeOffset LastSeenAt { get; set; }
+    public DateTimeOffset? ResolvedAt { get; set; }
+}
+
+/// <summary>
 /// A point in the audit chain below which events were archived to a file and removed from the database.
 /// Verification of the remaining chain starts from <see cref="LastEventHash"/>.
 /// </summary>

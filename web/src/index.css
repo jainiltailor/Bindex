@@ -704,3 +704,26 @@ code {
 .provenance-detail {
   padding: 4px 0 8px 20px;
 }
+
+.severity {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.severity.high {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.severity.medium {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.severity.low {
+  color: var(--text-muted);
+}

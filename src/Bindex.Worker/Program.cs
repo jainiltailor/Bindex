@@ -14,6 +14,8 @@ builder.Services.AddHostedService<SyncScheduler>();
 builder.Services.Configure<Bindex.Data.Sync.AuditRetentionOptions>(
     builder.Configuration.GetSection(Bindex.Data.Sync.AuditRetentionOptions.SectionName));
 builder.Services.AddHostedService<AuditRetentionJob>();
+builder.Services.Configure<Bindex.Data.Policies.PolicyOptions>(
+    builder.Configuration.GetSection(Bindex.Data.Policies.PolicyOptions.SectionName));
 
 var host = builder.Build();
 await host.RunAsync();

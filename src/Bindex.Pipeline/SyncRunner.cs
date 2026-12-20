@@ -38,6 +38,7 @@ public sealed partial class SyncRunner(
     BindexDbContext db,
     SnapshotApplier applier,
     ReviewTracker review,
+    PolicyAlerts policies,
     ConnectorFactory connectors,
     TimeProvider time,
     ILogger<SyncRunner> logger)
@@ -113,6 +114,7 @@ public sealed partial class SyncRunner(
         }
 
         await db.SaveChangesAsync(ct);
+        await policies.EvaluateAndAlertAsync(at, ct);
         LogApplied(logger, sources.Count, report.AuditEvents);
         return new SyncRunResult(at, true, null, results, report, snapshot.Identities.Conflicts.Count, snapshot.Links.Review.Count);
     }

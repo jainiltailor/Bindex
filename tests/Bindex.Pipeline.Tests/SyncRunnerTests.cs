@@ -5,6 +5,8 @@ using Bindex.DemoEstate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using Bindex.Data.Policies;
 
 namespace Bindex.Pipeline.Tests;
 
@@ -125,6 +127,24 @@ public class SyncRunnerTests
     }
 
     /// <summary>A canonical store, a demo access control database, the HR CSV, and a runner wired to them.</summary>
+    [PostgresFact]
+    public async Task NewPolicyFindingsArePostedToTheWebhookOnce()
+    {
+        using var hook = new WebhookCatcher();
+        await using var env = await Environment.CreateAsync(policyOptions: new PolicyOptions { WebhookUrl = hook.Url });
+
+        await env.RunAsync();
+        env.Clock.Now = Start.AddHours(2);
+        await env.RunAsync();
+
+        // HR marks some people as leavers whose group memberships were never removed.
+        var body = Assert.Single(hook.Bodies);
+        Assert.Contains("leaver-holds-access", body, StringComparison.Ordinal);
+        var open = await env.Store.PolicyFindings.Where(f => f.ResolvedAt == null).ToListAsync();
+        Assert.NotEmpty(open);
+        Assert.All(open, f => Assert.Equal(PolicyEvaluator.LeaverAccess, f.RuleId));
+    }
+
     private sealed class Environment : IAsyncDisposable
     {
         private Environment(ScratchDatabase storeDb, ScratchDatabase accessDb, BindexDbContext store, ManualClock clock, SyncRunner runner)
@@ -142,7 +162,9 @@ public class SyncRunnerTests
         public ManualClock Clock { get; }
         public SyncRunner Runner { get; }
 
-        public static async Task<Environment> CreateAsync(bool withSecret = true)
+        private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(5) };
+
+        public static async Task<Environment> CreateAsync(bool withSecret = true, PolicyOptions? policyOptions = null)
         {
             var storeDb = await ScratchDatabase.CreateAsync("bindex_store");
             var accessDb = await ScratchDatabase.CreateAsync("bindex_src");
@@ -169,7 +191,12 @@ public class SyncRunnerTests
                 .AddInMemoryCollection(withSecret ? new Dictionary<string, string?> { ["Sources:access_control"] = accessDb.ConnectionString } : [])
                 .Build();
             var clock = new ManualClock(Start);
-            var runner = new SyncRunner(store, new SnapshotApplier(store, new AuditLog(store)), new ReviewTracker(store), new ConnectorFactory(configuration), clock, NullLogger<SyncRunner>.Instance);
+            var policies = new PolicyAlerts(
+                new PolicyEvaluator(store, Options.Create(policyOptions ?? new PolicyOptions())),
+                Options.Create(policyOptions ?? new PolicyOptions()),
+                Http,
+                NullLogger<PolicyAlerts>.Instance);
+            var runner = new SyncRunner(store, new SnapshotApplier(store, new AuditLog(store)), new ReviewTracker(store), policies, new ConnectorFactory(configuration), clock, NullLogger<SyncRunner>.Instance);
             return new Environment(storeDb, accessDb, store, clock, runner);
         }
 
@@ -181,5 +208,57 @@ public class SyncRunnerTests
             await StoreDb.DisposeAsync();
             await AccessDb.DisposeAsync();
         }
+    }
+}
+
+/// <summary>A tiny local HTTP endpoint that records every request body it receives.</summary>
+internal sealed class WebhookCatcher : IDisposable
+{
+    private readonly System.Net.HttpListener _listener = new();
+    private readonly Task _loop;
+
+    public WebhookCatcher()
+    {
+        var probe = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        probe.Start();
+        var port = ((System.Net.IPEndPoint)probe.LocalEndpoint).Port;
+        probe.Stop();
+        Url = $"http://127.0.0.1:{port}/hook/";
+        _listener.Prefixes.Add(Url);
+        _listener.Start();
+        _loop = Task.Run(async () =>
+        {
+            while (_listener.IsListening)
+            {
+                System.Net.HttpListenerContext context;
+                try
+                {
+                    context = await _listener.GetContextAsync();
+                }
+                catch (Exception ex) when (ex is System.Net.HttpListenerException or ObjectDisposedException or InvalidOperationException)
+                {
+                    return;
+                }
+
+                using (var reader = new StreamReader(context.Request.InputStream))
+                {
+                    Bodies.Add(await reader.ReadToEndAsync());
+                }
+
+                context.Response.StatusCode = 204;
+                context.Response.Close();
+            }
+        });
+    }
+
+    public string Url { get; }
+
+    public System.Collections.Concurrent.ConcurrentBag<string> Bodies { get; } = [];
+
+    public void Dispose()
+    {
+        _listener.Stop();
+        _listener.Close();
+        _loop.Wait(TimeSpan.FromSeconds(2));
     }
 }
