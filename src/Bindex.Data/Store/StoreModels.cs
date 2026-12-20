@@ -9,6 +9,9 @@ namespace Bindex.Data.Store;
 /// </summary>
 public sealed class SourceSystem
 {
+    /// <summary>Kind given to sources that appear in mapped data but were never registered (the demo, for example).</summary>
+    public const string UnregisteredKind = "unregistered";
+
     public Guid Id { get; set; }
     public required string Name { get; set; }
     public required string Kind { get; set; }

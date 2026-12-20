@@ -101,6 +101,23 @@ public static class EntityEndpoints
             Results.Ok((await audit.TimelineAsync(id, limit ?? 200, ct)).Select(AuditEntryDto.Of)))
             .WithName("GetEntityTimeline");
 
+        // "Why is this here?": the source rows behind an entity, edge or grant.
+        entities.MapGet("/{id:guid}/sources", async (Guid id, GraphQueries queries, ProvenanceQueries provenance, CancellationToken ct) =>
+            await queries.GetEntityAsync(id, null, ct) is null
+                ? Results.NotFound()
+                : Results.Ok((await provenance.GetEntitySourcesAsync(id, ct)).Select(SourceRowDto.Of)))
+            .WithName("GetEntitySources");
+
+        api.MapGet("/edges/{id:guid}/evidence", async (Guid id, ProvenanceQueries provenance, CancellationToken ct) =>
+            await provenance.GetEdgeAsync(id, ct) is { } edge ? Results.Ok(LinkProvenanceDto.Of(edge)) : Results.NotFound())
+            .WithTags("Provenance")
+            .WithName("GetEdgeEvidence");
+
+        api.MapGet("/grants/{id:guid}/evidence", async (Guid id, ProvenanceQueries provenance, CancellationToken ct) =>
+            await provenance.GetGrantAsync(id, ct) is { } grant ? Results.Ok(LinkProvenanceDto.Of(grant)) : Results.NotFound())
+            .WithTags("Provenance")
+            .WithName("GetGrantEvidence");
+
         return api;
     }
 
