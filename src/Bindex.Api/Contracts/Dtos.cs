@@ -84,3 +84,22 @@ public sealed record EffectiveAccessDto(
 
 /// <summary>An entity that can reach a resource through <see cref="Grant"/>.</summary>
 public sealed record AccessHolderDto(EntityDto Entity, GrantDto Grant, IReadOnlyList<EntityDto> Via, bool Wildcard);
+
+public sealed record SourceRowDto(Guid RecordId, string Source, string SourceKind, string SourceObject, string RowKey, DateTimeOffset ExtractedAt)
+{
+    public static SourceRowDto Of(SourceRowInfo r) => new(r.RecordId, r.Source, r.SourceKind, r.SourceObject, r.RowKey, r.ExtractedAt);
+}
+
+public sealed record LinkProvenanceDto(
+    string Kind,
+    Guid Id,
+    LinkDerivation Derivation,
+    double Confidence,
+    string? RuleId,
+    DateTimeOffset ValidFrom,
+    DateTimeOffset? ValidTo,
+    IReadOnlyList<SourceRowDto> Evidence)
+{
+    public static LinkProvenanceDto Of(LinkProvenance p) =>
+        new(p.Kind.ToString(), p.Id, p.Derivation, p.Confidence, p.RuleId, p.ValidFrom, p.ValidTo, [.. p.Evidence.Select(SourceRowDto.Of)]);
+}

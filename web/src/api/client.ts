@@ -62,6 +62,26 @@ export type ChainVerification = {
   firstBrokenEventId: number | null
 }
 
+export type SourceRow = {
+  recordId: string
+  source: string
+  sourceKind: string
+  sourceObject: string
+  rowKey: string
+  extractedAt: string
+}
+
+export type LinkProvenance = {
+  kind: 'Edge' | 'Grant'
+  id: string
+  derivation: string
+  confidence: number
+  ruleId: string | null
+  validFrom: string
+  validTo: string | null
+  evidence: SourceRow[]
+}
+
 export type ApiInfo = { name: string; version: string; environment: string }
 
 export type DemoSyncResult = {
@@ -234,6 +254,9 @@ export const api = {
   access: (id: string, asOf?: string) => request<EffectiveAccess>(`/entities/${id}/access${query({ asOf })}`),
   holders: (id: string, asOf?: string) => request<AccessHolder[]>(`/entities/${id}/holders${query({ type: 'User', asOf })}`),
   timeline: (id: string) => request<AuditEntry[]>(`/entities/${id}/timeline`),
+  entitySources: (id: string) => request<SourceRow[]>(`/entities/${id}/sources`),
+  edgeEvidence: (id: string) => request<LinkProvenance>(`/edges/${id}/evidence`),
+  grantEvidence: (id: string) => request<LinkProvenance>(`/grants/${id}/evidence`),
   audit: (limit = 50, beforeId?: number) => request<AuditEntry[]>(`/audit${query({ limit, beforeId })}`),
   verify: () => request<ChainVerification>('/audit/verify'),
   loadDemo: (day: 1 | 2) => request<DemoSyncResult>(`/demo/sync?day=${day}`, { method: 'POST' }),

@@ -15,6 +15,7 @@ public static class DataServiceCollectionExtensions
         services.AddScoped<GraphQueries>();
         services.AddScoped<AccessQueries>();
         services.AddScoped<AuditQueries>();
+        services.AddScoped<ProvenanceQueries>();
         services.AddScoped<Sync.AuditLog>();
         services.AddScoped<Export.AuditExporter>();
         services.AddScoped<Sync.SnapshotApplier>();

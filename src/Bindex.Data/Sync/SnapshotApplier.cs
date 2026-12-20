@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Bindex.Core.Mapping;
 using Bindex.Core.Model;
 using Bindex.Core.Resolution;
 using Bindex.Data.Store;
@@ -73,6 +74,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         var currentVersions = await db.EntityVersions.Where(v => v.ValidTo == null).ToDictionaryAsync(v => v.EntityId, ct);
         var ids = new Dictionary<EntityRef, Guid>();
         var present = new HashSet<Guid>();
+        var evidence = new Dictionary<(SubjectKind, Guid), IReadOnlyList<SourceRowRef>>();
 
         foreach (var entity in identities.Entities)
         {
@@ -121,6 +123,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
 
             ids[new EntityRef(entity.Type, entity.Key)] = row.Id;
             present.Add(row.Id);
+            evidence[(SubjectKind.Entity, row.Id)] = entity.Origins;
         }
 
         // Entities missing from this snapshot: count the miss; remove once the limit is reached.
@@ -148,7 +151,13 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
 
         foreach (var edge in openEdges)
         {
-            if (wantedEdges.Remove((edge.Type, edge.FromEntityId, edge.ToEntityId)) || grace.Contains(edge.FromEntityId) || grace.Contains(edge.ToEntityId))
+            if (wantedEdges.Remove((edge.Type, edge.FromEntityId, edge.ToEntityId), out var kept))
+            {
+                evidence[(SubjectKind.Edge, edge.Id)] = kept.Evidence;
+                continue;
+            }
+
+            if (grace.Contains(edge.FromEntityId) || grace.Contains(edge.ToEntityId))
             {
                 continue;
             }
@@ -173,6 +182,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
                 ValidFrom = at,
             };
             db.Edges.Add(edge);
+            evidence[(SubjectKind.Edge, edge.Id)] = link.Evidence;
             drafts.Add(new AuditEventDraft(EventTypes.EdgeAdded, SubjectKind.Edge, edge.Id, null,
                 EdgeJson(type, link.From, link.To, link.Derivation, link.Confidence.Value), at, Actor: options.Actor));
             edgesAdded++;
@@ -186,7 +196,13 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
 
         foreach (var grant in openGrants)
         {
-            if (wantedGrants.Remove((grant.PrincipalId, grant.Privilege, grant.ResourceId)) || grace.Contains(grant.PrincipalId) || grace.Contains(grant.ResourceId))
+            if (wantedGrants.Remove((grant.PrincipalId, grant.Privilege, grant.ResourceId), out var kept))
+            {
+                evidence[(SubjectKind.Grant, grant.Id)] = kept.Evidence;
+                continue;
+            }
+
+            if (grace.Contains(grant.PrincipalId) || grace.Contains(grant.ResourceId))
             {
                 continue;
             }
@@ -211,6 +227,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
                 ValidFrom = at,
             };
             db.Grants.Add(grant);
+            evidence[(SubjectKind.Grant, grant.Id)] = link.Evidence;
             drafts.Add(new AuditEventDraft(EventTypes.GrantAdded, SubjectKind.Grant, grant.Id, null,
                 GrantJson(link.Principal, privilege, link.Resource, link.Derivation, link.Confidence.Value), at, Actor: options.Actor));
             grantsAdded++;
@@ -231,6 +248,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
             removed++;
         }
 
+        await new ProvenanceWriter(db).WriteAsync(evidence, at, ct);
         await db.SaveChangesAsync(ct);
         await audit.AppendAsync(drafts, DateTimeOffset.UtcNow, ct);
         await transaction.CommitAsync(ct);

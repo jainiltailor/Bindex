@@ -73,14 +73,21 @@ public static partial class SourceEndpoints
                 return Results.ValidationProblem(problems);
             }
 
-            if (await db.Sources.AnyAsync(s => s.Name == request.Name, ct))
+            var existing = await db.Sources.SingleOrDefaultAsync(s => s.Name == request.Name, ct);
+            if (existing is not null && existing.Kind != SourceSystem.UnregisteredKind)
             {
                 return Results.Conflict(new { error = $"A source named '{request.Name}' already exists." });
             }
 
-            var source = new SourceSystem { Id = Guid.CreateVersion7(), Name = request.Name, Kind = request.Kind, CreatedAt = time.GetUtcNow() };
+            // A name already seen in mapped data (but never registered) is adopted, so its provenance keeps its history.
+            var source = existing ?? new SourceSystem { Id = Guid.CreateVersion7(), Name = request.Name, Kind = request.Kind, CreatedAt = time.GetUtcNow() };
+            source.Kind = request.Kind;
             Apply(source, request);
-            db.Sources.Add(source);
+            if (existing is null)
+            {
+                db.Sources.Add(source);
+            }
+
             await db.SaveChangesAsync(ct);
             return Results.Created($"/api/sources/{source.Id}", SourceDto.Of(source, true));
         }).WithName("CreateSource");

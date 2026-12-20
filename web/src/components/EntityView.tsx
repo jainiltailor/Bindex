@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, type AccessHolder, type AuditEntry, type EffectiveAccess, type Entity, type Grant, type Graph } from '../api/client'
 import { formatDateTime, toIsoUtc } from '../lib/format'
 import { GraphView } from './GraphView'
+import { Provenance } from './Provenance'
 import { Timeline } from './Timeline'
 import { TypeBadge } from './TypeBadge'
 
@@ -111,6 +112,10 @@ export function EntityView({ id, onSelect }: Props) {
           <div className="card">
             <h3>Relationships</h3>
             <GraphView graph={state.graph} onSelect={onSelect} />
+          </div>
+
+          <div className="card">
+            <Provenance entity={state.entity} graph={state.graph} grants={state.grants} />
           </div>
 
           <div className="columns">
