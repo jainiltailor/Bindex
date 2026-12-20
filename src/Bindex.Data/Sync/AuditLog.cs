@@ -20,7 +20,8 @@ public sealed record AuditEventDraft(
     string? Actor = null);
 
 /// <summary>The outcome of checking the hash chain.</summary>
-public sealed record ChainVerification(bool IsValid, long EventsChecked, long? FirstBrokenEventId);
+/// <remarks><see cref="AnchorEventId"/> is the last archived event when older events were moved out by retention.</remarks>
+public sealed record ChainVerification(bool IsValid, long EventsChecked, long? FirstBrokenEventId, long? AnchorEventId = null);
 
 /// <summary>
 /// The append-only audit log. Each event's hash covers its own content and the previous event's hash,
@@ -79,20 +80,30 @@ public sealed class AuditLog(BindexDbContext db)
     /// <summary>Recomputes every hash in order and reports the first event that does not match.</summary>
     public async Task<ChainVerification> VerifyAsync(CancellationToken ct = default)
     {
-        var previous = GenesisHash;
+        // After retention, the remaining chain starts from the hash of the last archived event.
+        var anchor = await db.AuditCheckpoints.AsNoTracking().OrderByDescending(c => c.LastEventId).FirstOrDefaultAsync(ct);
+        var previous = anchor?.LastEventHash ?? GenesisHash;
+        var afterId = anchor?.LastEventId ?? 0;
         long checkedCount = 0;
-        await foreach (var audit in db.AuditEvents.AsNoTracking().OrderBy(e => e.Id).AsAsyncEnumerable().WithCancellation(ct))
+        var query = db.AuditEvents.AsNoTracking().Where(e => e.Id > afterId).OrderBy(e => e.Id);
+        await foreach (var audit in query.AsAsyncEnumerable().WithCancellation(ct))
         {
             checkedCount++;
             if (!audit.PreviousHash.AsSpan().SequenceEqual(previous) || !ComputeHash(audit).AsSpan().SequenceEqual(audit.Hash))
             {
-                return new ChainVerification(false, checkedCount, audit.Id);
+                return new ChainVerification(false, checkedCount, audit.Id, anchor?.LastEventId);
             }
 
             previous = audit.Hash;
         }
 
-        return new ChainVerification(true, checkedCount, null);
+        // Events at or below the checkpoint must be gone; one left behind would mean the cut was tampered with.
+        if (anchor is not null && await db.AuditEvents.AnyAsync(e => e.Id <= anchor.LastEventId, ct))
+        {
+            return new ChainVerification(false, checkedCount, anchor.LastEventId, anchor.LastEventId);
+        }
+
+        return new ChainVerification(true, checkedCount, null, anchor?.LastEventId);
     }
 
     /// <summary>SHA-256 over the previous hash and a fixed text form of the event's content.</summary>

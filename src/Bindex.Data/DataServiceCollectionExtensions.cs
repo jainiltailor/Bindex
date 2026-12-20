@@ -20,6 +20,8 @@ public static class DataServiceCollectionExtensions
         services.AddScoped<Export.AuditExporter>();
         services.AddScoped<Sync.SnapshotApplier>();
         services.AddScoped<Sync.ReviewTracker>();
+        services.AddScoped<Sync.AuditRetention>();
+        services.AddOptions<Sync.AuditRetentionOptions>();
         services.AddSingleton(TimeProvider.System);
         return services;
     }

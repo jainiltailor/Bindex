@@ -20,6 +20,8 @@ builder.Services.AddBindexData(
     builder.Configuration.GetConnectionString("Bindex")
         ?? throw new InvalidOperationException("Connection string 'Bindex' is missing."));
 builder.Services.AddBindexPipeline();
+builder.Services.Configure<Bindex.Data.Sync.AuditRetentionOptions>(
+    builder.Configuration.GetSection(Bindex.Data.Sync.AuditRetentionOptions.SectionName));
 builder.Services.AddBindexAuth(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<BindexDbContext>("database");
 

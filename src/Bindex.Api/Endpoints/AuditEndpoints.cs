@@ -1,8 +1,10 @@
 using Bindex.Api.Auth;
 using Bindex.Api.Contracts;
+using Bindex.Data;
 using Bindex.Data.Export;
 using Bindex.Data.Queries;
 using Bindex.Data.Sync;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bindex.Api.Endpoints;
 
@@ -40,6 +42,18 @@ public static class AuditEndpoints
             Results.Ok(await exporter.ReportAsync(from, to, clock.GetUtcNow(), ct)))
             .RequireAuthorization(BindexPolicies.Audit)
             .WithName("AuditRangeReport");
+
+        // Retention: what has been archived, and running it now (it also runs daily in the worker when configured).
+        audit.MapGet("/checkpoints", async (BindexDbContext db, CancellationToken ct) =>
+            Results.Ok((await db.AuditCheckpoints.AsNoTracking().OrderBy(c => c.LastEventId).ToListAsync(ct)).Select(AuditCheckpointDto.Of)))
+            .RequireAuthorization(BindexPolicies.Audit)
+            .WithName("ListAuditCheckpoints");
+
+        audit.MapPost("/retention/run", async (AuditRetention retention, TimeProvider clock, CancellationToken ct) =>
+        {
+            var result = await retention.RunAsync(clock.GetUtcNow(), ct);
+            return Results.Ok(new AuditRetentionDto(result.Ran, result.Reason, result.Checkpoint is null ? null : AuditCheckpointDto.Of(result.Checkpoint)));
+        }).RequireAuthorization(BindexPolicies.Admin).WithName("RunAuditRetention");
 
         return api;
     }

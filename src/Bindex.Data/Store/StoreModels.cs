@@ -154,6 +154,23 @@ public sealed class AuditEvent
 }
 
 /// <summary>
+/// A point in the audit chain below which events were archived to a file and removed from the database.
+/// Verification of the remaining chain starts from <see cref="LastEventHash"/>.
+/// </summary>
+public sealed class AuditCheckpoint
+{
+    public long Id { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public long FirstEventId { get; set; }
+    public long LastEventId { get; set; }
+    public long EventCount { get; set; }
+    public byte[] LastEventHash { get; set; } = [];
+    public DateTimeOffset ArchivedBefore { get; set; }
+    public required string ArchiveFile { get; set; }
+    public required string ArchiveSha256 { get; set; }
+}
+
+/// <summary>
 /// Something a person should look at, kept across syncs: an identity conflict, a link that matched several
 /// entities or none, or a row a mapping could not use. It resolves itself when a later sync no longer sees it.
 /// </summary>
