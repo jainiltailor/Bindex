@@ -16,6 +16,7 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
     public DbSet<Evidence> Evidence => Set<Evidence>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
     public DbSet<AuditCheckpoint> AuditCheckpoints => Set<AuditCheckpoint>();
+    public DbSet<PolicyFinding> PolicyFindings => Set<PolicyFinding>();
     public DbSet<ReviewRecord> ReviewItems => Set<ReviewRecord>();
     public DbSet<PlatformUser> PlatformUsers => Set<PlatformUser>();
 
@@ -142,6 +143,16 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
             b.HasIndex(x => x.OccurredAt);
             b.HasIndex(x => new { x.SubjectKind, x.SubjectId });
             b.HasIndex(x => x.ObservedAt);
+        });
+
+        modelBuilder.Entity<PolicyFinding>(b =>
+        {
+            b.ToTable("policy_findings");
+            b.Property(x => x.RuleId).HasMaxLength(100);
+            b.Property(x => x.Severity).HasMaxLength(20);
+            b.Property(x => x.Message).HasMaxLength(1000);
+            b.HasIndex(x => new { x.RuleId, x.SubjectId }).IsUnique().HasFilter("resolved_at IS NULL").HasDatabaseName("ux_policy_findings_open");
+            b.HasIndex(x => x.ResolvedAt);
         });
 
         modelBuilder.Entity<AuditCheckpoint>(b =>

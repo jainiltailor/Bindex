@@ -121,3 +121,18 @@ public sealed record AuditCheckpointDto(
 }
 
 public sealed record AuditRetentionDto(bool Ran, string Reason, AuditCheckpointDto? Checkpoint);
+
+public sealed record PolicyFindingDto(
+    Guid Id,
+    string RuleId,
+    string Severity,
+    string Message,
+    EntityDto? Subject,
+    Guid SubjectId,
+    DateTimeOffset FirstSeenAt,
+    DateTimeOffset LastSeenAt,
+    DateTimeOffset? ResolvedAt);
+
+public sealed record PolicySummaryDto(string RuleId, string Severity, int Count);
+
+public sealed record PolicyRunDto(DateTimeOffset At, int NewFindings, int StillOpen, int Resolved);

@@ -2,6 +2,7 @@ using Bindex.Core.Mapping;
 using Bindex.Core.Resolution;
 using Bindex.Data.Sync;
 using Bindex.DemoEstate;
+using Bindex.Pipeline;
 
 namespace Bindex.Api.Demo;
 
@@ -19,7 +20,7 @@ public static class DemoSync
     public static RouteGroupBuilder MapDemoEndpoints(this RouteGroupBuilder api)
     {
         ArgumentNullException.ThrowIfNull(api);
-        api.MapPost("/demo/sync", async (int? day, SnapshotApplier applier, ReviewTracker review, CancellationToken ct) =>
+        api.MapPost("/demo/sync", async (int? day, SnapshotApplier applier, ReviewTracker review, PolicyAlerts policies, CancellationToken ct) =>
         {
             var d = day ?? 1;
             if (d is not (1 or 2))
@@ -31,7 +32,8 @@ public static class DemoSync
             var at = d == 2 ? Day2 : Day1;
             var report = await applier.ApplyAsync(snapshot.Identities, snapshot.Links, at, new SyncOptions(Actor: "demo"), ct);
             await review.RecordAsync(ReviewTracker.FromSnapshot(snapshot), at, ct);
-            return Results.Ok(new { report, review = snapshot.Links.Review.Count, conflicts = snapshot.Identities.Conflicts.Count, mappingIssues = snapshot.MappingIssues.Count });
+            var findings = await policies.EvaluateAndAlertAsync(at, ct);
+            return Results.Ok(new { report, newFindings = findings.New.Count, review = snapshot.Links.Review.Count, conflicts = snapshot.Identities.Conflicts.Count, mappingIssues = snapshot.MappingIssues.Count });
         }).WithTags("Demo").WithName("SyncDemoEstate");
 
         return api;

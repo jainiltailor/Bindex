@@ -20,6 +20,8 @@ builder.Services.AddBindexData(
     builder.Configuration.GetConnectionString("Bindex")
         ?? throw new InvalidOperationException("Connection string 'Bindex' is missing."));
 builder.Services.AddBindexPipeline();
+builder.Services.Configure<Bindex.Data.Policies.PolicyOptions>(
+    builder.Configuration.GetSection(Bindex.Data.Policies.PolicyOptions.SectionName));
 builder.Services.Configure<Bindex.Data.Sync.AuditRetentionOptions>(
     builder.Configuration.GetSection(Bindex.Data.Sync.AuditRetentionOptions.SectionName));
 builder.Services.AddBindexAuth(builder.Configuration);
@@ -66,6 +68,7 @@ secured.MapEntityEndpoints();
 secured.MapAuditEndpoints();
 secured.MapSourceEndpoints();
 secured.MapReviewEndpoints();
+secured.MapPolicyEndpoints();
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {

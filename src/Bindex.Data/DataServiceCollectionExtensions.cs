@@ -22,6 +22,8 @@ public static class DataServiceCollectionExtensions
         services.AddScoped<Sync.ReviewTracker>();
         services.AddScoped<Sync.AuditRetention>();
         services.AddOptions<Sync.AuditRetentionOptions>();
+        services.AddScoped<Policies.PolicyEvaluator>();
+        services.AddOptions<Policies.PolicyOptions>();
         services.AddSingleton(TimeProvider.System);
         return services;
     }

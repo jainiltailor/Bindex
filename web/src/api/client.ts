@@ -82,6 +82,22 @@ export type LinkProvenance = {
   evidence: SourceRow[]
 }
 
+export type PolicyFinding = {
+  id: string
+  ruleId: string
+  severity: 'high' | 'medium' | 'low'
+  message: string
+  subject: Entity | null
+  subjectId: string
+  firstSeenAt: string
+  lastSeenAt: string
+  resolvedAt: string | null
+}
+
+export type PolicySummary = { ruleId: string; severity: string; count: number }
+
+export type PolicyRun = { at: string; newFindings: number; stillOpen: number; resolved: number }
+
 export type ApiInfo = { name: string; version: string; environment: string }
 
 export type DemoSyncResult = {
@@ -273,6 +289,10 @@ export const api = {
   dismiss: (id: string) => request<ReviewItem>(`/review/${id}/dismiss`, { method: 'POST' }),
   reopen: (id: string) => request<ReviewItem>(`/review/${id}/reopen`, { method: 'POST' }),
   discoverLinks: () => request<LinkDiscovery>('/discovery/links', { method: 'POST' }),
+  findings: (status: 'open' | 'resolved' = 'open', rule?: string) =>
+    request<PolicyFinding[]>(`/policy/findings${query({ status, rule })}`),
+  policySummary: () => request<PolicySummary[]>('/policy/summary'),
+  evaluatePolicies: () => request<PolicyRun>('/policy/evaluate', { method: 'POST' }),
   authStatus: () => request<AuthStatus>('/auth/status'),
   me: () => request<Me>('/auth/me'),
   login: (userName: string, password: string) => request<Me>('/auth/login', json('POST', { userName, password })),

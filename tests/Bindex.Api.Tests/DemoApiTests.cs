@@ -127,6 +127,29 @@ public class DemoApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFactory
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}/sources", UriKind.Relative))).StatusCode);
     }
 
+    [PostgresFact]
+    public async Task ListsPolicyFindingsAfterADemoSync()
+    {
+        var client = factory.CreateClient();
+        var day1 = await Post(client, "/api/demo/sync?day=1");
+        Assert.True(day1.GetProperty("newFindings").GetInt32() >= 0);
+
+        var findings = (await Get(client, "/api/policy/findings?rule=leaver-holds-access")).EnumerateArray().ToList();
+        Assert.NotEmpty(findings);
+        Assert.All(findings, f =>
+        {
+            Assert.Equal("high", f.GetProperty("severity").GetString());
+            Assert.Equal("User", f.GetProperty("subject").GetProperty("type").GetString());
+        });
+
+        var summary = (await Get(client, "/api/policy/summary")).EnumerateArray().ToList();
+        Assert.Contains(summary, s => s.GetProperty("ruleId").GetString() == "leaver-holds-access");
+
+        var run = await Post(client, "/api/policy/evaluate");
+        Assert.Equal(0, run.GetProperty("newFindings").GetInt32());
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(new Uri("/api/policy/findings?status=maybe", UriKind.Relative))).StatusCode);
+    }
+
     private static async Task<JsonElement> Get(HttpClient client, string url)
     {
         var response = await client.GetAsync(new Uri(url, UriKind.Relative));
