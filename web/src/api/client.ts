@@ -98,6 +98,10 @@ export type PolicySummary = { ruleId: string; severity: string; count: number }
 
 export type PolicyRun = { at: string; newFindings: number; stillOpen: number; resolved: number }
 
+export type ReportDefinition = { name: string; title: string; description: string; columns: string[] }
+
+export type ReportData = { name: string; title: string; generatedAt: string; columns: string[]; rows: Record<string, string>[] }
+
 export type ApiInfo = { name: string; version: string; environment: string }
 
 export type DemoSyncResult = {
@@ -293,6 +297,9 @@ export const api = {
     request<PolicyFinding[]>(`/policy/findings${query({ status, rule })}`),
   policySummary: () => request<PolicySummary[]>('/policy/summary'),
   evaluatePolicies: () => request<PolicyRun>('/policy/evaluate', { method: 'POST' }),
+  reports: () => request<ReportDefinition[]>('/reports'),
+  report: (name: string) => request<ReportData>(`/reports/${name}?format=json`),
+  reportCsvUrl: (name: string) => `/api/reports/${name}?format=csv`,
   authStatus: () => request<AuthStatus>('/auth/status'),
   me: () => request<Me>('/auth/me'),
   login: (userName: string, password: string) => request<Me>('/auth/login', json('POST', { userName, password })),

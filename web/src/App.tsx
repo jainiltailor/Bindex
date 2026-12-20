@@ -4,13 +4,14 @@ import { AccountsView } from './components/AccountsView'
 import { EntityView } from './components/EntityView'
 import { FindingsView } from './components/FindingsView'
 import { HomeView } from './components/HomeView'
+import { ReportsView } from './components/ReportsView'
 import { SearchPanel } from './components/SearchPanel'
 import { ReviewView } from './components/ReviewView'
 import { SignInView } from './components/SignInView'
 import { SourcesView } from './components/SourcesView'
 
 // The current view lives in the URL hash (#/entity/<id>, #/sources), so views can be bookmarked and shared.
-type View = { kind: 'home' } | { kind: 'sources' } | { kind: 'review' } | { kind: 'findings' } | { kind: 'accounts' } | { kind: 'entity'; id: string }
+type View = { kind: 'home' } | { kind: 'sources' } | { kind: 'review' } | { kind: 'findings' } | { kind: 'reports' } | { kind: 'accounts' } | { kind: 'entity'; id: string }
 
 function readHash(): View {
   const match = /^#\/entity\/([0-9a-f-]{36})$/i.exec(window.location.hash)
@@ -18,6 +19,7 @@ function readHash(): View {
   if (window.location.hash === '#/sources') return { kind: 'sources' }
   if (window.location.hash === '#/review') return { kind: 'review' }
   if (window.location.hash === '#/findings') return { kind: 'findings' }
+  if (window.location.hash === '#/reports') return { kind: 'reports' }
   if (window.location.hash === '#/accounts') return { kind: 'accounts' }
   return { kind: 'home' }
 }
@@ -95,6 +97,9 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
           <button className={view.kind === 'findings' ? 'active' : ''} onClick={() => go({ kind: 'findings' })}>
             Findings
           </button>
+          <button className={view.kind === 'reports' ? 'active' : ''} onClick={() => go({ kind: 'reports' })}>
+            Reports
+          </button>
           {me.role === 'Admin' && !me.authDisabled && (
             <button className={view.kind === 'accounts' ? 'active' : ''} onClick={() => go({ kind: 'accounts' })}>
               Accounts
@@ -120,6 +125,7 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
           {view.kind === 'sources' && <SourcesView onDataChanged={dataChanged} />}
           {view.kind === 'review' && <ReviewView />}
           {view.kind === 'findings' && <FindingsView onSelect={select} />}
+          {view.kind === 'reports' && <ReportsView />}
           {view.kind === 'accounts' && <AccountsView currentUserId={me.id} />}
           {view.kind === 'home' && <HomeView onDataChanged={dataChanged} />}
         </main>
