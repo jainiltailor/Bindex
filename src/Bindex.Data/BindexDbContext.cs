@@ -15,6 +15,7 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
     public DbSet<AccessGrant> Grants => Set<AccessGrant>();
     public DbSet<Evidence> Evidence => Set<Evidence>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+    public DbSet<AuditCheckpoint> AuditCheckpoints => Set<AuditCheckpoint>();
     public DbSet<ReviewRecord> ReviewItems => Set<ReviewRecord>();
     public DbSet<PlatformUser> PlatformUsers => Set<PlatformUser>();
 
@@ -140,6 +141,15 @@ public sealed class BindexDbContext(DbContextOptions<BindexDbContext> options) :
             b.Property(x => x.After).HasColumnType("jsonb");
             b.HasIndex(x => x.OccurredAt);
             b.HasIndex(x => new { x.SubjectKind, x.SubjectId });
+            b.HasIndex(x => x.ObservedAt);
+        });
+
+        modelBuilder.Entity<AuditCheckpoint>(b =>
+        {
+            b.ToTable("audit_checkpoints");
+            b.Property(x => x.ArchiveFile).HasMaxLength(500);
+            b.Property(x => x.ArchiveSha256).HasMaxLength(64);
+            b.HasIndex(x => x.LastEventId).IsUnique();
         });
     }
 }

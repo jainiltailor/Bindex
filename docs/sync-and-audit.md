@@ -90,3 +90,32 @@ The tool recomputes every hash and checks that each event points at the one befo
 - **Range report:** `GET /api/audit/report?from=&to=` gives counts by event type, the first and last event id, and both checks (the range on its own, and the whole chain). File it with the export.
 
 CSV cells that a spreadsheet would read as a formula (starting with `=`, `+`, `-` or `@`) are prefixed with an apostrophe, so opening an export can never run anything.
+
+## Retention and archiving
+
+By default every audit event is kept. To keep only recent events in the database, set:
+
+```json
+"Bindex": {
+  "AuditRetention": {
+    "RetentionDays": 365,
+    "ArchiveDirectory": "/var/lib/bindex/audit-archive"
+  }
+}
+```
+
+The worker then runs retention once a day. An Admin can also run it at any time with `POST /api/audit/retention/run`.
+
+Each run removes old events without breaking the chain:
+
+1. Takes the chain lock, so nothing can be appended meanwhile.
+2. Writes every event observed before the cut-off to one gzip-compressed NDJSON file (`audit-<first id>-<last id>.ndjson.gz`), in the same format as `/api/audit/export?format=ndjson`.
+3. Checks that the archived events chain correctly from the previous checkpoint, or from the genesis hash on the first run. If they don't, the file is removed and nothing is deleted.
+4. Records a checkpoint holding the archived id range, the hash of the last archived event, and the archive file's SHA-256.
+5. Deletes the archived events in batches.
+
+The newest event is always kept, so new events keep chaining from it.
+
+`GET /api/audit/verify` starts from the latest checkpoint's hash and reports it as `anchorEventId`. It also fails if any event at or below the checkpoint is still present. `GET /api/audit/checkpoints` lists every checkpoint, so an auditor can match each archive file to its SHA-256 and hash range. `AuditRetention.VerifyArchiveAsync` checks an archive file on its own: file hash, internal chain, and both ends.
+
+Keep the archive directory on durable storage with its own backup. The database only keeps the checkpoints.

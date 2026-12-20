@@ -34,4 +34,21 @@ public class AuditExportApiTests(DemoApiFactory factory) : IClassFixture<DemoApi
         var bad = await client.GetAsync(new Uri("/api/audit/export?format=xml", UriKind.Relative));
         Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
     }
+
+    [PostgresFact]
+    public async Task RetentionIsOffByDefaultAndCheckpointsAreListed()
+    {
+        var client = factory.CreateClient();
+
+        var run = await client.PostAsync(new Uri("/api/audit/retention/run", UriKind.Relative), null);
+        Assert.Equal(HttpStatusCode.OK, run.StatusCode);
+        using (var doc = JsonDocument.Parse(await run.Content.ReadAsStringAsync()))
+        {
+            Assert.False(doc.RootElement.GetProperty("ran").GetBoolean());
+        }
+
+        var checkpoints = await client.GetStringAsync(new Uri("/api/audit/checkpoints", UriKind.Relative));
+        using var list = JsonDocument.Parse(checkpoints);
+        Assert.Equal(JsonValueKind.Array, list.RootElement.ValueKind);
+    }
 }

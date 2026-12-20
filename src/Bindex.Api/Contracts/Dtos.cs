@@ -103,3 +103,21 @@ public sealed record LinkProvenanceDto(
     public static LinkProvenanceDto Of(LinkProvenance p) =>
         new(p.Kind.ToString(), p.Id, p.Derivation, p.Confidence, p.RuleId, p.ValidFrom, p.ValidTo, [.. p.Evidence.Select(SourceRowDto.Of)]);
 }
+
+public sealed record AuditCheckpointDto(
+    long Id,
+    DateTimeOffset CreatedAt,
+    long FirstEventId,
+    long LastEventId,
+    long EventCount,
+    string LastEventHash,
+    DateTimeOffset ArchivedBefore,
+    string ArchiveFile,
+    string ArchiveSha256)
+{
+    public static AuditCheckpointDto Of(Bindex.Data.Store.AuditCheckpoint c) =>
+        new(c.Id, c.CreatedAt, c.FirstEventId, c.LastEventId, c.EventCount, Convert.ToHexStringLower(c.LastEventHash),
+            c.ArchivedBefore, c.ArchiveFile, c.ArchiveSha256);
+}
+
+public sealed record AuditRetentionDto(bool Ran, string Reason, AuditCheckpointDto? Checkpoint);

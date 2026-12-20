@@ -27,4 +27,4 @@ A row with no `valid_to` is current. Partial unique indexes guarantee at most on
 
 - Nothing is lost when a source changes, and the UI can show the graph at any past date.
 - Writes are slightly more work: a change is a close plus an insert.
-- The audit log will grow fastest. Partitioning it by month and archiving cold partitions is planned once ingestion produces real volumes.
+- The audit log will grow fastest. Retention archives old events to verified files and removes them (see docs/sync-and-audit.md); monthly table partitioning can be added later if delete batches become too slow.
