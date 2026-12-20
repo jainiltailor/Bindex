@@ -69,6 +69,7 @@ secured.MapAuditEndpoints();
 secured.MapSourceEndpoints();
 secured.MapReviewEndpoints();
 secured.MapPolicyEndpoints();
+secured.MapReportEndpoints();
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {
