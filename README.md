@@ -18,6 +18,31 @@ Most organisations already hold this data, but it sits in separate systems with 
 4. **Link:** relationships come from explicit keys, same-row evidence or admin rules. Each one carries its derivation, a confidence score and the evidence behind it.
 5. **Audit:** every sync is compared with the last one, and every change becomes an append-only, hash-chained audit event.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Customer systems
+        SQL[(SQL Server)]
+        PG[(PostgreSQL)]
+        CSV[/CSV exports/]
+    end
+    subgraph Bindex
+        W[Worker: scheduled syncs] --> C[Read-only connectors]
+        C --> M[Mapping engine]
+        M --> R[Identity and link resolution]
+        R --> A[Snapshot applier]
+        A --> DB[(Bindex store: temporal graph, provenance, hash-chained audit)]
+        DB --> P[Policy rules and alerts]
+        API[API] --> DB
+        WEB[Web app] --> API
+    end
+    SQL --> C
+    PG --> C
+    CSV --> C
+    P -->|webhook| CHAT[Teams / Slack]
+```
+
 ## Repository layout
 
 ```text
