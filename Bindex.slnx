@@ -21,5 +21,6 @@
   <Folder Name="/tools/">
     <Project Path="tools/Bindex.AuditVerify/Bindex.AuditVerify.csproj" />
     <Project Path="tools/Bindex.DemoEstate/Bindex.DemoEstate.csproj" />
+    <Project Path="tools/Bindex.LoadTest/Bindex.LoadTest.csproj" />
   </Folder>
 </Solution>

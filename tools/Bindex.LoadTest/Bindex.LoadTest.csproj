@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bindex.LoadTest</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bindex.Core\Bindex.Core.csproj" />
+    <ProjectReference Include="..\..\src\Bindex.Data\Bindex.Data.csproj" />
+    <ProjectReference Include="..\Bindex.DemoEstate\Bindex.DemoEstate.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -35,6 +35,12 @@ public sealed record SyncReport(
 /// </summary>
 public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
 {
+    /// <summary>
+    /// From this many new rows in one sync, they are written with PostgreSQL COPY instead of INSERT statements
+    /// (a first load of a large estate). Smaller syncs use ordinary inserts.
+    /// </summary>
+    public int BulkInsertThreshold { get; set; } = 5_000;
+
     private const long ApplyLockId = 7_426_002;
 
     public static class EventTypes
@@ -61,6 +67,28 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         options ??= new SyncOptions();
         at = at.ToUniversalTime();
 
+        audit.BulkInsertThreshold = BulkInsertThreshold;
+
+        // Large snapshots add hundreds of thousands of rows: detect changes once before saving, not on every query.
+        var autoDetect = db.ChangeTracker.AutoDetectChangesEnabled;
+        db.ChangeTracker.AutoDetectChangesEnabled = false;
+        try
+        {
+            return await ApplyCoreAsync(identities, links, at, options, ct);
+        }
+        finally
+        {
+            db.ChangeTracker.AutoDetectChangesEnabled = autoDetect;
+        }
+    }
+
+    private async Task<SyncReport> ApplyCoreAsync(
+        IdentityResolution identities,
+        LinkResolution links,
+        DateTimeOffset at,
+        SyncOptions options,
+        CancellationToken ct)
+    {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
 
         // One sync at a time: a second caller (the worker and a "sync now" request) waits here, then
@@ -249,6 +277,12 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         }
 
         await new ProvenanceWriter(db).WriteAsync(evidence, at, ct);
+        db.ChangeTracker.DetectChanges();
+        if (db.ChangeTracker.Entries().Count(e => e.State == EntityState.Added) >= BulkInsertThreshold && db.Database.IsNpgsql())
+        {
+            await BulkInsert.CopyAddedAsync(db, ct);
+        }
+
         await db.SaveChangesAsync(ct);
         await audit.AppendAsync(drafts, DateTimeOffset.UtcNow, ct);
         await transaction.CommitAsync(ct);
