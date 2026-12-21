@@ -87,6 +87,10 @@ npm install
 npm run dev
 ```
 
+### Option C: Kubernetes
+
+A Helm chart is in `deploy/helm/bindex`. See [docs/install.md](docs/install.md) for values, production settings and upgrades.
+
 ## Connecting your own sources
 
 Open **Sources** in the web app (or use the API in [docs/api.md](docs/api.md)) to register a CSV file, PostgreSQL or SQL Server database with its mapping. Connection strings stay out of the database: set them as environment variables named after the source's connection key, for example `Sources__camera_ops`.

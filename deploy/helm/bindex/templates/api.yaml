@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "bindex.fullname" . }}-api
+  labels:
+    {{- include "bindex.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels:
+      {{- include "bindex.selector" . | nindent 6 }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        {{- include "bindex.selector" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: api
+          image: {{ include "bindex.image" (dict "root" . "component" "api") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: Bindex__Database__MigrateOnStartup
+              value: "true"
+            {{- if and .Values.bootstrapAdmin.userName .Values.bootstrapAdmin.password }}
+            - name: Bindex__Auth__BootstrapAdminUserName
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "bindex.fullname" . }}-bootstrap-admin
+                  key: userName
+            - name: Bindex__Auth__BootstrapAdminPassword
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "bindex.fullname" . }}-bootstrap-admin
+                  key: password
+            {{- end }}
+            {{- include "bindex.commonEnv" . | nindent 12 }}
+          {{- include "bindex.envFrom" . | nindent 10 }}
+          readinessProbe:
+            httpGet:
+              path: /api/health/ready
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health/live
+              port: http
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "bindex.fullname" . }}-api
+  labels:
+    {{- include "bindex.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    {{- include "bindex.selector" . | nindent 4 }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
