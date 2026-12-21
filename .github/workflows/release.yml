@@ -1,0 +1,33 @@
+name: Release images
+
+# Pushing a tag such as v0.2.0 builds the three images and publishes them to GitHub Container Registry,
+# tagged with the version and "latest". The Helm chart pulls ghcr.io/<owner>/bindex-<component>:<version>.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Build and publish images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build and push
+        run: |
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          version="${GITHUB_REF_NAME#v}"
+          build() {
+            image="ghcr.io/${owner}/bindex-$1"
+            docker build -t "${image}:${version}" -t "${image}:latest" -f "$2" "$3"
+            docker push "${image}:${version}"
+            docker push "${image}:latest"
+          }
+          build api src/Bindex.Api/Dockerfile .
+          build worker src/Bindex.Worker/Dockerfile .
+          build web web/Dockerfile web

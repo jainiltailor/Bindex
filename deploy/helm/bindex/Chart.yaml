@@ -1,0 +1,7 @@
+apiVersion: v2
+name: bindex
+description: Self-hosted map of who has what, on which device, and why.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords: [cmdb, access-review, audit, asset-inventory]

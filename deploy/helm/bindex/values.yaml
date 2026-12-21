@@ -1,0 +1,96 @@
+# Default values for the Bindex chart. Override them with -f my-values.yaml or --set.
+
+image:
+  registry: ghcr.io
+  owner: jainiltailor
+  # Defaults to the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Connection to Bindex's own PostgreSQL database.
+database:
+  # Use a Secret you manage, with the full connection string under the given key.
+  existingSecret: ""
+  existingSecretKey: connection-string
+  # Or let the chart build the connection string (stored in a Secret the chart creates).
+  host: ""            # empty = the bundled PostgreSQL below
+  port: 5432
+  name: bindex
+  user: bindex
+  password: ""        # required unless existingSecret is set
+
+# A single-instance PostgreSQL for evaluation. Use a managed or replicated database in production.
+postgres:
+  enabled: true
+  image: postgres:17-alpine
+  storage: 10Gi
+  storageClassName: ""
+  resources: {}
+
+# The first administrator, created at start-up when no account exists yet. Remove once signed in.
+bootstrapAdmin:
+  userName: ""
+  password: ""
+
+# Connection strings for registered sources, by source name. Stored in a Secret as Sources__<name>.
+sources: {}
+#  camera_ops: "Server=sql01;Database=CameraOps;User Id=bindex_reader;Password=...;Encrypt=True"
+
+# Everything under Bindex: in appsettings, passed as environment variables (Bindex__Section__Key).
+config:
+  Policies:
+    LeaverAccess: "true"
+    UnassignedDevices: "true"
+    WebhookUrl: ""
+  Security:
+    SignInAttemptsPerMinute: "20"
+
+# Audit retention runs in the worker. Archive files need durable storage.
+auditRetention:
+  retentionDays: ""   # empty = keep every event
+  persistence:
+    enabled: false
+    existingClaim: ""
+    size: 20Gi
+    storageClassName: ""
+
+api:
+  replicas: 2
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 2Gi }
+
+worker:
+  # Keep a single worker: syncs and retention are serialised in the database, so more add nothing.
+  replicas: 1
+  resources:
+    requests: { cpu: 250m, memory: 1Gi }
+    limits: { memory: 8Gi }
+
+web:
+  replicas: 2
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 256Mi }
+
+# The ingress routes /api to the API and everything else to the web app.
+ingress:
+  enabled: true
+  className: ""
+  host: bindex.example.com
+  annotations: {}
+  tls:
+    enabled: false
+    secretName: ""
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]

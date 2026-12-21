@@ -1,0 +1,17 @@
+Bindex {{ .Chart.AppVersion }} is installed as "{{ .Release.Name }}".
+
+{{- if .Values.ingress.enabled }}
+Open https://{{ .Values.ingress.host }}/ once the ingress has an address.
+{{- else }}
+The ingress is off. The web app expects /api on the same origin, so route /api to
+{{ include "bindex.fullname" . }}-api:8080 and everything else to {{ include "bindex.fullname" . }}-web:8080.
+{{- end }}
+
+{{- if not .Values.bootstrapAdmin.userName }}
+The first person to open the web app creates the administrator account.
+{{- end }}
+{{- if and .Values.postgres.enabled (not .Values.database.host) }}
+
+The bundled PostgreSQL is a single instance meant for evaluation. Use a managed database in production
+(set database.host, or database.existingSecret).
+{{- end }}
