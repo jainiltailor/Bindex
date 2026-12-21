@@ -84,6 +84,23 @@ public class DemoInsightsApiTests(DemoApiFactory factory) : IClassFixture<DemoAp
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(new Uri("/api/reports/models?format=xls", UriKind.Relative))).StatusCode);
     }
 
+    [PostgresFact]
+    public async Task OverviewSummarisesTheEstate()
+    {
+        var client = factory.CreateClient();
+        await Post(client, "/api/demo/sync?day=1");
+
+        var overview = await Get(client, "/api/overview");
+
+        Assert.Equal(200, overview.GetProperty("entities").GetProperty("User").GetInt32());
+        Assert.Equal(503, overview.GetProperty("entities").GetProperty("Device").GetInt32());
+        Assert.Equal(57, overview.GetProperty("grants").GetInt32());
+        Assert.True(overview.GetProperty("relationships").GetProperty("RUNS").GetInt32() > 0);
+        Assert.True(overview.GetProperty("openFindings").GetProperty("high").GetInt32() > 0);
+        Assert.Equal(JsonValueKind.Array, overview.GetProperty("sources").ValueKind);
+        Assert.NotEqual(JsonValueKind.Null, overview.GetProperty("lastChangeAt").ValueKind);
+    }
+
     private static async Task<JsonElement> Get(HttpClient client, string url)
     {
         var response = await client.GetAsync(new Uri(url, UriKind.Relative));

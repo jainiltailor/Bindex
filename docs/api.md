@@ -85,3 +85,7 @@ comes back is reopened.
 curl -X POST "http://localhost:5080/api/demo/sync?day=1"
 curl "http://localhost:5080/api/entities?type=device&q=NTG-01-CAM-002"
 ```
+
+## Overview
+
+`GET /api/overview` returns everything the dashboard shows in one call: current entity counts by type, relationship counts by type, current grants, open findings by severity, open review items, registered sources with their last sync, and the time of the most recent recorded change.

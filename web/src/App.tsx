@@ -127,7 +127,7 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
           {view.kind === 'findings' && <FindingsView onSelect={select} />}
           {view.kind === 'reports' && <ReportsView />}
           {view.kind === 'accounts' && <AccountsView currentUserId={me.id} />}
-          {view.kind === 'home' && <HomeView onDataChanged={dataChanged} />}
+          {view.kind === 'home' && <HomeView onDataChanged={dataChanged} onNavigate={(kind) => go({ kind })} />}
         </main>
       </div>
     </div>

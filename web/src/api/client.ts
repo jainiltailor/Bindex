@@ -102,6 +102,16 @@ export type ReportDefinition = { name: string; title: string; description: strin
 
 export type ReportData = { name: string; title: string; generatedAt: string; columns: string[]; rows: Record<string, string>[] }
 
+export type Overview = {
+  entities: Record<EntityType, number>
+  relationships: Record<string, number>
+  grants: number
+  openFindings: { high: number; medium: number; low: number }
+  openReview: number
+  sources: { name: string; kind: string; enabled: boolean; paused: boolean; lastStatus: string | null; lastSyncAt: string | null }[]
+  lastChangeAt: string | null
+}
+
 export type ApiInfo = { name: string; version: string; environment: string }
 
 export type DemoSyncResult = {
@@ -303,6 +313,7 @@ export const api = {
   reports: () => request<ReportDefinition[]>('/reports'),
   report: (name: string) => request<ReportData>(`/reports/${name}?format=json`),
   reportCsvUrl: (name: string) => `/api/reports/${name}?format=csv`,
+  overview: () => request<Overview>('/overview'),
   authStatus: () => request<AuthStatus>('/auth/status'),
   me: () => request<Me>('/auth/me'),
   login: (userName: string, password: string) => request<Me>('/auth/login', json('POST', { userName, password })),
