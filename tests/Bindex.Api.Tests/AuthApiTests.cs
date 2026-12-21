@@ -104,7 +104,12 @@ public class AuthApiTests(AuthApiFactory factory) : IClassFixture<AuthApiFactory
         Assert.Contains("last active administrator", (await Json(demote)).GetProperty("detail").GetString(), StringComparison.Ordinal);
     }
 
-    private HttpClient NewClient() => factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true });
+    private HttpClient NewClient()
+    {
+        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true });
+        client.DefaultRequestHeaders.Add("X-Bindex-Client", "tests");
+        return client;
+    }
 
     /// <summary>Completes first-run setup if nobody has yet, otherwise signs in as that administrator.</summary>
     private async Task<HttpClient> AdminAsync()
