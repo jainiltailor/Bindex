@@ -211,6 +211,25 @@ public static partial class SourceEndpoints
                 problems["settings"] = [ex.Message];
             }
         }
+        else if (request.Kind == "rest")
+        {
+            try
+            {
+                var settings = ConnectorFactory.ReadRestSettings(request.Settings?.GetRawText() ?? "{}");
+                if (!Uri.TryCreate(settings.BaseUrl, UriKind.Absolute, out var url) || (url.Scheme != Uri.UriSchemeHttps && !settings.AllowHttp))
+                {
+                    problems["settings"] = ["REST sources need settings.base_url, an https:// address."];
+                }
+                else if (settings.Objects is not { Count: > 0 } || settings.Objects.Any(o => string.IsNullOrWhiteSpace(o.Name) || o.Key is not { Count: > 0 }))
+                {
+                    problems["settings"] = ["REST sources need settings.objects, each with a name, a path and key fields."];
+                }
+            }
+            catch (JsonException ex)
+            {
+                problems["settings"] = [ex.Message];
+            }
+        }
         else if (string.IsNullOrWhiteSpace(request.ConnectionRef))
         {
             problems["connectionRef"] = ["Database sources need a connectionRef: the configuration key that holds the connection string."];
