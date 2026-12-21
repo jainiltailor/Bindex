@@ -23,7 +23,8 @@ public sealed record SyncReport(
     int EdgesRemoved,
     int GrantsAdded,
     int GrantsRemoved,
-    int AuditEvents)
+    int AuditEvents,
+    int ActivityEvents = 0)
 {
     public bool NothingChanged => AuditEvents == 0;
 }
@@ -53,14 +54,33 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         public const string EdgeRemoved = "edge_removed";
         public const string GrantAdded = "grant_added";
         public const string GrantRemoved = "grant_removed";
+
+        /// <summary>Prefix of native events read from a source's activity log, such as "activity:sign_in".</summary>
+        public const string ActivityPrefix = "activity:";
     }
 
-    public async Task<SyncReport> ApplyAsync(
+    /// <summary>Applies a whole resolved snapshot, including any activity events it carries.</summary>
+    public Task<SyncReport> ApplyAsync(ResolvedSnapshot snapshot, DateTimeOffset at, SyncOptions? options = null, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        return ApplyAsync(snapshot.Identities, snapshot.Links, snapshot.AllActivities, at, options, ct);
+    }
+
+    public Task<SyncReport> ApplyAsync(
         IdentityResolution identities,
         LinkResolution links,
         DateTimeOffset at,
         SyncOptions? options = null,
-        CancellationToken ct = default)
+        CancellationToken ct = default) =>
+        ApplyAsync(identities, links, [], at, options, ct);
+
+    private async Task<SyncReport> ApplyAsync(
+        IdentityResolution identities,
+        LinkResolution links,
+        IReadOnlyList<ResolvedActivity> activities,
+        DateTimeOffset at,
+        SyncOptions? options,
+        CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(identities);
         ArgumentNullException.ThrowIfNull(links);
@@ -74,7 +94,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         db.ChangeTracker.AutoDetectChangesEnabled = false;
         try
         {
-            return await ApplyCoreAsync(identities, links, at, options, ct);
+            return await ApplyCoreAsync(identities, links, activities, at, options, ct);
         }
         finally
         {
@@ -85,6 +105,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
     private async Task<SyncReport> ApplyCoreAsync(
         IdentityResolution identities,
         LinkResolution links,
+        IReadOnlyList<ResolvedActivity> activities,
         DateTimeOffset at,
         SyncOptions options,
         CancellationToken ct)
@@ -276,7 +297,42 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
             removed++;
         }
 
-        await new ProvenanceWriter(db).WriteAsync(evidence, at, ct);
+        // ---- Native activity: each source event is recorded once, at the time it happened ---------
+        var activityRows = new List<SourceRowRef>();
+        if (activities.Count > 0)
+        {
+            var objects = activities.Select(a => a.Origin.SourceObject.ToString()).Distinct(StringComparer.Ordinal).ToArray();
+            var seen = (await (from record in db.SourceRecords.AsNoTracking()
+                               join source in db.Sources.AsNoTracking() on record.SourceId equals source.Id
+                               where objects.Contains(record.SourceObject)
+                               select new { source.Name, record.SourceObject, record.SourceKey })
+                    .ToListAsync(ct))
+                .Select(r => (r.Name, r.SourceObject, r.SourceKey))
+                .ToHashSet();
+
+            foreach (var activity in activities.OrderBy(a => a.OccurredAt).ThenBy(a => a.EventKey, StringComparer.Ordinal))
+            {
+                if (!ids.TryGetValue(activity.Actor, out var actorId)
+                    || !seen.Add((activity.Origin.Source, activity.Origin.SourceObject.ToString(), activity.Origin.RowKey)))
+                {
+                    continue;
+                }
+
+                activityRows.Add(activity.Origin);
+                var type = EventTypes.ActivityPrefix + activity.EventType;
+                drafts.Add(new AuditEventDraft(
+                    type.Length <= 50 ? type : type[..50],
+                    SubjectKind.Entity,
+                    actorId,
+                    null,
+                    ActivityJson(activity),
+                    activity.OccurredAt,
+                    AuditChannel.Native,
+                    Actor: options.Actor));
+            }
+        }
+
+        await new ProvenanceWriter(db).WriteAsync(evidence, at, ct, activityRows);
         db.ChangeTracker.DetectChanges();
         if (db.ChangeTracker.Entries().Count(e => e.State == EntityState.Added) >= BulkInsertThreshold && db.Database.IsNpgsql())
         {
@@ -287,8 +343,18 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         await audit.AppendAsync(drafts, DateTimeOffset.UtcNow, ct);
         await transaction.CommitAsync(ct);
 
-        return new SyncReport(at, added, changed, removed, edgesAdded, edgesRemoved, grantsAdded, grantsRemoved, drafts.Count);
+        return new SyncReport(at, added, changed, removed, edgesAdded, edgesRemoved, grantsAdded, grantsRemoved, drafts.Count, activityRows.Count);
     }
+
+    private static string ActivityJson(ResolvedActivity activity) => JsonSerializer.Serialize(new Dictionary<string, object?>
+    {
+        ["event_type"] = activity.EventType,
+        ["source"] = activity.Origin.Source,
+        ["event_key"] = activity.EventKey,
+        ["actor"] = activity.Actor.ToString(),
+        ["target"] = activity.Target?.ToString(),
+        ["details"] = activity.Details,
+    });
 
     private static EntityVersion NewVersion(Guid entityId, ResolvedEntity entity, string attributes, DateTimeOffset at) => new()
     {

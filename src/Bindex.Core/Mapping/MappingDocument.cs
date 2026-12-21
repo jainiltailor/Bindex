@@ -9,6 +9,7 @@ public sealed class MappingDocument
     public List<EntityRule> Entities { get; set; } = [];
     public List<RelationshipRule> Relationships { get; set; } = [];
     public List<GrantRule> Grants { get; set; } = [];
+    public List<ActivityRule> Activity { get; set; } = [];
 }
 
 /// <summary>Turns rows of one source object into canonical entities.</summary>
@@ -51,5 +52,18 @@ public sealed class GrantRule
     public string Privilege { get; set; } = string.Empty;
     public EndpointRule Resource { get; set; } = new();
     public string? Scope { get; set; }
+    public string? Where { get; set; }
+}
+
+/// <summary>Turns rows of an activity log (sign-ins, configuration changes) into native audit events.</summary>
+public sealed class ActivityRule
+{
+    public string FromObject { get; set; } = string.Empty;
+    public string Key { get; set; } = string.Empty;
+    public string OccurredAt { get; set; } = string.Empty;
+    public string EventType { get; set; } = string.Empty;
+    public EndpointRule Actor { get; set; } = new();
+    public EndpointRule? Target { get; set; }
+    public Dictionary<string, string> Details { get; set; } = [];
     public string? Where { get; set; }
 }

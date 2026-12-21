@@ -19,9 +19,12 @@ internal sealed class ProvenanceWriter(BindexDbContext db)
     public async Task WriteAsync(
         IReadOnlyDictionary<(SubjectKind Kind, Guid Id), IReadOnlyList<SourceRowRef>> owners,
         DateTimeOffset at,
-        CancellationToken ct)
+        CancellationToken ct,
+        IReadOnlyList<SourceRowRef>? recordsOnly = null)
     {
-        var allRows = owners.Values.SelectMany(r => r).ToList();
+        // Rows kept only so they are not read twice (activity events), with no owner to tie them to.
+        recordsOnly ??= [];
+        var allRows = owners.Values.SelectMany(r => r).Concat(recordsOnly).ToList();
         if (allRows.Count == 0)
         {
             return;
@@ -40,6 +43,11 @@ internal sealed class ProvenanceWriter(BindexDbContext db)
                 .ToListAsync(ct))
             .Select(e => (e.OwnerKind, e.OwnerId, e.SourceRecordId))
             .ToHashSet();
+
+        foreach (var row in recordsOnly)
+        {
+            Record(row);
+        }
 
         foreach (var ((kind, ownerId), rows) in owners)
         {

@@ -77,3 +77,29 @@ Expressions are small and sandboxed: they can read columns of the current row an
 | `norm_date(value)` | `yyyy-MM-dd`; null if not a date |
 
 Limits: 2,000 characters and 32 levels of nesting per expression.
+
+## Activity events
+
+Rows that describe something that *happened* (sign-ins, check-outs, door
+badges) can be mapped as activity rather than as entities:
+
+```yaml
+activity:
+  - from_object: logins
+    key: event_id               # unique per event in the source
+    occurred_at: at             # when it happened (timestamp column)
+    event_type: "'sign_in'"     # expression; stored as activity:<value>
+    actor: { type: User, key: lower(user) }
+    target: { type: Device, match: { hostname: lower(host) } }
+    details: { ip: client_ip }  # optional extra fields
+    where: success = true       # optional filter
+```
+
+Each event is written once to the audit log on the `native` channel, keeping
+its original time. Re-syncing the same rows adds nothing.
+
+When an actor touches the same target on at least **5 distinct days within
+30 days**, Bindex adds an inferred `USES` relationship (confidence 0.8,
+derivation `inferred`, up to 20 events kept as evidence). It is skipped when a
+mapped relationship between the same pair already exists, and it goes to the
+review queue like other inferred links.
