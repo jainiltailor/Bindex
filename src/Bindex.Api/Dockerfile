@@ -8,7 +8,7 @@ COPY samples/demo-estate/mappings/ samples/demo-estate/mappings/
 RUN dotnet restore src/Bindex.Api/Bindex.Api.csproj
 RUN dotnet publish src/Bindex.Api/Bindex.Api.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
