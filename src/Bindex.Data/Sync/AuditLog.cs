@@ -34,6 +34,9 @@ public sealed class AuditLog(BindexDbContext db)
 
     public static readonly byte[] GenesisHash = new byte[32];
 
+    /// <summary>From this many events in one append they are written with PostgreSQL COPY; their ids are then not read back.</summary>
+    public int BulkInsertThreshold { get; set; } = 5_000;
+
     /// <summary>Appends events in order. Call inside a transaction; the chain lock is held until it commits.</summary>
     public async Task<IReadOnlyList<AuditEvent>> AppendAsync(
         IReadOnlyList<AuditEventDraft> drafts, DateTimeOffset observedAt, CancellationToken ct = default)
@@ -70,6 +73,12 @@ public sealed class AuditLog(BindexDbContext db)
             audit.Hash = ComputeHash(audit);
             previous = audit.Hash;
             events.Add(audit);
+        }
+
+        if (events.Count >= BulkInsertThreshold && db.Database.IsNpgsql())
+        {
+            await BulkInsert.CopyAsync(db, events, ct);
+            return events;
         }
 
         db.AuditEvents.AddRange(events);
