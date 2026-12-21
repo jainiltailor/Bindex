@@ -43,6 +43,19 @@ export type Grant = {
   validTo: string | null
 }
 
+export type ActivityEntry = {
+  id: number
+  occurredAt: string
+  eventType: string
+  source: string | null
+  actorId: string
+  actorName: string | null
+  targetId: string | null
+  targetName: string | null
+  role: 'actor' | 'target'
+  details: Record<string, unknown> | null
+}
+
 export type AuditEntry = {
   id: number
   occurredAt: string
@@ -287,6 +300,7 @@ export const api = {
   access: (id: string, asOf?: string) => request<EffectiveAccess>(`/entities/${id}/access${query({ asOf })}`),
   holders: (id: string, asOf?: string) => request<AccessHolder[]>(`/entities/${id}/holders${query({ type: 'User', asOf })}`),
   timeline: (id: string) => request<AuditEntry[]>(`/entities/${id}/timeline`),
+  activity: (id: string, limit = 50) => request<ActivityEntry[]>(`/entities/${id}/activity?limit=${limit}`),
   entitySources: (id: string) => request<SourceRow[]>(`/entities/${id}/sources`),
   edgeEvidence: (id: string) => request<LinkProvenance>(`/edges/${id}/evidence`),
   grantEvidence: (id: string) => request<LinkProvenance>(`/grants/${id}/evidence`),

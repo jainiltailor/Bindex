@@ -3,6 +3,7 @@ import { api, type AccessHolder, type AuditEntry, type EffectiveAccess, type Ent
 import { formatDateTime, toIsoUtc } from '../lib/format'
 import { GraphView } from './GraphView'
 import { Provenance } from './Provenance'
+import { ActivityCard } from './ActivityCard'
 import { Timeline } from './Timeline'
 import { TypeBadge } from './TypeBadge'
 
@@ -116,6 +117,11 @@ export function EntityView({ id, onSelect }: Props) {
 
           <div className="card">
             <Provenance entity={state.entity} graph={state.graph} grants={state.grants} />
+          </div>
+
+          <div className="card">
+            <h3>Recent activity</h3>
+            <ActivityCard entityId={id} onSelect={onSelect} />
           </div>
 
           <div className="columns">

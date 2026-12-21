@@ -28,7 +28,8 @@ All endpoints need a signed-in user (see `docs/security.md`), except health, inf
 | `GET /api/entities/{id}/grants?asOf=` | Grants where the entity is the principal or the resource, with both ends described |
 | `GET /api/entities/{id}/access?asOf=` | Effective access for a user or group: every group it belongs to (including groups nested in groups) and every grant it can use, each with `via` (the chain of groups, nearest first; empty for a direct grant) and `wildcard` (true for grants on a covers-everything resource such as `site:*`). `truncated` is true if nesting deeper than 16 levels was cut off |
 | `GET /api/entities/{id}/holders?type=&asOf=` | Who can reach a resource: every entity holding a grant on it, directly, through nested groups, or through a covering wildcard such as `site:*`. Optionally only one `type` (for example `User`) |
-| `GET /api/entities/{id}/timeline?limit=` | Audit events for the entity and every edge or grant that touches it, newest first |
+| `GET /api/entities/{id}/timeline?limit=` | Audit events for the entity and every edge or grant that touches it, newest first (native activity is listed separately) |
+| `GET /api/entities/{id}/activity?limit=` | Native activity (sign-ins, check-outs) where the entity was the actor or the target, newest first by when it happened, with the other side's name, the source and the event details |
 
 ## Audit log
 
