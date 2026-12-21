@@ -235,7 +235,10 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api${path}`, init)
+  // Every call carries the client header; the API refuses changes without it (another site cannot add it).
+  const headers = new Headers(init?.headers)
+  headers.set('X-Bindex-Client', 'web')
+  const response = await fetch(`/api${path}`, { ...init, headers })
   if (response.status === 204) return undefined as T
   if (response.status === 401 && !path.startsWith('/auth/')) {
     window.dispatchEvent(new Event(unauthorizedEvent))

@@ -59,7 +59,7 @@ public static class AuthEndpoints
 
             await http.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, AccountService.CreatePrincipal(result.User!));
             return Results.Ok(Me(result.User!));
-        }).AllowAnonymous().WithName("CompleteSetup");
+        }).AllowAnonymous().RequireRateLimiting(Security.Hardening.SignInPolicy).WithName("CompleteSetup");
 
         auth.MapPost("/login", async (SignInRequest request, AccountService accounts, IOptions<AuthSettings> settings, HttpContext http, CancellationToken ct) =>
         {
@@ -76,7 +76,7 @@ public static class AuthEndpoints
 
             await http.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, AccountService.CreatePrincipal(result.User!));
             return Results.Ok(Me(result.User!));
-        }).AllowAnonymous().WithName("SignIn");
+        }).AllowAnonymous().RequireRateLimiting(Security.Hardening.SignInPolicy).WithName("SignIn");
 
         auth.MapPost("/logout", async (HttpContext http, IOptions<AuthSettings> settings) =>
         {

@@ -36,3 +36,20 @@ The API is safe by default: every endpoint under `/api` needs a signed-in user, 
 ## Turning sign-in off (development only)
 
 `Bindex:Auth:Mode=Disabled` makes every request act as an administrator. It exists for local development and automated tests, and the API logs a warning at start-up when it is set. Never use it on a server other people can reach.
+
+## Hardening
+
+| Protection | Where | Setting |
+| --- | --- | --- |
+| `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` | every API and web response | none |
+| `Content-Security-Policy: default-src 'none'` and `Cache-Control: no-store` | every `/api` response | none |
+| Content Security Policy that allows only the app's own scripts | web app (nginx) | `web/nginx.conf` |
+| Sign-in and setup rate limit, per client address (HTTP 429 when exceeded) | `/api/auth/login`, `/api/auth/setup` | `Bindex:Security:SignInAttemptsPerMinute` (default 20) |
+| Request body size limit | API and nginx | `Bindex:Security:MaxRequestBodyBytes` (default 5 MB) |
+| `X-Bindex-Client` header required on every change | all non-GET `/api` endpoints when sign-in is on | none |
+
+The client header works alongside the `SameSite=Strict` cookie. A page on another site can make a browser send a form or a simple request, but it cannot add a custom header without the API's permission, and the API grants none. Scripts and tools that call the API must send `X-Bindex-Client: <anything>` on POST, PUT, PATCH and DELETE.
+
+Behind a reverse proxy, forward the client address (`X-Forwarded-For`) and enable forwarded headers, so the rate limit counts real clients rather than the proxy.
+
+Dependabot (`.github/dependabot.yml`) opens weekly update pull requests for NuGet, npm, GitHub Actions and the Docker base images, and CI checks each one.

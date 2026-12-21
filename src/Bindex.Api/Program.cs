@@ -4,6 +4,7 @@ using Bindex.Api.Auth;
 using Bindex.Api.Contracts;
 using Bindex.Api.Demo;
 using Bindex.Api.Endpoints;
+using Bindex.Api.Security;
 using Bindex.Api.Sources;
 using Bindex.Data;
 using Bindex.Pipeline;
@@ -12,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddBindexHardening();
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -40,6 +42,7 @@ await app.InitialiseBindexAuthAsync();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseBindexHardening();
 app.UseAuthentication();
 app.UseAuthorization();
 
