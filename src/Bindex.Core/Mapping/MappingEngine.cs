@@ -36,18 +36,33 @@ public sealed record CompiledGrantRule(
     Expression? Scope,
     Expression? Where);
 
+public sealed record CompiledActivityRule(
+    string Path,
+    SourceObjectRef FromObject,
+    Expression Key,
+    Expression OccurredAt,
+    Expression EventType,
+    CompiledEndpoint Actor,
+    CompiledEndpoint? Target,
+    IReadOnlyDictionary<string, Expression> Details,
+    Expression? Where);
+
 /// <summary>A validated mapping, ready to apply to source rows.</summary>
 public sealed record CompiledMapping(
     string Source,
     IReadOnlyList<CompiledEntityRule> Entities,
     IReadOnlyList<CompiledRelationshipRule> Relationships,
-    IReadOnlyList<CompiledGrantRule> Grants)
+    IReadOnlyList<CompiledGrantRule> Grants,
+    IReadOnlyList<CompiledActivityRule>? Activity = null)
 {
+    public IReadOnlyList<CompiledActivityRule> ActivityRules => Activity ?? [];
+
     /// <summary>Every source object any rule reads.</summary>
     public IReadOnlySet<SourceObjectRef> Objects =>
         Entities.Select(e => e.From)
             .Concat(Relationships.Select(r => r.FromObject))
             .Concat(Grants.Select(g => g.FromObject))
+            .Concat(ActivityRules.Select(a => a.FromObject))
             .ToHashSet();
 }
 
@@ -84,6 +99,16 @@ public sealed record MappedGrant(
     string? Scope,
     SourceRowRef Origin);
 
+/// <summary>One event from a source's own activity log, such as a sign-in to a device, still to be resolved.</summary>
+public sealed record MappedActivity(
+    string EventKey,
+    DateTimeOffset OccurredAt,
+    string EventType,
+    EndpointValue Actor,
+    EndpointValue? Target,
+    IReadOnlyDictionary<string, string?> Details,
+    SourceRowRef Origin);
+
 /// <summary>A row a rule could not map, and why. Issues are reported, never thrown.</summary>
 public sealed record MappingIssue(string RulePath, SourceRowRef Origin, string Message);
 
@@ -92,7 +117,11 @@ public sealed record MappingOutput(
     IReadOnlyList<MappedEntity> Entities,
     IReadOnlyList<MappedRelationship> Relationships,
     IReadOnlyList<MappedGrant> Grants,
-    IReadOnlyList<MappingIssue> Issues);
+    IReadOnlyList<MappingIssue> Issues,
+    IReadOnlyList<MappedActivity>? Activities = null)
+{
+    public IReadOnlyList<MappedActivity> AllActivities => Activities ?? [];
+}
 
 /// <summary>
 /// Applies a compiled mapping to source rows. Pure and deterministic: the same row and mapping always
@@ -193,7 +222,34 @@ public static class MappingEngine
             });
         }
 
-        return new MappingOutput(entities, relationships, grants, issues);
+        var activities = new List<MappedActivity>();
+        foreach (var rule in mapping.ActivityRules.Where(r => SameObject(r.FromObject, row.Source)))
+        {
+            Try(rule.Path, () =>
+            {
+                if (!Passes(rule.Where, values))
+                {
+                    return;
+                }
+
+                var key = NonBlank(rule.Key.EvaluateText(values));
+                var type = NonBlank(rule.EventType.EvaluateText(values));
+                var actor = Endpoint(rule.Actor, values);
+                var occurred = rule.OccurredAt.Evaluate(values);
+                if (key is null || type is null || actor is null || ToTime(occurred) is not { } at)
+                {
+                    issues.Add(new MappingIssue(rule.Path, origin, "Activity row has an empty key, event type, actor or time."));
+                    return;
+                }
+
+                activities.Add(new MappedActivity(
+                    key, at, type, actor, rule.Target is null ? null : Endpoint(rule.Target, values),
+                    rule.Details.ToDictionary(d => d.Key, d => d.Value.EvaluateText(values), StringComparer.Ordinal),
+                    origin with { RowKey = key }));
+            });
+        }
+
+        return new MappingOutput(entities, relationships, grants, issues, activities);
 
         void Try(string path, Action action)
         {
@@ -216,6 +272,7 @@ public static class MappingEngine
         var relationships = new List<MappedRelationship>();
         var grants = new List<MappedGrant>();
         var issues = new List<MappingIssue>();
+        var activities = new List<MappedActivity>();
 
         await foreach (var row in rows.WithCancellation(cancellationToken))
         {
@@ -224,9 +281,10 @@ public static class MappingEngine
             relationships.AddRange(output.Relationships);
             grants.AddRange(output.Grants);
             issues.AddRange(output.Issues);
+            activities.AddRange(output.AllActivities);
         }
 
-        return new MappingOutput(entities, relationships, grants, issues);
+        return new MappingOutput(entities, relationships, grants, issues, activities);
     }
 
     private static EndpointValue? Endpoint(CompiledEndpoint endpoint, IReadOnlyDictionary<string, object?> values) =>
@@ -234,6 +292,16 @@ public static class MappingEngine
 
     private static bool Passes(Expression? where, IReadOnlyDictionary<string, object?> values) =>
         where is null || Values.Truthy(where.Evaluate(values));
+
+    /// <summary>Source times without an offset are taken as UTC.</summary>
+    private static DateTimeOffset? ToTime(object? value) => value switch
+    {
+        DateTimeOffset offset => offset.ToUniversalTime(),
+        DateTime time => new DateTimeOffset(DateTime.SpecifyKind(time, time.Kind == DateTimeKind.Unspecified ? DateTimeKind.Utc : time.Kind)).ToUniversalTime(),
+        string text when DateTimeOffset.TryParse(text, System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var parsed) => parsed,
+        _ => null,
+    };
 
     private static string? NonBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
 

@@ -10,7 +10,8 @@
     "source": { "type": "string", "minLength": 1 },
     "entities": { "type": "array", "items": { "$ref": "#/$defs/entity" } },
     "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } },
-    "grants": { "type": "array", "items": { "$ref": "#/$defs/grant" } }
+    "grants": { "type": "array", "items": { "$ref": "#/$defs/grant" } },
+    "activity": { "type": "array", "items": { "$ref": "#/$defs/activity" } }
   },
   "$defs": {
     "entityType": { "enum": ["User", "Device", "Application", "Group", "Resource"] },
@@ -62,6 +63,21 @@
         "from": { "$ref": "#/$defs/endpoint" },
         "to": { "$ref": "#/$defs/endpoint" },
         "properties": { "$ref": "#/$defs/expressionMap" },
+        "where": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "required": ["from_object", "key", "occurred_at", "event_type", "actor"],
+      "additionalProperties": false,
+      "properties": {
+        "from_object": { "type": "string", "minLength": 1 },
+        "key": { "$ref": "#/$defs/expression" },
+        "occurred_at": { "$ref": "#/$defs/expression" },
+        "event_type": { "$ref": "#/$defs/expression" },
+        "actor": { "$ref": "#/$defs/endpoint" },
+        "target": { "$ref": "#/$defs/endpoint" },
+        "details": { "$ref": "#/$defs/expressionMap" },
         "where": { "$ref": "#/$defs/expression" }
       }
     },

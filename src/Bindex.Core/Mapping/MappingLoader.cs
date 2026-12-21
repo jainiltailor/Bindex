@@ -140,7 +140,24 @@ public static class MappingLoader
                 Parse(rule.Where, $"{path}.where", errors)));
         }
 
-        return errors.Count == 0 ? new CompiledMapping(doc.Source, entities, relationships, grants) : null;
+        var activity = new List<CompiledActivityRule>();
+        for (var i = 0; i < doc.Activity.Count; i++)
+        {
+            var rule = doc.Activity[i];
+            var path = $"activity[{i}]";
+            activity.Add(new CompiledActivityRule(
+                path,
+                ParseObject(rule.FromObject),
+                Parse(rule.Key, $"{path}.key", errors)!,
+                Parse(rule.OccurredAt, $"{path}.occurred_at", errors)!,
+                Parse(rule.EventType, $"{path}.event_type", errors)!,
+                ParseEndpoint(rule.Actor, $"{path}.actor", errors),
+                rule.Target is null ? null : ParseEndpoint(rule.Target, $"{path}.target", errors),
+                ParseMap(rule.Details, $"{path}.details", errors),
+                Parse(rule.Where, $"{path}.where", errors)));
+        }
+
+        return errors.Count == 0 ? new CompiledMapping(doc.Source, entities, relationships, grants, activity) : null;
     }
 
     private static void CheckReferences(CompiledMapping mapping, SourceSchema schema, List<MappingError> errors)
@@ -180,6 +197,11 @@ public static class MappingLoader
         foreach (var g in mapping.Grants)
         {
             Check(g.Path, g.FromObject, [g.Principal.Value, g.Resource.Value, g.Privilege, g.Scope, g.Where]);
+        }
+
+        foreach (var a in mapping.ActivityRules)
+        {
+            Check(a.Path, a.FromObject, [a.Key, a.OccurredAt, a.EventType, a.Actor.Value, a.Target?.Value, a.Where, .. a.Details.Values]);
         }
     }
 
