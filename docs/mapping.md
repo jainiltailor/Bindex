@@ -96,7 +96,9 @@ activity:
 ```
 
 Each event is written once to the audit log on the `native` channel, keeping
-its original time. Re-syncing the same rows adds nothing.
+its original time. Re-syncing the same rows adds nothing. The entity page's
+**Recent activity** card and `GET /api/entities/{id}/activity` show these events
+for both the actor and the target; the change timeline leaves them out.
 
 When an actor touches the same target on at least **5 distinct days within
 30 days**, Bindex adds an inferred `USES` relationship (confidence 0.8,

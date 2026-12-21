@@ -73,6 +73,7 @@ public class DemoApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFactory
         Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsync(new Uri("/api/demo/sync?day=3", UriKind.Relative), null)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}", UriKind.Relative))).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}/graph", UriKind.Relative))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri($"/api/entities/{Guid.NewGuid()}/activity", UriKind.Relative))).StatusCode);
     }
 
     [PostgresFact]

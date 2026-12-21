@@ -325,7 +325,7 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
                     SubjectKind.Entity,
                     actorId,
                     null,
-                    ActivityJson(activity),
+                    ActivityJson(activity, actorId, activity.Target is { } target && ids.TryGetValue(target, out var targetId) ? targetId : null),
                     activity.OccurredAt,
                     AuditChannel.Native,
                     Actor: options.Actor));
@@ -346,13 +346,15 @@ public sealed class SnapshotApplier(BindexDbContext db, AuditLog audit)
         return new SyncReport(at, added, changed, removed, edgesAdded, edgesRemoved, grantsAdded, grantsRemoved, drafts.Count, activityRows.Count);
     }
 
-    private static string ActivityJson(ResolvedActivity activity) => JsonSerializer.Serialize(new Dictionary<string, object?>
+    private static string ActivityJson(ResolvedActivity activity, Guid actorId, Guid? targetId) => JsonSerializer.Serialize(new Dictionary<string, object?>
     {
         ["event_type"] = activity.EventType,
         ["source"] = activity.Origin.Source,
         ["event_key"] = activity.EventKey,
         ["actor"] = activity.Actor.ToString(),
+        ["actor_id"] = actorId,
         ["target"] = activity.Target?.ToString(),
+        ["target_id"] = targetId,
         ["details"] = activity.Details,
     });
 

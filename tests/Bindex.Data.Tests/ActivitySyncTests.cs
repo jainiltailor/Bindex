@@ -2,6 +2,7 @@ using Bindex.Connectors;
 using Bindex.Core.Mapping;
 using Bindex.Core.Model;
 using Bindex.Core.Resolution;
+using Bindex.Data.Queries;
 using Bindex.Data.Sync;
 using Microsoft.EntityFrameworkCore;
 
@@ -58,6 +59,24 @@ public class ActivitySyncTests
         Assert.Equal(LinkDerivation.Inferred, uses.Derivation);
         Assert.Equal(0.8, uses.Confidence, 3);
         Assert.True((await new AuditLog(db).VerifyAsync()).IsValid);
+
+        // Activity shows on both sides, newest first, and stays out of the change timeline.
+        var queries = new AuditQueries(db);
+        var ann = await db.Entities.SingleAsync(e => e.Type == EntityType.User);
+        var laptop = await db.Entities.SingleAsync(e => e.Type == EntityType.Device);
+        var mine = await queries.ActivityAsync(ann.Id);
+        var its = await queries.ActivityAsync(laptop.Id, limit: 3);
+        Assert.Equal(7, mine.Count);
+        Assert.All(mine, a => Assert.Equal("actor", a.Role));
+        Assert.Equal("sign_in", mine[0].EventType);
+        Assert.Equal(new DateTimeOffset(Start.AddDays(6)), mine[0].OccurredAt);
+        Assert.Equal(laptop.Id, mine[0].TargetId);
+        Assert.Equal("signins", mine[0].Source);
+        Assert.Equal(3, its.Count);
+        Assert.All(its, a => Assert.Equal("target", a.Role));
+        Assert.Equal(ann.Id, its[0].ActorId);
+        Assert.NotNull(its[0].ActorName);
+        Assert.DoesNotContain(await queries.TimelineAsync(ann.Id), e => e.EventType.StartsWith("activity:", StringComparison.Ordinal));
     }
 
     private static async Task<ResolvedSnapshot> SnapshotAsync(int days)

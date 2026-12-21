@@ -101,6 +101,13 @@ public static class EntityEndpoints
             Results.Ok((await audit.TimelineAsync(id, limit ?? 200, ct)).Select(AuditEntryDto.Of)))
             .WithName("GetEntityTimeline");
 
+        // Native activity (sign-ins, check-outs) where the entity was the actor or the target.
+        entities.MapGet("/{id:guid}/activity", async (Guid id, int? limit, GraphQueries queries, AuditQueries audit, CancellationToken ct) =>
+            await queries.GetEntityAsync(id, null, ct) is null
+                ? Results.NotFound()
+                : Results.Ok(await audit.ActivityAsync(id, limit ?? 100, ct)))
+            .WithName("GetEntityActivity");
+
         // "Why is this here?": the source rows behind an entity, edge or grant.
         entities.MapGet("/{id:guid}/sources", async (Guid id, GraphQueries queries, ProvenanceQueries provenance, CancellationToken ct) =>
             await queries.GetEntityAsync(id, null, ct) is null
