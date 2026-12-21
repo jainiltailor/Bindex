@@ -15,6 +15,7 @@
     <ProjectReference Include="..\Bindex.Connectors.SqlServer\Bindex.Connectors.SqlServer.csproj" />
     <ProjectReference Include="..\Bindex.Connectors.Postgres\Bindex.Connectors.Postgres.csproj" />
     <ProjectReference Include="..\Bindex.Connectors.Csv\Bindex.Connectors.Csv.csproj" />
+    <ProjectReference Include="..\Bindex.Connectors.Rest\Bindex.Connectors.Rest.csproj" />
   </ItemGroup>
 
 </Project>

@@ -63,3 +63,49 @@ Rows are identified by the configured key columns (for example `employee_id`), o
 | Pattern shares | Email, MAC address, IPv4, UUID, whole number, decimal, date, serial number, directory login |
 
 Values are compared after trimming and ignoring letter case. A column whose values match one pattern at 90% or more has a *dominant pattern*, which the mapping screen uses to suggest what the column is.
+
+## REST / JSON APIs
+
+Kind `rest` reads JSON APIs: SaaS directories, device-management platforms, internal services. No new code is needed per product: settings describe the collections, and the mapping file does the rest.
+
+```json
+{
+  "base_url": "https://graph.microsoft.com/v1.0/",
+  "max_pages": 10000,
+  "objects": [
+    {
+      "name": "users",
+      "path": "users?$select=id,mail,displayName,accountEnabled",
+      "items_path": "value",
+      "key": ["id"],
+      "next_link_path": "@odata.nextLink"
+    },
+    {
+      "name": "devices",
+      "path": "deviceManagement/managedDevices",
+      "items_path": "value",
+      "key": ["id"],
+      "next_link_path": "@odata.nextLink"
+    }
+  ]
+}
+```
+
+| Setting | Meaning |
+| --- | --- |
+| `base_url` | API root. Must be `https://` (`allow_http: true` exists for local testing only) |
+| `objects[].name` | The source object name used in the mapping |
+| `objects[].path` | Path and query, relative to `base_url` |
+| `objects[].items_path` | Dot path to the array of items in each response (`value`, `data.items`). Empty if the response is the array |
+| `objects[].key` | Fields that identify an item. Nested fields use dots (`device.serial`) |
+| `objects[].next_link_path` | Dot path to the next page's URL (`@odata.nextLink`, `links.next`). Omit for single-page APIs |
+| `max_pages` | Safety stop per collection (default 10,000) |
+
+**Authentication:** set `connectionRef` (for example `Sources:directory`), and put a bearer token in that configuration key (`Sources__directory`). Bindex sends it as `Authorization: Bearer <token>`. Without a `connectionRef`, requests carry no credentials. Tokens that expire need refreshing outside Bindex, for example by a small job that updates the secret.
+
+**Safety:**
+- Only GET requests are ever sent.
+- Next-page links are followed only on `base_url`'s own scheme, host and port, so the token can never be sent to another site.
+- Every request has a timeout.
+
+**Columns:** nested objects become dotted columns (`manager.id`, `site.code`). Arrays are kept as JSON text. Numbers become integers or decimals, and `true`/`false` become booleans. Discovery reads the first page of each collection and infers columns and types from up to 200 items.

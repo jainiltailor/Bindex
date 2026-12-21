@@ -189,17 +189,29 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
   const [keyColumns, setKeyColumns] = useState('employee_id')
   const [schedule, setSchedule] = useState(60)
   const [mapping, setMapping] = useState(exampleMapping)
+  const [restSettings, setRestSettings] = useState(exampleRestSettings)
   const [error, setError] = useState<string | null>(null)
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setError(null)
+    let settings: Record<string, unknown> = {}
+    if (kind === 'csv') {
+      settings = { path, key_columns: keyColumns.split(',').map((c) => c.trim()).filter(Boolean) }
+    } else if (kind === 'rest') {
+      try {
+        settings = JSON.parse(restSettings) as Record<string, unknown>
+      } catch {
+        setError('REST settings must be valid JSON.')
+        return
+      }
+    }
     try {
       await api.createSource({
         name,
         kind,
-        connectionRef: kind === 'csv' ? undefined : connectionRef,
-        settings: kind === 'csv' ? { path, key_columns: keyColumns.split(',').map((c) => c.trim()).filter(Boolean) } : {},
+        connectionRef: kind === 'csv' || (kind === 'rest' && !connectionRef) ? undefined : connectionRef,
+        settings,
         mappingYaml: mapping,
         scheduleMinutes: schedule,
         enabled: true,
@@ -222,6 +234,7 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
           <option value="csv">CSV file</option>
           <option value="sqlserver">SQL Server</option>
           <option value="postgres">PostgreSQL</option>
+          <option value="rest">REST / JSON API</option>
         </select>
       </label>
       {kind === 'csv' ? (
@@ -233,6 +246,17 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
           <label>
             Key columns
             <input value={keyColumns} onChange={(e) => setKeyColumns(e.target.value)} placeholder="employee_id" />
+          </label>
+        </>
+      ) : kind === 'rest' ? (
+        <>
+          <label>
+            Token key (optional)
+            <input value={connectionRef} onChange={(e) => setConnectionRef(e.target.value)} placeholder="Sources:directory" />
+          </label>
+          <label className="wide">
+            API settings (JSON)
+            <textarea rows={9} value={restSettings} onChange={(e) => setRestSettings(e.target.value)} spellCheck={false} />
           </label>
         </>
       ) : (
@@ -256,3 +280,16 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
     </form>
   )
 }
+
+const exampleRestSettings = `{
+  "base_url": "https://graph.example.com/v1.0/",
+  "objects": [
+    {
+      "name": "users",
+      "path": "users?$select=id,mail,displayName,accountEnabled",
+      "items_path": "value",
+      "key": ["id"],
+      "next_link_path": "@odata.nextLink"
+    }
+  ]
+}`
