@@ -48,3 +48,13 @@ relationships:
     from_object: cam.Cameras
     from: { type: Device, key: norm_mac(MacAddr) }
     to: { type: Resource, key: "concat('site:', SiteCode)" }
+
+# Console sign-ins: each one is recorded as activity. Operators who use a camera on 5+ days
+# in 30 get an inferred USES link, even where the camera has no assigned operator.
+activity:
+  - from_object: cam.ConsoleSessions
+    key: to_text(SessionId)
+    occurred_at: StartedAt
+    event_type: "'console_sign_in'"
+    actor: { type: User, key: norm_email(OperatorEmail) }
+    target: { type: Device, match: { serial: upper(trim(CameraSerial)) } }

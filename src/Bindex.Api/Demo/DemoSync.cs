@@ -30,7 +30,7 @@ public static class DemoSync
 
             var snapshot = await BuildAsync(d == 2, ct);
             var at = d == 2 ? Day2 : Day1;
-            var report = await applier.ApplyAsync(snapshot.Identities, snapshot.Links, at, new SyncOptions(Actor: "demo"), ct);
+            var report = await applier.ApplyAsync(snapshot, at, new SyncOptions(Actor: "demo"), ct);
             await review.RecordAsync(ReviewTracker.FromSnapshot(snapshot), at, ct);
             var findings = await policies.EvaluateAndAlertAsync(at, ct);
             return Results.Ok(new { report, newFindings = findings.New.Count, review = snapshot.Links.Review.Count, conflicts = snapshot.Identities.Conflicts.Count, mappingIssues = snapshot.MappingIssues.Count });
@@ -45,7 +45,7 @@ public static class DemoSync
         var outputs = new List<MappingOutput>
         {
             await MappingEngine.ApplyAllAsync(Load("hr_export.yaml"), DemoRows.AsAsync(DemoRows.HrExport(estate, day2)), ct),
-            await MappingEngine.ApplyAllAsync(Load("camera_ops.yaml"), DemoRows.AsAsync(DemoRows.Cameras(estate, day2)), ct),
+            await MappingEngine.ApplyAllAsync(Load("camera_ops.yaml"), DemoRows.AsAsync(DemoRows.CameraOps(estate, day2)), ct),
             await MappingEngine.ApplyAllAsync(Load("access_control.yaml"), DemoRows.AsAsync(DemoRows.AccessControl(estate)), ct),
         };
 

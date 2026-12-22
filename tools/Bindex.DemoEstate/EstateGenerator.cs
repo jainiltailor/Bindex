@@ -70,8 +70,9 @@ public sealed class EstateGenerator(GeneratorOptions options)
         var (groups, memberships) = GenerateGroups(people);
         var grants = GenerateGrants(cameras, people);
         var day2 = GenerateDay2(cameras, people);
+        var sessions = GenerateSessions(cameras, people);
 
-        return new Estate(SiteList, ModelList, people, cameras, deployments, groups, memberships, grants, day2);
+        return new Estate(SiteList, ModelList, people, cameras, deployments, groups, memberships, grants, day2, sessions);
     }
 
     private List<Person> GeneratePeople()
@@ -321,6 +322,88 @@ public sealed class EstateGenerator(GeneratorOptions options)
         };
 
         return new Day2Changes(upgrades, deleted, newLeavers, hires);
+    }
+
+    /// <summary>
+    /// Console sign-ins over the two weeks before day 1. Uses its own random stream so the rest of the
+    /// estate stays exactly as it was. Assigned operators use their cameras most days; colleagues drop in
+    /// now and then; a few operators use a camera they are not assigned to; a few leavers still sign in
+    /// after their leave date.
+    /// </summary>
+    private List<ConsoleSession> GenerateSessions(List<CameraRow> cameras, List<Person> people)
+    {
+        var random = new Random(options.Seed + 1);
+        var sessions = new List<ConsoleSession>();
+        var serialCounts = cameras.GroupBy(c => c.Serial, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+        var candidates = cameras
+            .Where(c => c.CameraId <= options.CameraCount && c.IsActive && serialCounts[c.Serial] == 1)
+            .Take(Math.Min(80, options.CameraCount))
+            .ToList();
+        var operators = people
+            .Where(p => !p.IsLeaver && p.Department is "Site Operations" or "Security Operations")
+            .ToList();
+        if (candidates.Count == 0 || operators.Count == 0)
+        {
+            return sessions;
+        }
+
+        void Add(CameraRow camera, Person person, DateOnly day, int variant)
+        {
+            var started = day.ToDateTime(new TimeOnly(7 + random.Next(12), random.Next(60)));
+            sessions.Add(new ConsoleSession(sessions.Count + 1, camera.Serial, person.Email, MessEmail(person.Email, variant), started));
+        }
+
+        IEnumerable<DateOnly> Days(int count) => Enumerable.Range(1, 14).OrderBy(_ => random.Next()).Take(count).Select(d => Epoch.AddDays(-d));
+
+        var byEmail = people.ToDictionary(p => p.Email, StringComparer.Ordinal);
+        foreach (var camera in candidates)
+        {
+            if (camera.OperatorEmail is { } email && byEmail.TryGetValue(email, out var owner))
+            {
+                foreach (var day in Days(random.Next(6, 11)))
+                {
+                    Add(camera, owner, day, sessions.Count);
+                }
+            }
+
+            for (var k = random.Next(3); k > 0; k--)
+            {
+                var visitor = operators[random.Next(operators.Count)];
+                foreach (var day in Days(random.Next(1, 4)))
+                {
+                    Add(camera, visitor, day, sessions.Count);
+                }
+            }
+        }
+
+        // Regular use without an assignment: Bindex should infer USES for these.
+        for (var k = 0; k < 5; k++)
+        {
+            var camera = candidates[((k * 13) + 5) % candidates.Count];
+            var user = operators[(k * 7) % operators.Count];
+            if (user.Email == camera.OperatorEmail)
+            {
+                user = operators[((k * 7) + 1) % operators.Count];
+            }
+
+            foreach (var day in Days(7))
+            {
+                Add(camera, user, day, sessions.Count);
+            }
+        }
+
+        // Leavers who still sign in after they left.
+        foreach (var leaver in people.Where(p => p.LeaveDate is not null).Take(3))
+        {
+            var camera = candidates[random.Next(candidates.Count)];
+            for (var d = 0; d < 2; d++)
+            {
+                var day = leaver.LeaveDate!.Value.AddDays(1 + random.Next(Math.Max(1, Epoch.DayNumber - leaver.LeaveDate.Value.DayNumber - 1)));
+                Add(camera, leaver, day < Epoch ? day : Epoch.AddDays(-1), sessions.Count);
+            }
+        }
+
+        return sessions.OrderBy(s => s.StartedAt).Select((s, i) => s with { SessionId = i + 1 }).ToList();
     }
 
     private static Person NewHire(int index, string first, string last, string department)

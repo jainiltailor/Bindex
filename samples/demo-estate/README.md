@@ -8,9 +8,19 @@ A company runs AI vision cameras across four UK sites. Three systems describe th
 
 | Source | Engine | File | Contents |
 | --- | --- | --- | --- |
-| Camera operations | SQL Server | `data/camera_ops.sqlserver.sql` | `cam.Cameras` (507 rows) and `cam.ModelDeployments` (model history) |
+| Camera operations | SQL Server | `data/camera_ops.sqlserver.sql` | `cam.Cameras` (507 rows), `cam.ModelDeployments` (model history) and `cam.ConsoleSessions` (825 operator sign-ins over two weeks) |
 | HR export | CSV | `data/hr_export.csv` | 200 people: email, department, manager, status, directory login |
 | Access control | PostgreSQL | `data/access_control.postgres.sql` | `ac.groups` (nested by name), `ac.group_members` (by login), `ac.grants` |
+
+## Console sign-ins
+
+`cam.ConsoleSessions` logs every operator sign-in to a camera's live view, keyed by camera serial and the operator's email as typed. The camera mapping turns each row into an activity event, and Bindex infers a `USES` link for anyone active on the same camera on 5 or more days in 30. The data is built so the demo shows:
+
+- assigned operators using their own cameras most days;
+- at least 5 people regularly using cameras nobody assigned to them, found only through activity;
+- leavers who still sign in after their leave date.
+
+Sessions use their own random stream, so adding them changed no other demo data.
 
 ## Deliberate problems
 

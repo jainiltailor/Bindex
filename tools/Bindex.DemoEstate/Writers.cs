@@ -19,6 +19,7 @@ public static class Writers
         sql.AppendLine("GO");
         sql.AppendLine("IF SCHEMA_ID(N'cam') IS NULL EXEC(N'CREATE SCHEMA cam');");
         sql.AppendLine("GO");
+        sql.AppendLine("DROP TABLE IF EXISTS cam.ConsoleSessions;");
         sql.AppendLine("DROP TABLE IF EXISTS cam.ModelDeployments;");
         sql.AppendLine("DROP TABLE IF EXISTS cam.Cameras;");
         sql.AppendLine("CREATE TABLE cam.Cameras (");
@@ -43,6 +44,12 @@ public static class Writers
         sql.AppendLine("    DeployedOn      date           NOT NULL,");
         sql.AppendLine("    DeployedBy      nvarchar(200)  NOT NULL");
         sql.AppendLine(");");
+        sql.AppendLine("CREATE TABLE cam.ConsoleSessions (");
+        sql.AppendLine("    SessionId       int            NOT NULL PRIMARY KEY,");
+        sql.AppendLine("    CameraSerial    nvarchar(20)   NOT NULL,");
+        sql.AppendLine("    OperatorEmail   nvarchar(200)  NOT NULL,");
+        sql.AppendLine("    StartedAt       datetime2(0)   NOT NULL");
+        sql.AppendLine(");");
         sql.AppendLine("GO");
 
         AppendInserts(sql, "cam.Cameras",
@@ -57,6 +64,12 @@ public static class Writers
             "DeploymentId, CameraSerial, ModelName, ModelVer, DeployedOn, DeployedBy",
             estate.Deployments.Select(d => string.Join(", ",
                 Int(d.DeploymentId), NStr(d.Serial), NStr(d.Model.Name), NStr(d.Model.Version), Date(d.DeployedOn), NStr(d.DeployedByEmail))),
+            sqlServer: true);
+
+        AppendInserts(sql, "cam.ConsoleSessions",
+            "SessionId, CameraSerial, OperatorEmail, StartedAt",
+            estate.Sessions.Select(s => string.Join(", ",
+                Int(s.SessionId), NStr(s.Serial), NStr(s.OperatorEmailAsStored), Timestamp(s.StartedAt))),
             sqlServer: true);
 
         return sql.ToString();
@@ -305,4 +318,6 @@ public static class Writers
     private static string Date(DateOnly date) => $"'{Iso(date)}'";
 
     private static string DateTime(DateOnly date) => $"'{Iso(date)}T09:00:00'";
+
+    private static string Timestamp(DateTime value) => $"'{value.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture)}'";
 }
