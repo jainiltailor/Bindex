@@ -136,4 +136,41 @@ public class EstateGeneratorTests
         Assert.Equal(201, lines.Length);
         Assert.All(lines.Skip(1), line => Assert.Equal(10, line.Split(',').Length));
     }
+
+    [Fact]
+    public void ConsoleSessionsAreDeterministicAndReferenceKnownPeopleAndCameras()
+    {
+        var again = new EstateGenerator(new GeneratorOptions()).Generate();
+        var emails = Estate.People.Select(p => p.Email).ToHashSet(StringComparer.Ordinal);
+        var serials = Estate.Cameras.Select(c => c.Serial).ToHashSet(StringComparer.Ordinal);
+
+        Assert.NotEmpty(Estate.Sessions);
+        Assert.Equal(Estate.Sessions, again.Sessions);
+        Assert.All(Estate.Sessions, s =>
+        {
+            Assert.Contains(s.OperatorEmail, emails);
+            Assert.Contains(s.Serial, serials);
+            Assert.Equal(s.OperatorEmail, s.OperatorEmailAsStored.ToLowerInvariant());
+        });
+        Assert.Equal(Enumerable.Range(1, Estate.Sessions.Count), Estate.Sessions.Select(s => s.SessionId));
+    }
+
+    [Fact]
+    public void SomeLeaversStillSignInAfterTheyLeft()
+    {
+        var leaveDates = Estate.People.Where(p => p.LeaveDate is not null).ToDictionary(p => p.Email, p => p.LeaveDate!.Value, StringComparer.Ordinal);
+
+        var lateSignIns = Estate.Sessions.Count(s => leaveDates.TryGetValue(s.OperatorEmail, out var left) && DateOnly.FromDateTime(s.StartedAt) > left);
+
+        Assert.True(lateSignIns >= 3, $"expected sign-ins after a leave date, found {lateSignIns}");
+    }
+
+    [Fact]
+    public void ConsoleSessionsDoNotChangeTheRestOfTheEstate()
+    {
+        // Sessions use their own random stream: the cameras, people and grants match the original seed output.
+        Assert.Contains("cam.ConsoleSessions", Writers.CameraOpsSqlServer(Estate), StringComparison.Ordinal);
+        Assert.Equal(507, Estate.Cameras.Count);
+        Assert.Equal(200, Estate.People.Count);
+    }
 }

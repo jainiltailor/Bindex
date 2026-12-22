@@ -42,6 +42,27 @@ public static class DemoRows
         }
     }
 
+    /// <summary>Rows of cam.ConsoleSessions: operator sign-ins to camera live views.</summary>
+    public static IEnumerable<SourceRow> ConsoleSessions(Estate estate)
+    {
+        ArgumentNullException.ThrowIfNull(estate);
+        var source = new SourceObjectRef("cam", "ConsoleSessions");
+        foreach (var s in estate.Sessions)
+        {
+            yield return new SourceRow(source, new Dictionary<string, object?> { ["SessionId"] = s.SessionId }, new Dictionary<string, object?>
+            {
+                ["SessionId"] = s.SessionId,
+                ["CameraSerial"] = s.Serial,
+                ["OperatorEmail"] = s.OperatorEmailAsStored,
+                ["StartedAt"] = s.StartedAt,
+            });
+        }
+    }
+
+    /// <summary>Everything the camera operations source returns: cameras and console sessions.</summary>
+    public static IEnumerable<SourceRow> CameraOps(Estate estate, bool day2 = false) =>
+        Cameras(estate, day2).Concat(ConsoleSessions(estate));
+
     /// <summary>Rows of ac.groups, ac.group_members and ac.grants.</summary>
     public static IEnumerable<SourceRow> AccessControl(Estate estate)
     {

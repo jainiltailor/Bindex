@@ -60,6 +60,12 @@ public sealed record AccessGrant(
     string ResourceRef,
     DateOnly GrantedAt);
 
+/// <summary>
+/// One operator sign-in to a camera's live view, as the camera console logs it. The operator is
+/// recorded by e-mail exactly as typed; the camera by serial.
+/// </summary>
+public sealed record ConsoleSession(int SessionId, string Serial, string OperatorEmail, string OperatorEmailAsStored, DateTime StartedAt);
+
 /// <summary>Everything the generator produces, kept in memory so writers and tests can share it.</summary>
 public sealed record Estate(
     IReadOnlyList<Site> Sites,
@@ -70,7 +76,8 @@ public sealed record Estate(
     IReadOnlyList<AccessGroup> Groups,
     IReadOnlyList<Membership> Memberships,
     IReadOnlyList<AccessGrant> Grants,
-    Day2Changes Day2);
+    Day2Changes Day2,
+    IReadOnlyList<ConsoleSession> Sessions);
 
 /// <summary>Changes applied on the second day, used to test change detection and the audit log.</summary>
 public sealed record Day2Changes(
