@@ -24,5 +24,8 @@ Throughput is linear: about 10,500 entities and relationships per second on a fi
 **What does it cost?**
 Self-hosted, licensed per managed entity, with a support tier. (Confirm the model before pitching; see the action plan.)
 
+**How do you know who actually uses a device?**
+From activity logs, such as console sign-ins. Each sign-in is kept as an audit event. A person active on the same device on 5 or more days in 30 gets an inferred `USES` link, marked as inferred, with the sign-ins behind it as evidence. It never replaces the assignment: it shows where real use and the records disagree.
+
 **What's next?**
-More API connectors (Entra ID, Intune, Okta through a generic API connector), activity logs such as sign-ins, and more policy rules.
+More ready-made API connectors (Entra ID, Intune, Okta) on top of the generic REST connector, more activity sources, and more policy rules.
