@@ -180,7 +180,18 @@ The API applies pending migrations on start-up when `Bindex:Database:MigrateOnSt
 
 - Package versions live in one place: `Directory.Packages.props`.
 - Shared build settings (target framework, nullable, warnings as errors) live in `Directory.Build.props`.
-- Every push and pull request runs CI: .NET build and tests, web lint and build, and container image builds.
+- Every push and pull request runs CI: .NET build and tests, web lint and build, container image builds, and an end-to-end smoke test against the built images.
+
+### End-to-end smoke test
+
+`scripts/smoke-test.sh` checks a running install from the outside: it signs in (or completes first-run setup), loads both demo days, and checks the overview counts, search, graph, effective access, timeline, audit chain and cross-site protection. It needs only bash and curl, so it runs in Git Bash too.
+
+```bash
+docker compose up -d --build postgres api
+bash scripts/smoke-test.sh
+```
+
+Run it against a fresh install with the demo enabled (the default in `compose.yaml`). Settings: `BINDEX_URL`, `BINDEX_SMOKE_USER`, `BINDEX_SMOKE_PASSWORD`, `BINDEX_READY_TIMEOUT`.
 
 ## Design principles
 

@@ -77,6 +77,8 @@ Every container runs as non-root with a read-only root filesystem, no privilege 
 3. Add each source in **Sources**, test the connection, and write its mapping (`docs/mapping.md`).
 4. Run a sync, then open **Review**, **Findings** and **Reports**.
 
+To check a new install end to end before connecting real sources, run `bash scripts/smoke-test.sh` against it with the demo enabled. It uses the demo data only and reports each check as PASS or FAIL. Disable the demo again (`Bindex__Demo__Enabled=false`) before going live.
+
 ## Upgrading
 
 Install the new version (`docker compose up -d --build`, or `helm upgrade`). The API applies any new migrations on start-up. Back up the database first: `pg_dump -Fc bindex > bindex-$(date +%F).dump`.
