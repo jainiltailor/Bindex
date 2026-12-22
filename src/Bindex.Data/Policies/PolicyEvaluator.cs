@@ -1,6 +1,9 @@
+using System.Globalization;
+using System.Text.Json;
 using Bindex.Core.Model;
 using Bindex.Data.Queries;
 using Bindex.Data.Store;
+using Bindex.Data.Sync;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -16,6 +19,12 @@ public sealed class PolicyOptions
 
     /// <summary>Flag people marked as leavers who still hold grants or group memberships.</summary>
     public bool LeaverAccess { get; set; } = true;
+
+    /// <summary>Flag people marked as leavers whose activity (such as sign-ins) continues after their leave date.</summary>
+    public bool LeaverActivity { get; set; } = true;
+
+    /// <summary>Attributes that may hold a person's leave date, tried in order. The first ISO date found is used.</summary>
+    public IList<string> LeaveDateAttributes { get; } = ["leave_date", "left_on", "termination_date", "end_date"];
 
     /// <summary>Flag active devices nobody is assigned to.</summary>
     public bool UnassignedDevices { get; set; } = true;
@@ -42,13 +51,14 @@ public sealed class PolicyEvaluator(BindexDbContext db, IOptions<PolicyOptions> 
     public const string UnapprovedModel = "unapproved-model";
     public const string LeaverAccess = "leaver-holds-access";
     public const string UnassignedDevice = "unassigned-device";
+    public const string LeaverActivity = "leaver-still-active";
 
     public async Task<IReadOnlyList<PolicyMatch>> MatchAsync(CancellationToken ct = default)
     {
         var settings = options.Value;
         var current = await db.EntityVersions.AsNoTracking()
             .Where(v => v.ValidTo == null)
-            .Join(db.Entities.AsNoTracking(), v => v.EntityId, e => e.Id, (v, e) => new { e.Id, e.Type, e.CanonicalKey, v.DisplayName, v.Status })
+            .Join(db.Entities.AsNoTracking(), v => v.EntityId, e => e.Id, (v, e) => new { e.Id, e.Type, e.CanonicalKey, v.DisplayName, v.Status, v.Attributes })
             .ToDictionaryAsync(x => x.Id, ct);
         var edges = await db.Edges.AsNoTracking().Where(e => e.ValidTo == null).Select(e => new { e.Type, e.FromEntityId, e.ToEntityId }).ToListAsync(ct);
         var matches = new List<PolicyMatch>();
@@ -86,6 +96,37 @@ public sealed class PolicyEvaluator(BindexDbContext db, IOptions<PolicyOptions> 
             }
         }
 
+        if (settings.LeaverActivity)
+        {
+            var leaverStatuses = settings.LeaverStatuses.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var leavers = current.Values
+                .Where(u => u.Type == EntityType.User && u.Status is not null && leaverStatuses.Contains(u.Status))
+                .Select(u => (u.Id, u.DisplayName, LeftOn: LeaveDate(u.Attributes, settings.LeaveDateAttributes)))
+                .Where(u => u.LeftOn is not null)
+                .ToDictionary(u => u.Id);
+            if (leavers.Count > 0)
+            {
+                var ids = leavers.Keys.ToList();
+                var activity = await db.AuditEvents.AsNoTracking()
+                    .Where(e => e.Channel == AuditChannel.Native && e.SubjectKind == SubjectKind.Entity && ids.Contains(e.SubjectId)
+                        && e.EventType.StartsWith(SnapshotApplier.EventTypes.ActivityPrefix))
+                    .Select(e => new { e.SubjectId, e.OccurredAt })
+                    .ToListAsync(ct);
+                foreach (var group in activity.GroupBy(a => a.SubjectId))
+                {
+                    var leaver = leavers[group.Key];
+                    var after = new DateTimeOffset(leaver.LeftOn!.Value.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+                    var late = group.Where(a => a.OccurredAt >= after).ToList();
+                    if (late.Count > 0)
+                    {
+                        var latest = late.Max(a => a.OccurredAt);
+                        matches.Add(new PolicyMatch(LeaverActivity, leaver.Id, "high",
+                            $"{leaver.DisplayName} left on {leaver.LeftOn.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} but has {late.Count} activity event(s) since, most recently {latest.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} UTC."));
+                    }
+                }
+            }
+        }
+
         if (settings.UnassignedDevices)
         {
             var assigned = edges.Where(e => e.Type == "ASSIGNED_TO").Select(e => e.FromEntityId).ToHashSet();
@@ -97,6 +138,33 @@ public sealed class PolicyEvaluator(BindexDbContext db, IOptions<PolicyOptions> 
         }
 
         return matches;
+    }
+
+    /// <summary>Reads the first ISO date (yyyy-MM-dd, optionally with a time) from the given attributes.</summary>
+    public static DateOnly? LeaveDate(string attributesJson, IEnumerable<string> names)
+    {
+        if (string.IsNullOrWhiteSpace(attributesJson))
+        {
+            return null;
+        }
+
+        using var document = JsonDocument.Parse(attributesJson);
+        if (document.RootElement.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        foreach (var name in names)
+        {
+            if (document.RootElement.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+                && value.GetString() is { Length: >= 10 } text
+                && DateOnly.TryParseExact(text[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+            {
+                return date;
+            }
+        }
+
+        return null;
     }
 
     public async Task<PolicyRunResult> EvaluateAsync(DateTimeOffset at, CancellationToken ct = default)

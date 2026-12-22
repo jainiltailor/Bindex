@@ -30,6 +30,20 @@ internal static class DemoSnapshots
         return (identities, links);
     }
 
+    /// <summary>Like <see cref="BuildAsync"/>, but also maps the camera console sign-ins as activity.</summary>
+    public static async Task<ResolvedSnapshot> BuildWithActivityAsync(bool day2)
+    {
+        var hr = new CsvConnector(new CsvConnectorOptions(PathOf(day2 ? "hr_export_day2.csv" : "hr_export.csv"), ["employee_id"]));
+        var mapped = new[]
+        {
+            await MappingEngine.ApplyAllAsync(Load("hr_export.yaml"), RenameObject(hr.ExtractSnapshotAsync(hr.ObjectRef, new ExtractOptions(), CancellationToken.None))),
+            await MappingEngine.ApplyAllAsync(Load("camera_ops.yaml"), DemoRows.AsAsync(DemoRows.CameraOps(Estate, day2))),
+            await MappingEngine.ApplyAllAsync(Load("access_control.yaml"), DemoRows.AsAsync(DemoRows.AccessControl(Estate))),
+        };
+
+        return SnapshotResolver.Resolve(mapped, Policy);
+    }
+
     /// <summary>The day-2 file is the same export on a later day, so it keeps the object name "hr_export".</summary>
     private static async IAsyncEnumerable<SourceRow> RenameObject(IAsyncEnumerable<SourceRow> rows)
     {

@@ -4,6 +4,7 @@ import { formatDateTime, humanise } from '../lib/format'
 
 const ruleHelp: Record<string, string> = {
   'leaver-holds-access': 'People marked as leavers who still hold grants or group memberships.',
+  'leaver-still-active': 'People marked as leavers whose activity, such as sign-ins, continues after their leave date.',
   'unapproved-model': 'Devices running a model that is not on the approved list.',
   'unassigned-device': 'Active devices nobody is assigned to.',
 }
