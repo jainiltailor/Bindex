@@ -7,6 +7,7 @@ Bindex checks the graph against policy rules after every sync. Each match become
 | Rule id | Severity | Flags | Default |
 | --- | --- | --- | --- |
 | `leaver-holds-access` | high | People whose status means they have left (leaver, left, terminated, inactive) and who still hold direct grants or group memberships | on |
+| `leaver-still-active` | high | People whose status means they have left and who have activity events (such as sign-ins) after their leave date. The leave date is read from the first of `leave_date`, `left_on`, `termination_date` or `end_date` that holds an ISO date; people without one are not checked | on |
 | `unapproved-model` | high | Devices running an application whose `name@version` is not on the approved list | off until `ApprovedModels` is set |
 | `unassigned-device` | low | Active devices with no `ASSIGNED_TO` relationship | on |
 
@@ -17,6 +18,7 @@ Bindex checks the graph against policy rules after every sync. Each match become
   "Policies": {
     "ApprovedModels": [ "person-detection@3.3", "ppe-detection@1.1" ],
     "LeaverAccess": true,
+    "LeaverActivity": true,
     "UnassignedDevices": true,
     "WebhookUrl": "https://hooks.example.com/bindex"
   }

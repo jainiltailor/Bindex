@@ -41,6 +41,7 @@ sources: {}
 config:
   Policies:
     LeaverAccess: "true"
+    LeaverActivity: "true"
     UnassignedDevices: "true"
     WebhookUrl: ""
   Security:
