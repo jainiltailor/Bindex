@@ -14,7 +14,7 @@ public sealed record ReportTable(ReportDefinition Definition, DateTimeOffset Gen
 
 /// <summary>
 /// Ready-made reports over the graph as it stands now: who can reach what, every device with its site,
-/// model and operator, and how many devices run each model.
+/// model and operator, how many devices run each model, the open policy findings, and who actually uses each device.
 /// </summary>
 public sealed class ReportBuilder(BindexDbContext db, AccessQueries access)
 {
@@ -26,6 +26,10 @@ public sealed class ReportBuilder(BindexDbContext db, AccessQueries access)
             ["device", "device_key", "status", "site", "model", "operator", "operator_key"]),
         new("models", "Models in use", "How many devices run each model release.",
             ["model", "active_devices", "all_devices"]),
+        new("findings", "Open findings", "Every open policy finding, highest severity first, with its subject.",
+            ["severity", "rule", "subject_type", "subject", "subject_key", "message", "first_seen", "last_seen"]),
+        new("device-usage", "Device usage", "Who actually uses each device, from activity, next to who is assigned to it.",
+            ["device", "device_key", "site", "assigned_operator", "user", "user_key", "user_status", "assigned", "confidence"]),
     ];
 
     public static ReportDefinition? Find(string name) =>
@@ -44,6 +48,8 @@ public sealed class ReportBuilder(BindexDbContext db, AccessQueries access)
             "access" => await AccessRowsAsync(entities, ct),
             "devices" => await DeviceRowsAsync(entities, ct),
             "models" => await ModelRowsAsync(entities, ct),
+            "findings" => await FindingRowsAsync(entities, ct),
+            "device-usage" => await UsageRowsAsync(entities, ct),
             _ => throw new ArgumentException($"Unknown report '{definition.Name}'.", nameof(definition)),
         };
 
@@ -127,6 +133,69 @@ public sealed class ReportBuilder(BindexDbContext db, AccessQueries access)
                 }),
         ];
     }
+
+    private async Task<List<IReadOnlyList<string>>> FindingRowsAsync(Dictionary<Guid, Node> entities, CancellationToken ct)
+    {
+        var findings = await db.PolicyFindings.AsNoTracking().Where(f => f.ResolvedAt == null).ToListAsync(ct);
+        return
+        [
+            .. findings
+                .OrderBy(f => SeverityRank(f.Severity)).ThenBy(f => f.RuleId, StringComparer.Ordinal).ThenBy(f => f.Message, StringComparer.Ordinal)
+                .Select(f =>
+                {
+                    var subject = entities.GetValueOrDefault(f.SubjectId);
+                    return (IReadOnlyList<string>)
+                    [
+                        f.Severity, f.RuleId, subject?.Type.ToString() ?? string.Empty, subject?.Name ?? string.Empty, subject?.Key ?? string.Empty,
+                        f.Message, Timestamp(f.FirstSeenAt), Timestamp(f.LastSeenAt),
+                    ];
+                }),
+        ];
+
+        static int SeverityRank(string severity) => severity.ToLowerInvariant() switch
+        {
+            "critical" => 0,
+            "high" => 1,
+            "medium" => 2,
+            "low" => 3,
+            _ => 4,
+        };
+    }
+
+    private async Task<List<IReadOnlyList<string>>> UsageRowsAsync(Dictionary<Guid, Node> entities, CancellationToken ct)
+    {
+        var edges = await CurrentEdgesAsync(ct);
+        var uses = await db.Edges.AsNoTracking().Where(e => e.ValidTo == null && e.Type == "USES")
+            .Select(e => new { e.FromEntityId, e.ToEntityId, e.Confidence }).ToListAsync(ct);
+        var rows = new List<(Node Device, Node User, IReadOnlyList<string> Row)>();
+        foreach (var use in uses)
+        {
+            if (!entities.TryGetValue(use.FromEntityId, out var user) || !entities.TryGetValue(use.ToEntityId, out var device)
+                || user.Type != EntityType.User || device.Type != EntityType.Device)
+            {
+                continue;
+            }
+
+            var site = edges.TryGetValue((device.Id, "LOCATED_AT"), out var siteId) ? entities.GetValueOrDefault(siteId)?.Name ?? string.Empty : string.Empty;
+            var assignedId = edges.TryGetValue((device.Id, "ASSIGNED_TO"), out var operatorId) ? operatorId : (Guid?)null;
+            var assignedName = assignedId is { } a ? entities.GetValueOrDefault(a)?.Name ?? string.Empty : string.Empty;
+            rows.Add((device, user,
+            [
+                device.Name, device.Key, site, assignedName, user.Name, user.Key, user.Status ?? string.Empty,
+                assignedId == user.Id ? "yes" : "no",
+                use.Confidence.ToString("0.00", CultureInfo.InvariantCulture),
+            ]));
+        }
+
+        // Use without an assignment first: those are the rows a reviewer acts on.
+        return
+        [
+            .. rows.OrderBy(r => r.Row[7] == "yes").ThenBy(r => r.Device.Name, StringComparer.Ordinal).ThenBy(r => r.User.Name, StringComparer.Ordinal)
+                .Select(r => r.Row),
+        ];
+    }
+
+    private static string Timestamp(DateTimeOffset value) => value.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
 
     /// <summary>The first current edge of each type from each entity (a device has one site, one model, one operator).</summary>
     private async Task<Dictionary<(Guid From, string Type), Guid>> CurrentEdgesAsync(CancellationToken ct)
