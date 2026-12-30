@@ -94,7 +94,9 @@ public static class IdentityResolver
         {
             foreach (var (name, value) in record.Attributes)
             {
-                if (!attributes.TryGetValue(name, out var existing) || existing is null)
+                // A blank value from a more trusted source does not hide a real value from a less trusted one.
+                if (!attributes.TryGetValue(name, out var existing)
+                    || (string.IsNullOrWhiteSpace(existing) && !string.IsNullOrWhiteSpace(value)))
                 {
                     attributes[name] = value;
                 }
