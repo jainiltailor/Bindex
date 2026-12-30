@@ -90,3 +90,13 @@ curl "http://localhost:5080/api/entities?type=device&q=NTG-01-CAM-002"
 ## Overview
 
 `GET /api/overview` returns everything the dashboard shows in one call: current entity counts by type, relationship counts by type, current grants, open findings by severity, open review items, registered sources with their last sync, and the time of the most recent recorded change.
+
+## Guided mapping
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/sources/{id}/suggestions` | Profile the source and suggest entity types, keys, match keys and attributes per object, plus a checked draft mapping |
+| POST | `/api/sources/{id}/preview` | Run a mapping (`mappingYaml`, `limit` up to 100) over the first rows of each object and return the entities it would create |
+| POST | `/api/mappings/draft` | Turn entity rules (JSON) into mapping YAML and validate it |
+
+All three need the Mapper or Admin role. None of them writes anything.

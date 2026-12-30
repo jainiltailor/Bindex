@@ -105,3 +105,21 @@ When an actor touches the same target on at least **5 distinct days within
 derivation `inferred`, up to 20 events kept as evidence). It is skipped when a
 mapped relationship between the same pair already exists, and it goes to the
 review queue like other inferred links.
+
+## Suggested mappings
+
+Bindex can draft a mapping for you from the shape of a source's data. `POST /api/sources/{id}/suggestions` profiles up to 1,000 rows of each object and proposes, per object, the entity types it could hold, best first:
+
+| Signal | Suggestion |
+| --- | --- |
+| A column where most values are email addresses and nearly all are distinct | **User**, keyed by `norm_email(column)` |
+| A `DOMAIN\user` login column next to it | User match key `login: norm_login(column)` |
+| An `employee_id`-style unique column | User match key `employee_id` |
+| A MAC address column | **Device**, keyed by `norm_mac(column)` |
+| A serial-number column | Device match key `serial` (or the key, when there is no MAC) |
+| An application or model name, with a version column | **Application**, keyed by `name@version` |
+| A unique `group_name` column | **Group**, keyed by the name |
+
+Each suggestion carries a confidence between 0 and 1 and the reasons behind it. The response also includes `draftYaml`: a mapping built from the best suggestion of every object at 0.5 confidence or more, already checked against the source's columns. Suggestions are a starting point. Nothing is saved until you review the draft and save the source.
+
+Before saving, `POST /api/sources/{id}/preview` with `{ "mappingYaml": "...", "limit": 20 }` runs a mapping over the first rows of each object it reads and returns the entities it would produce, with their normalised keys, plus any row-level issues. `POST /api/mappings/draft` turns a list of entity rules (as JSON) into YAML in the same format.

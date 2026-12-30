@@ -70,6 +70,7 @@ var secured = api.MapGroup(string.Empty).RequireReadAndMapperForWrites();
 secured.MapEntityEndpoints();
 secured.MapAuditEndpoints();
 secured.MapSourceEndpoints();
+secured.MapMappingEndpoints();
 secured.MapReviewEndpoints();
 secured.MapPolicyEndpoints();
 secured.MapReportEndpoints();
