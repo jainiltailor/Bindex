@@ -63,7 +63,7 @@ public class DemoInsightsApiTests(DemoApiFactory factory) : IClassFixture<DemoAp
         await Post(client, "/api/demo/sync?day=1");
 
         var list = (await Get(client, "/api/reports")).EnumerateArray().Select(r => r.GetProperty("name").GetString()).ToList();
-        Assert.Equal(["access", "devices", "models"], list);
+        Assert.Equal(["access", "devices", "models", "findings", "device-usage"], list);
 
         var csv = await client.GetAsync(new Uri("/api/reports/devices?format=csv", UriKind.Relative));
         Assert.Equal(HttpStatusCode.OK, csv.StatusCode);
@@ -82,6 +82,32 @@ public class DemoInsightsApiTests(DemoApiFactory factory) : IClassFixture<DemoAp
 
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(new Uri("/api/reports/nope", UriKind.Relative))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync(new Uri("/api/reports/models?format=xls", UriKind.Relative))).StatusCode);
+    }
+
+    [PostgresFact]
+    public async Task ReportsOpenFindingsAndDeviceUsage()
+    {
+        var client = factory.CreateClient();
+        await Post(client, "/api/demo/sync?day=1");
+
+        var open = (await Get(client, "/api/policy/findings?status=open&limit=500")).EnumerateArray().Count();
+        var findings = (await Get(client, "/api/reports/findings?format=json")).GetProperty("rows").EnumerateArray().ToList();
+        Assert.Equal(open, findings.Count);
+        var severities = findings.Select(f => f.GetProperty("severity").GetString()).ToList();
+        Assert.Equal(severities.OrderBy(s => s == "high" ? 0 : 1).ToList(), severities);
+        Assert.Contains(findings, f => f.GetProperty("rule").GetString() == "leaver-still-active" && f.GetProperty("subject_type").GetString() == "User");
+
+        var usage = (await Get(client, "/api/reports/device-usage?format=json")).GetProperty("rows").EnumerateArray().ToList();
+        Assert.Equal(82, usage.Count);
+        var unassigned = usage.TakeWhile(u => u.GetProperty("assigned").GetString() == "no").ToList();
+        Assert.Equal(usage.Count(u => u.GetProperty("assigned").GetString() == "no"), unassigned.Count);
+        Assert.Contains(unassigned, u => u.GetProperty("device").GetString() == "LDN-02-CAM-002" && u.GetProperty("user").GetString() == "Priya Brown"
+            && u.GetProperty("assigned_operator").GetString() == "Olivia Shah");
+        Assert.All(usage, u => Assert.Equal("0.80", u.GetProperty("confidence").GetString()));
+
+        var csv = await client.GetAsync(new Uri("/api/reports/device-usage?format=csv", UriKind.Relative));
+        var header = (await csv.Content.ReadAsStringAsync()).Split('\n')[0];
+        Assert.Equal("device,device_key,site,assigned_operator,user,user_key,user_status,assigned,confidence", header);
     }
 
     [PostgresFact]
