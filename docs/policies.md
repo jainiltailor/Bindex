@@ -53,4 +53,4 @@ A finding is announced once, when it opens. Delivery has a 10-second timeout. A 
 | `GET /api/policy/summary` | Open findings per rule and severity |
 | `POST /api/policy/evaluate` | Evaluate now (Mapper or Admin) |
 
-The web app's **Findings** page lists them, filters by rule, links to each subject, and can evaluate on demand.
+The web app's **Findings** page lists them, filters by rule, links to each subject, can evaluate on demand, and downloads every open finding as CSV (the `findings` report in `docs/reports.md`).
