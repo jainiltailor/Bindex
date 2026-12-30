@@ -19,9 +19,40 @@ public sealed record AuditEventDraft(
     Guid? SourceId = null,
     string? Actor = null);
 
+/// <summary>The newest event of the chain. Record it outside Bindex to detect later truncation or rewriting.</summary>
+public sealed record ChainHead(long EventId, string Hash);
+
+/// <summary>Why a chain check failed.</summary>
+public static class ChainProblem
+{
+    /// <summary>An event's stored hash does not match its content.</summary>
+    public const string HashMismatch = "hash_mismatch";
+
+    /// <summary>An event does not point at the hash of the event before it (an event was removed or inserted).</summary>
+    public const string LinkMismatch = "link_mismatch";
+
+    /// <summary>Events remain at or below the latest retention checkpoint.</summary>
+    public const string CheckpointOverlap = "checkpoint_overlap";
+
+    /// <summary>The expected head event no longer exists (the newest events were removed).</summary>
+    public const string HeadMissing = "head_missing";
+
+    /// <summary>The expected head event exists but its hash differs (history was rewritten).</summary>
+    public const string HeadMismatch = "head_mismatch";
+}
+
 /// <summary>The outcome of checking the hash chain.</summary>
-/// <remarks><see cref="AnchorEventId"/> is the last archived event when older events were moved out by retention.</remarks>
-public sealed record ChainVerification(bool IsValid, long EventsChecked, long? FirstBrokenEventId, long? AnchorEventId = null);
+/// <remarks>
+/// <see cref="AnchorEventId"/> is the last archived event when older events were moved out by retention.
+/// <see cref="Head"/> is the newest event checked; <see cref="Problem"/> is one of <see cref="ChainProblem"/>.
+/// </remarks>
+public sealed record ChainVerification(
+    bool IsValid,
+    long EventsChecked,
+    long? FirstBrokenEventId,
+    long? AnchorEventId = null,
+    ChainHead? Head = null,
+    string? Problem = null);
 
 /// <summary>
 /// The append-only audit log. Each event's hash covers its own content and the previous event's hash,
@@ -87,20 +118,41 @@ public sealed class AuditLog(BindexDbContext db)
     }
 
     /// <summary>Recomputes every hash in order and reports the first event that does not match.</summary>
-    public async Task<ChainVerification> VerifyAsync(CancellationToken ct = default)
+    /// <param name="expectedHead">
+    /// A head recorded earlier (for example from a previous check). A hash chain alone cannot tell that its newest
+    /// events were deleted; comparing with a head kept outside the database can.
+    /// </param>
+    public async Task<ChainVerification> VerifyAsync(ChainHead? expectedHead = null, CancellationToken ct = default)
     {
         // After retention, the remaining chain starts from the hash of the last archived event.
         var anchor = await db.AuditCheckpoints.AsNoTracking().OrderByDescending(c => c.LastEventId).FirstOrDefaultAsync(ct);
         var previous = anchor?.LastEventHash ?? GenesisHash;
         var afterId = anchor?.LastEventId ?? 0;
         long checkedCount = 0;
+        ChainHead? head = null;
+        var expectedSeen = false;
         var query = db.AuditEvents.AsNoTracking().Where(e => e.Id > afterId).OrderBy(e => e.Id);
         await foreach (var audit in query.AsAsyncEnumerable().WithCancellation(ct))
         {
             checkedCount++;
-            if (!audit.PreviousHash.AsSpan().SequenceEqual(previous) || !ComputeHash(audit).AsSpan().SequenceEqual(audit.Hash))
+            if (!audit.PreviousHash.AsSpan().SequenceEqual(previous))
             {
-                return new ChainVerification(false, checkedCount, audit.Id, anchor?.LastEventId);
+                return new ChainVerification(false, checkedCount, audit.Id, anchor?.LastEventId, head, ChainProblem.LinkMismatch);
+            }
+
+            if (!ComputeHash(audit).AsSpan().SequenceEqual(audit.Hash))
+            {
+                return new ChainVerification(false, checkedCount, audit.Id, anchor?.LastEventId, head, ChainProblem.HashMismatch);
+            }
+
+            head = new ChainHead(audit.Id, Convert.ToHexStringLower(audit.Hash));
+            if (expectedHead is not null && audit.Id == expectedHead.EventId)
+            {
+                expectedSeen = true;
+                if (!string.Equals(head.Hash, expectedHead.Hash, StringComparison.OrdinalIgnoreCase))
+                {
+                    return new ChainVerification(false, checkedCount, audit.Id, anchor?.LastEventId, head, ChainProblem.HeadMismatch);
+                }
             }
 
             previous = audit.Hash;
@@ -109,32 +161,55 @@ public sealed class AuditLog(BindexDbContext db)
         // Events at or below the checkpoint must be gone; one left behind would mean the cut was tampered with.
         if (anchor is not null && await db.AuditEvents.AnyAsync(e => e.Id <= anchor.LastEventId, ct))
         {
-            return new ChainVerification(false, checkedCount, anchor.LastEventId, anchor.LastEventId);
+            return new ChainVerification(false, checkedCount, anchor.LastEventId, anchor.LastEventId, head, ChainProblem.CheckpointOverlap);
         }
 
-        return new ChainVerification(true, checkedCount, null, anchor?.LastEventId);
+        // An expected head older than the checkpoint was archived legitimately; anything newer must still be present.
+        if (expectedHead is not null && !expectedSeen && expectedHead.EventId > afterId)
+        {
+            return new ChainVerification(false, checkedCount, expectedHead.EventId, anchor?.LastEventId, head, ChainProblem.HeadMissing);
+        }
+
+        return new ChainVerification(true, checkedCount, null, anchor?.LastEventId, head);
     }
 
-    /// <summary>SHA-256 over the previous hash and a fixed text form of the event's content.</summary>
+    /// <summary>SHA-256 over the previous hash and an unambiguous encoding of the event's content.</summary>
+    /// <remarks>
+    /// Each field is written as its UTF-8 byte length, a colon and the value; a missing value is written as "~".
+    /// Length prefixes make the encoding injective: no choice of field values, including values that contain
+    /// separators or newlines, can produce the same bytes as a different set of values.
+    /// </remarks>
     public static byte[] ComputeHash(AuditEvent audit)
     {
         ArgumentNullException.ThrowIfNull(audit);
-        var content = string.Join('\n',
-            Micros(audit.OccurredAt),
-            Micros(audit.ObservedAt),
-            ((int)audit.Channel).ToString(CultureInfo.InvariantCulture),
-            audit.EventType,
-            ((int)audit.SubjectKind).ToString(CultureInfo.InvariantCulture),
-            audit.SubjectId.ToString("D"),
-            CanonicalJson.Canonicalize(audit.Before) ?? string.Empty,
-            CanonicalJson.Canonicalize(audit.After) ?? string.Empty,
-            audit.SourceId?.ToString("D") ?? string.Empty,
-            audit.Actor ?? string.Empty);
+        var content = new StringBuilder(256);
+        Field(content, Micros(audit.OccurredAt));
+        Field(content, Micros(audit.ObservedAt));
+        Field(content, ((int)audit.Channel).ToString(CultureInfo.InvariantCulture));
+        Field(content, audit.EventType);
+        Field(content, ((int)audit.SubjectKind).ToString(CultureInfo.InvariantCulture));
+        Field(content, audit.SubjectId.ToString("D"));
+        Field(content, CanonicalJson.Canonicalize(audit.Before));
+        Field(content, CanonicalJson.Canonicalize(audit.After));
+        Field(content, audit.SourceId?.ToString("D"));
+        Field(content, audit.Actor);
 
-        var bytes = new byte[audit.PreviousHash.Length + Encoding.UTF8.GetByteCount(content)];
+        var text = content.ToString();
+        var bytes = new byte[audit.PreviousHash.Length + Encoding.UTF8.GetByteCount(text)];
         audit.PreviousHash.CopyTo(bytes, 0);
-        Encoding.UTF8.GetBytes(content, 0, content.Length, bytes, audit.PreviousHash.Length);
+        Encoding.UTF8.GetBytes(text, 0, text.Length, bytes, audit.PreviousHash.Length);
         return SHA256.HashData(bytes);
+    }
+
+    private static void Field(StringBuilder content, string? value)
+    {
+        if (value is null)
+        {
+            content.Append('~');
+            return;
+        }
+
+        content.Append(Encoding.UTF8.GetByteCount(value).ToString(CultureInfo.InvariantCulture)).Append(':').Append(value);
     }
 
     // PostgreSQL stores microseconds; hashing at that precision keeps stored and recomputed hashes equal.
