@@ -134,7 +134,7 @@ public static class MappingEngine
         ArgumentNullException.ThrowIfNull(mapping);
         ArgumentNullException.ThrowIfNull(row);
 
-        var origin = new SourceRowRef(mapping.Source, row.Source, RowKey(row));
+        var origin = new SourceRowRef(mapping.Source, row.Source, RowKeys.For(row));
         var entities = new List<MappedEntity>();
         var relationships = new List<MappedRelationship>();
         var grants = new List<MappedGrant>();
@@ -308,9 +308,4 @@ public static class MappingEngine
     private static bool SameObject(SourceObjectRef rule, SourceObjectRef row) =>
         string.Equals(rule.Name, row.Name, StringComparison.OrdinalIgnoreCase)
         && (rule.Schema is null || string.Equals(rule.Schema, row.Schema, StringComparison.OrdinalIgnoreCase));
-
-    private static string RowKey(SourceRow row) =>
-        row.Key.Count == 0
-            ? string.Join("|", row.Values.Values.Select(Values.ToText))
-            : string.Join("|", row.Key.Values.Select(Values.ToText));
 }
