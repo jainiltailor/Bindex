@@ -36,7 +36,7 @@ All endpoints need a signed-in user (see `docs/security.md`), except health, inf
 | Method and path | Returns |
 | --- | --- |
 | `GET /api/audit?limit=&beforeId=&eventType=` | Events newest first. For the next page, pass the last `id` you received as `beforeId` |
-| `GET /api/audit/verify` | `{ isValid, eventsChecked, firstBrokenEventId }` after recomputing the whole hash chain |
+| `GET /api/audit/verify?expectedHeadId=&expectedHeadHash=` | `{ isValid, eventsChecked, firstBrokenEventId, anchorEventId, head, problem }` after recomputing the whole hash chain. `head` is the newest event (`eventId`, `hash`); pass a head recorded earlier to also detect removed or rewritten history (give both parameters or neither). See [sync-and-audit.md](sync-and-audit.md#anchoring-the-head) |
 | `GET /api/audit/export?format=&from=&to=` | Downloads the audit log as `csv` (default) or `ndjson`, oldest first, streamed. `from` (inclusive) and `to` (exclusive) filter on when Bindex recorded the event. Every row carries `previous_hash` and `hash`, so the file can be verified offline |
 | `GET /api/audit/report?from=&to=` | A report to file with an export: event counts by type and channel, first and last event id, whether the range chains correctly on its own, and whether the whole chain is intact |
 

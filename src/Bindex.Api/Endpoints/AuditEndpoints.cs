@@ -20,7 +20,19 @@ public static class AuditEndpoints
             Results.Ok((await queries.RecentAsync(limit ?? 100, beforeId, eventType, ct)).Select(AuditEntryDto.Of)))
             .WithName("ListAuditEvents");
 
-        audit.MapGet("/verify", async (AuditLog log, CancellationToken ct) => Results.Ok(await log.VerifyAsync(ct)))
+        audit.MapGet("/verify", async (long? expectedHeadId, string? expectedHeadHash, AuditLog log, CancellationToken ct) =>
+        {
+            if (expectedHeadId.HasValue != !string.IsNullOrWhiteSpace(expectedHeadHash))
+            {
+                return Results.ValidationProblem(new Dictionary<string, string[]>
+                {
+                    ["expectedHeadHash"] = ["Give both expectedHeadId and expectedHeadHash, or neither."],
+                });
+            }
+
+            var expected = expectedHeadId is { } id ? new ChainHead(id, expectedHeadHash!.Trim()) : null;
+            return Results.Ok(await log.VerifyAsync(expected, ct));
+        })
             .WithName("VerifyAuditChain");
 
         audit.MapGet("/export", (string? format, DateTimeOffset? from, DateTimeOffset? to, AuditExporter exporter, TimeProvider clock) =>

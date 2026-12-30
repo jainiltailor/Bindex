@@ -154,7 +154,7 @@ public sealed class AuditExporter(BindexDbContext db, AuditLog log)
 
         return new AuditRangeReport(
             now, from, to, records.Count, records.FirstOrDefault()?.Id, records.LastOrDefault()?.Id,
-            byType, byChannel, VerifySlice(records), await log.VerifyAsync(ct));
+            byType, byChannel, VerifySlice(records), await log.VerifyAsync(ct: ct));
     }
 
     /// <summary>

@@ -48,9 +48,27 @@ Every event stores the hash of the previous event and its own hash:
 hash = SHA-256( previous_hash || occurred_at || observed_at || channel || event_type || subject || before || after || source || actor )
 ```
 
-JSON is hashed in a fixed form (keys sorted, no whitespace) and times at microsecond precision, so values read back from PostgreSQL hash identically. Appends take a database lock, so two writers can never fork the chain.
+Each field is written as its UTF-8 byte length, a colon and the value, and a missing value as `~`. The length prefixes make the encoding unambiguous: no value, even one containing newlines or separators, can shift a field boundary and produce the same bytes as different content. JSON is hashed in a fixed form (keys sorted, no whitespace) and times at microsecond precision, so values read back from PostgreSQL hash identically. Appends take a database lock, so two writers can never fork the chain.
 
-`AuditLog.VerifyAsync` recomputes the chain and reports the first event that doesn't match. Editing an event breaks that event; deleting one breaks the event after it.
+`AuditLog.VerifyAsync` recomputes the chain and reports the first event that doesn't match, with a `problem` code:
+
+| `problem` | Meaning |
+| --- | --- |
+| `hash_mismatch` | An event's content was edited |
+| `link_mismatch` | An event was removed or inserted; reported on the event after the gap |
+| `checkpoint_overlap` | Events remain below the latest retention checkpoint |
+| `head_missing` | The expected head no longer exists: the newest events were removed |
+| `head_mismatch` | The expected head exists with a different hash: history was rewritten |
+
+### Anchoring the head
+
+A hash chain on its own cannot show that its **newest** events were deleted, or that someone with database access rebuilt the whole chain: what is left is still internally consistent. So every check also returns the chain's `head` (newest event id and hash). Record it somewhere Bindex cannot change, such as a ticket, an email to the auditor or a write-once bucket. Later, pass it back:
+
+```text
+GET /api/audit/verify?expectedHeadId=4211&expectedHeadHash=9303a8c3...
+```
+
+The check then also fails if that event is gone (`head_missing`) or has a different hash (`head_mismatch`). A head older than the latest retention checkpoint is accepted, because those events were archived on purpose.
 
 ## Measured on the demo estate
 

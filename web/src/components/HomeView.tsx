@@ -64,6 +64,12 @@ export function HomeView({ onDataChanged, onNavigate }: Props) {
             </span>
           )}
         </h3>
+        {chain?.head && (
+          <p className="chain-head">
+            Chain head: event {chain.head.eventId} · <code title={chain.head.hash}>{chain.head.hash.slice(0, 16)}…</code>{' '}
+            <span className="muted">Record this outside Bindex; checking against it later proves no events were removed.</span>
+          </p>
+        )}
         <p className="export-links">
           Export: <a href="/api/audit/export?format=csv">CSV</a> · <a href="/api/audit/export?format=ndjson">NDJSON</a> ·{' '}
           <a href="/api/audit/report" target="_blank" rel="noreferrer">

@@ -69,10 +69,18 @@ export type AuditEntry = {
   actor: string | null
 }
 
+export type ChainHead = {
+  eventId: number
+  hash: string
+}
+
 export type ChainVerification = {
   isValid: boolean
   eventsChecked: number
   firstBrokenEventId: number | null
+  anchorEventId: number | null
+  head: ChainHead | null
+  problem: string | null
 }
 
 export type SourceRow = {

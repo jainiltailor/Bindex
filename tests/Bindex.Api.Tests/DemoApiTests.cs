@@ -43,6 +43,19 @@ public class DemoApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFactory
         // The audit chain is intact.
         var verify = await Get(client, "/api/audit/verify");
         Assert.True(verify.GetProperty("isValid").GetBoolean());
+
+        // Checking against the head just reported passes; a forged head fails; half a head is rejected.
+        var head = verify.GetProperty("head");
+        var headId = head.GetProperty("eventId").GetInt64();
+        var headHash = head.GetProperty("hash").GetString();
+        var again = await Get(client, $"/api/audit/verify?expectedHeadId={headId}&expectedHeadHash={headHash}");
+        Assert.True(again.GetProperty("isValid").GetBoolean());
+        var forged = await Get(client, $"/api/audit/verify?expectedHeadId={headId}&expectedHeadHash={new string('0', 64)}");
+        Assert.False(forged.GetProperty("isValid").GetBoolean());
+        Assert.Equal("head_mismatch", forged.GetProperty("problem").GetString());
+        var half = await client.GetAsync(new Uri($"/api/audit/verify?expectedHeadId={headId}", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.BadRequest, half.StatusCode);
+
         var recent = await Get(client, "/api/audit?limit=5");
         Assert.Equal(5, recent.GetArrayLength());
     }

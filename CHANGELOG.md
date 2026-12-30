@@ -28,6 +28,7 @@ All notable changes to Bindex. Each line is one merged milestone.
 - Audit export (CSV, JSON) with offline chain verification.
 - Audit retention that archives verified events before removing them.
 - Provenance: "why is this here?" for every entity, link and grant.
+- Audit chain hardening: length-prefixed hash encoding, problem codes, and head anchoring that detects removed or rewritten history.
 
 ### Policies and reports
 - Policy rules with findings and webhook alerts: leavers holding access, leavers still active after their leave date, unassigned devices, unapproved models.
