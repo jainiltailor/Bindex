@@ -52,6 +52,9 @@ export function FindingsView({ onSelect }: { onSelect: (id: string) => void }) {
               </button>
             ))}
             <button onClick={evaluate}>Evaluate now</button>
+            <a className="button" href={api.reportCsvUrl('findings')} title="All open findings as CSV, highest severity first">
+              Download CSV
+            </a>
           </div>
         </div>
         <p className="muted">Policy rules run after every sync. A finding resolves itself once a later sync no longer matches it.</p>
