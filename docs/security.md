@@ -52,4 +52,4 @@ The client header works alongside the `SameSite=Strict` cookie. A page on anothe
 
 Behind a reverse proxy, forward the client address (`X-Forwarded-For`) and enable forwarded headers, so the rate limit counts real clients rather than the proxy.
 
-Dependabot (`.github/dependabot.yml`) opens weekly update pull requests for NuGet, npm, GitHub Actions and the Docker base images, and CI checks each one.
+Dependabot (`.github/dependabot.yml`) opens weekly update pull requests for NuGet, npm, GitHub Actions and the Docker base images, and CI checks each one. CI also fails a build when a NuGet package (direct or transitive) has a known vulnerability, or when a production npm package has one rated high or critical.
