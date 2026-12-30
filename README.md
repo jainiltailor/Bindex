@@ -214,6 +214,10 @@ bash scripts/smoke-test.sh
 
 Run it against a fresh install with the demo enabled (the default in `compose.yaml`). Settings: `BINDEX_URL`, `BINDEX_SMOKE_USER`, `BINDEX_SMOKE_PASSWORD`, `BINDEX_READY_TIMEOUT`.
 
+## Changelog
+
+What has been built so far, grouped by area: [CHANGELOG.md](CHANGELOG.md).
+
 ## Design principles
 
 - **Read-only and non-invasive:** Bindex never writes to customer sources.
