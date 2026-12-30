@@ -6,17 +6,36 @@ Bindex is a self-hosted platform that connects to an organisation's existing dat
 
 Most organisations already hold this data, but it sits in separate systems with different schemas and no binding tables between them. Bindex maps those sources onto a small canonical model, resolves identities across them, explains every relationship it infers, and records every change it sees.
 
-> **Status:** early development (v0.1.0). Working end to end on the demo estate: connectors, mapping, identity resolution, temporal store, sync with a hash-chained audit log, API and web app.
+> **Status:** early development (v0.1.0). Working end to end on the demo estate: connectors (SQL Server, PostgreSQL, CSV, REST), mapping, identity resolution, activity and inferred links, temporal store, sync with a hash-chained audit log, policy findings, reports, API and web app. Installs with Docker Compose or Helm.
 
 ![A person in Bindex: their devices, groups, access and timeline](docs/images/entity-view.png)
 
 ## How it works
 
-1. **Connect:** read-only connectors for SQL Server, PostgreSQL and CSV (APIs later).
+1. **Connect:** read-only connectors for SQL Server, PostgreSQL, CSV and REST/JSON APIs.
 2. **Map:** admins map source tables and columns to Users, Devices, Applications and Grants in a guided UI. Mappings are stored as versioned YAML.
 3. **Resolve:** records from different systems are matched on strong keys (email, serial, MAC). Conflicts go to a review queue and are never merged silently.
 4. **Link:** relationships come from explicit keys, same-row evidence or admin rules. Each one carries its derivation, a confidence score and the evidence behind it.
 5. **Audit:** every sync is compared with the last one, and every change becomes an append-only, hash-chained audit event.
+6. **Watch:** activity logs such as sign-ins become events, and repeated use infers `USES` links. Policy rules run after every sync and raise findings, such as leavers who still hold access or still sign in.
+
+## Features at a glance
+
+| Feature | What it answers | Docs |
+| --- | --- | --- |
+| Connectors | Read SQL Server, PostgreSQL, CSV and REST/JSON sources read-only, with the exact queries documented | [connectors.md](docs/connectors.md) |
+| Mapping files | Describe any schema in YAML, with a sandboxed expression language | [mapping.md](docs/mapping.md) |
+| Identity and link resolution | Which records across systems are the same person or device | [resolution.md](docs/resolution.md) |
+| Review and hidden links | What Bindex could not decide, and which columns look like undeclared references | [discovery.md](docs/discovery.md) |
+| Provenance | Why a link exists: its derivation, confidence and source rows | [provenance.md](docs/provenance.md) |
+| Effective access | What someone can do through nested groups, with the chain shown | [api.md](docs/api.md) |
+| Activity and `USES` | Who actually uses a device, from sign-in logs | [mapping.md](docs/mapping.md) |
+| Sync and audit log | What changed, when, and proof the history was not edited | [sync-and-audit.md](docs/sync-and-audit.md) |
+| Policies and alerts | Leavers with access or still signing in, unassigned devices, unapproved models, with webhooks | [policies.md](docs/policies.md) |
+| Reports and export | Access reviews and audit exports as CSV or JSON | [reports.md](docs/reports.md) |
+| Accounts and roles | Admin, Mapper, Auditor and Viewer, with lockout and hardening | [security.md](docs/security.md) |
+| Install and scale | Docker Compose or Helm; measured throughput | [install.md](docs/install.md), [performance.md](docs/performance.md) |
+| Pitch kit | A five-minute demo script and likely questions | [pitch/demo-script.md](docs/pitch/demo-script.md), [pitch/faq.md](docs/pitch/faq.md) |
 
 ## Architecture
 
@@ -26,6 +45,7 @@ flowchart LR
         SQL[(SQL Server)]
         PG[(PostgreSQL)]
         CSV[/CSV exports/]
+        REST[REST / JSON APIs]
     end
     subgraph Bindex
         W[Worker: scheduled syncs] --> C[Read-only connectors]
@@ -40,6 +60,7 @@ flowchart LR
     SQL --> C
     PG --> C
     CSV --> C
+    REST --> C
     P -->|webhook| CHAT[Teams / Slack]
 ```
 
