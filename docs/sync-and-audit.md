@@ -38,7 +38,7 @@ Drift is detected with a fingerprint: a hash of the object, name and declared ty
 | `edge_added`, `edge_removed` | A relationship opens or closes |
 | `grant_added`, `grant_removed` | A permission opens or closes |
 
-These are **observed** events: Bindex saw the difference between two syncs, so `occurred_at` is the sync time. Events read from a source's own activity log (sign-ins, for example) will be a separate **native** channel.
+These are **observed** events: Bindex saw the difference between two syncs, so `occurred_at` is the sync time. Events read from a source's own activity log (sign-ins, for example) go to a separate **native** channel, with `occurred_at` taken from the source. See the `activity` section in [mapping.md](mapping.md).
 
 ## Tamper evidence
 
