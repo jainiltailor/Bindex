@@ -205,7 +205,7 @@ The API applies pending migrations on start-up when `Bindex:Database:MigrateOnSt
 
 ### End-to-end smoke test
 
-`scripts/smoke-test.sh` checks a running install from the outside: it signs in (or completes first-run setup), loads both demo days, and checks the overview counts, search, graph, effective access, timeline, audit chain and cross-site protection. It needs only bash and curl, so it runs in Git Bash too.
+`scripts/smoke-test.sh` checks a running install from the outside: it signs in (or completes first-run setup), loads both demo days, and checks the overview counts, search, graph, effective access, timeline, every report, the leaver findings, the audit chain and cross-site protection. It needs only bash and curl, so it runs in Git Bash too.
 
 ```bash
 docker compose up -d --build postgres api

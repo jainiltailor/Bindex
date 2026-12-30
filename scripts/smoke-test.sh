@@ -2,7 +2,7 @@
 # End-to-end smoke test for a running Bindex install.
 #
 # Signs in (or completes first-run setup), loads the two demo days, and checks that the
-# overview, search, graph, access and audit endpoints give the expected answers.
+# overview, search, graph, access, reports, findings and audit endpoints give the expected answers.
 # Run it against a fresh install with the demo enabled, for example after:
 #   docker compose up -d --build postgres api
 #   ./scripts/smoke-test.sh
@@ -114,7 +114,25 @@ else
   fail "Search for a demo user (HTTP $status)" "$(cat "$body")"
 fi
 
-# 6. The audit chain is intact.
+# 6. Every report runs, and the open findings include the leavers who still sign in.
+for report in access devices models findings device-usage; do
+  status="$(api GET "/api/reports/$report?format=csv")"
+  lines="$(grep -c . "$body" || true)"
+  if [ "$status" = "200" ] && [ "${lines:-0}" -ge 2 ]; then
+    pass "Report '$report' ($((lines - 1)) rows)"
+  else
+    fail "Report '$report' (HTTP $status, ${lines:-0} lines)"
+  fi
+done
+status="$(api GET "/api/policy/findings?status=open&rule=leaver-still-active")"
+still_active="$(grep -o '"ruleId":"leaver-still-active"' "$body" | wc -l | tr -d ' ')"
+if [ "$status" = "200" ] && [ "$still_active" = "3" ]; then
+  pass "Findings: 3 leavers still signing in"
+else
+  fail "Findings: expected 3 leaver-still-active findings (HTTP $status, got $still_active)"
+fi
+
+# 7. The audit chain is intact.
 status="$(api GET /api/audit/verify)"
 if [ "$status" = "200" ] && grep -q '"isValid":true' "$body"; then
   pass "Audit chain verified ($(json_number eventsChecked) events)"
@@ -122,7 +140,7 @@ else
   fail "Audit chain verification (HTTP $status)" "$(cat "$body")"
 fi
 
-# 7. Changes without the client header are refused (cross-site protection).
+# 8. Changes without the client header are refused (cross-site protection).
 status="$(curl -sS -o /dev/null -w '%{http_code}' -b "$jar" -X POST "$BASE_URL/api/demo/sync?day=1" 2>/dev/null || echo 000)"
 if [ "$mode" = "Disabled" ]; then
   pass "Cross-site check skipped (authentication disabled)"
