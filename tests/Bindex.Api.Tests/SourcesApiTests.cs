@@ -83,6 +83,49 @@ public class SourcesApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFact
         Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync(new Uri($"/api/sources/{id}", UriKind.Relative))).StatusCode);
     }
 
+    [PostgresFact]
+    public async Task SuggestsPreviewsAndDraftsAMappingForANewSource()
+    {
+        var client = factory.CreateClient();
+        var created = await client.PostAsJsonAsync(new Uri("/api/sources", UriKind.Relative), HrSource("hr_wizard",
+            DemoRows.MappingYaml("hr_export.yaml").Replace("source: hr_export", "source: hr_wizard", StringComparison.Ordinal)));
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetString();
+
+        var suggestions = await Post(client, $"/api/sources/{id}/suggestions");
+        var hr = suggestions.GetProperty("objects").EnumerateArray().Single();
+        var best = hr.GetProperty("suggestions")[0];
+        Assert.Equal("User", best.GetProperty("type").GetString());
+        Assert.Equal("norm_email(work_email)", best.GetProperty("key").GetProperty("expression").GetString());
+        Assert.Equal(0, suggestions.GetProperty("draftErrors").GetArrayLength());
+        var draft = suggestions.GetProperty("draftYaml").GetString()!;
+        Assert.Contains("source: hr_wizard", draft, StringComparison.Ordinal);
+
+        var preview = await client.PostAsJsonAsync(new Uri($"/api/sources/{id}/preview", UriKind.Relative), new { mappingYaml = draft, limit = 20 });
+        var previewBody = await preview.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(20, previewBody.GetProperty("rowsRead").GetInt32());
+        var entities = previewBody.GetProperty("entities").EnumerateArray().ToList();
+        Assert.Equal(20, entities.Count);
+        Assert.All(entities, e => Assert.Equal(e.GetProperty("key").GetString(), e.GetProperty("key").GetString()!.ToLowerInvariant()));
+
+        var broken = await client.PostAsJsonAsync(new Uri($"/api/sources/{id}/preview", UriKind.Relative), new { mappingYaml = "source: hr_wizard\nentities:\n  - type: User\n    from: hr_export\n    key: no_such_column\n" });
+        var brokenBody = await broken.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.NotEqual(0, brokenBody.GetProperty("errors").GetArrayLength());
+
+        var drafted = await client.PostAsJsonAsync(new Uri("/api/mappings/draft", UriKind.Relative), new
+        {
+            source = "hr_wizard",
+            entities = new[] { new { type = "User", from = "hr_export", key = "norm_email(work_email)", displayName = "first_name" } },
+        });
+        var draftBody = await drafted.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(0, draftBody.GetProperty("errors").GetArrayLength());
+        Assert.Contains("display_name: first_name", draftBody.GetProperty("yaml").GetString(), StringComparison.Ordinal);
+
+        // Leave the shared database as other tests in this class expect it: no extra registered sources.
+        var deleted = await client.DeleteAsync(new Uri($"/api/sources/{id}", UriKind.Relative));
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+    }
+
     private static async Task<JsonElement> Post(HttpClient client, string url)
     {
         var response = await client.PostAsync(new Uri(url, UriKind.Relative), null);
