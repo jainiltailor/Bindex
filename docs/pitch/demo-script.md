@@ -14,7 +14,7 @@ Uses the built-in demo estate: three messy systems with no shared keys and no bi
 | 3:00 | **Findings**, filter to `leaver-still-active` | "Policies run after every sync. Ethan Wood, Jack Davies and Oscar White have left, according to HR, but they still sign in to cameras. Fourteen more findings show leavers who still hold access. Findings can go to Teams or Slack by webhook." |
 | 3:30 | Home, then **Apply day 2 changes** | "Next day: 25 cameras get a model upgrade, 5 are removed, 3 people leave, 2 join." |
 | 4:00 | Open the audit log and timeline, and set **As of** to yesterday | "Every change is in a hash-chained audit log. I can see the estate exactly as it was yesterday." |
-| 4:30 | **Findings** again, then **Reports**, then download CSV | "Three new leaver findings appeared on their own. The access review your auditors ask for is one download." |
+| 4:30 | **Findings** again, then **Reports**: download **Effective access**, then preview **Device usage** | "Three new leaver findings appeared on their own. The access review your auditors ask for is one download, and this one lists every camera where the person using it is not the person assigned to it." |
 | 5:00 | Close | "Self-hosted, read-only, works on the databases you already have, and it never shows a link it can't explain." |
 
 ## Numbers to quote
