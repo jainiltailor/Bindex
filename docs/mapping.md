@@ -123,3 +123,14 @@ Bindex can draft a mapping for you from the shape of a source's data. `POST /api
 Each suggestion carries a confidence between 0 and 1 and the reasons behind it. The response also includes `draftYaml`: a mapping built from the best suggestion of every object at 0.5 confidence or more, already checked against the source's columns. Suggestions are a starting point. Nothing is saved until you review the draft and save the source.
 
 Before saving, `POST /api/sources/{id}/preview` with `{ "mappingYaml": "...", "limit": 20 }` runs a mapping over the first rows of each object it reads and returns the entities it would produce, with their normalised keys, plus any row-level issues. `POST /api/mappings/draft` turns a list of entity rules (as JSON) into YAML in the same format.
+
+### The mapping wizard
+
+On the **Sources** page, choose **Map** next to a source (or pick "Suggest a mapping for me" when adding one). The wizard:
+
+1. Profiles the source and lists every table with what it most likely holds and why ("98% of values in `work_email` look like email addresses").
+2. Lets you confirm or change the entity type, the key, the match keys, the display name, the status and which attributes to keep.
+3. Writes the mapping, runs it over the first 20 rows of each table and shows the entities it would create, with any row-level issues.
+4. Saves the mapping to the source. The next sync uses it.
+
+The generated YAML is always visible under **Advanced**, where you can edit it and preview again before saving.
