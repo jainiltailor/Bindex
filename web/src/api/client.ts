@@ -154,7 +154,7 @@ export type DemoSyncResult = {
 export type Source = {
   id: string
   name: string
-  kind: 'sqlserver' | 'postgres' | 'csv' | 'rest'
+  kind: 'sqlserver' | 'postgres' | 'csv' | 'rest' | 'entra'
   connectionRef: string | null
   settings: Record<string, unknown>
   enabled: boolean

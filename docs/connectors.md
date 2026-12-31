@@ -109,3 +109,49 @@ Kind `rest` reads JSON APIs: SaaS directories, device-management platforms, inte
 - Every request has a timeout.
 
 **Columns:** nested objects become dotted columns (`manager.id`, `site.code`). Arrays are kept as JSON text. Numbers become integers or decimals, and `true`/`false` become booleans. Discovery reads the first page of each collection and infers columns and types from up to 200 items.
+
+## Microsoft Entra ID
+
+A ready-made source (kind `entra`) reads Microsoft Entra ID through Microsoft Graph, read-only, with an app registration and the client credentials grant. It reads:
+
+| Object | Graph request | Notes |
+| --- | --- | --- |
+| `users` | `GET /users` | id, user principal name, mail, names, enabled, department, job title |
+| `groups` | `GET /groups` | id, name, mail, security-enabled |
+| `group_members` | `GET /groups/{id}/members` for every group | adds `parent.id` and `parent.displayName` (the group) |
+| `app_role_assignments` | `GET /users/{id}/appRoleAssignments` for every user | which enterprise apps each person holds a role in; turn off with `include_app_role_assignments: false` |
+| `sign_ins` | `GET /auditLogs/signIns` | only with `include_sign_ins: true` |
+
+Every request follows `@odata.nextLink` paging. The client secret is only sent to the token endpoint, and the access token only to Graph. The token is cached and renewed a minute before it expires.
+
+**Setup:**
+
+1. In the Entra admin centre, register an application and create a client secret.
+2. Under **API permissions**, add these **Application** permissions for Microsoft Graph, then grant admin consent:
+   - `User.Read.All` and `GroupMember.Read.All`
+   - `Application.Read.All` (app role assignments)
+   - `AuditLog.Read.All` (sign-in logs; needs an Entra ID P1 or P2 licence)
+3. Put the secret in an environment variable, for example `Sources__entra_id=<client-secret>`.
+4. Add the source:
+
+```json
+{
+  "name": "entra_id",
+  "kind": "entra",
+  "connectionRef": "Sources:entra_id",
+  "settings": { "tenant_id": "contoso.onmicrosoft.com", "client_id": "<application-id>", "include_sign_ins": false },
+  "mappingYaml": "...",
+  "scheduleMinutes": 60
+}
+```
+
+`samples/demo-estate/mappings/entra_id.yaml` is a complete mapping. It keys people by email, so they merge with HR and other sources, and keeps the Entra object ID as a match key for memberships and role assignments. For national clouds, set `graph_base_url` and `authority_host`.
+
+### Fan-out objects on any REST source
+
+Generic REST sources can do the same: an object with `for_each` requests its `path` once per row of another object, filling `{field}` placeholders from that row. `parent_fields` copies the parent's fields into each item as `parent.<field>`.
+
+```json
+{ "name": "team_members", "path": "teams/{id}/members", "items_path": "data", "key": ["parent.id", "id"],
+  "for_each": "teams", "parent_fields": ["id", "name"] }
+```

@@ -1,0 +1,60 @@
+# Microsoft Entra ID (through Microsoft Graph) -> Users, Groups, memberships, app access and sign-ins.
+# Use with a source of kind 'entra'. People are keyed by email so they merge with HR and the camera
+# operations data; the Entra object ID and the user principal name are kept as match keys.
+version: 1
+source: entra_id
+
+entities:
+  - type: User
+    from: users
+    key: norm_email(coalesce(mail, userPrincipalName))
+    match:
+      entra_id: id
+      upn: lower(trim(userPrincipalName))
+    display_name: displayName
+    status: "accountEnabled ? 'Active' : 'Disabled'"
+    attributes:
+      department: department
+      job_title: jobTitle
+      upn: userPrincipalName
+
+  - type: Group
+    from: groups
+    key: trim(displayName)
+    match:
+      entra_id: id
+    display_name: displayName
+    attributes:
+      security_enabled: to_text(securityEnabled)
+
+  - type: Application                       # applications people hold roles in
+    from: app_role_assignments
+    key: lower(trim(resourceDisplayName))
+    display_name: resourceDisplayName
+    attributes:
+      kind: "'enterprise-app'"
+
+relationships:
+  - type: MEMBER_OF
+    from_object: group_members
+    where: "!is_null(userPrincipalName)"     # members can also be devices or service principals
+    from: { type: User, match: { entra_id: id } }
+    to: { type: Group, match: { entra_id: "[parent.id]" } }
+
+grants:
+  - from_object: app_role_assignments
+    principal: { type: User, match: { entra_id: principalId } }
+    privilege: "'app-role:' + appRoleId"
+    resource: { type: Application, key: lower(trim(resourceDisplayName)) }
+
+# Sign-in logs (only when the source has include_sign_ins: true).
+activity:
+  - from_object: sign_ins
+    key: id
+    occurred_at: createdDateTime
+    event_type: "[status.errorCode] == 0 ? 'sign_in' : 'sign_in_failed'"
+    actor: { type: User, match: { upn: lower(trim(userPrincipalName)) } }
+    details:
+      app: appDisplayName
+      ip: ipAddress
+      client: clientAppUsed

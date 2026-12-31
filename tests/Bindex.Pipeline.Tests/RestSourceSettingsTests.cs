@@ -51,4 +51,37 @@ public class RestSourceSettingsTests
         var error = Assert.Throws<InvalidOperationException>(() => new ConnectorFactory(new ConfigurationBuilder().Build()).Create(source));
         Assert.Contains("Sources__directory", error.Message, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void CreatesAnEntraIdConnectorWithTheClientSecretFromConfiguration()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Sources:entra_id"] = "client-secret" })
+            .Build();
+        const string settings = """{ "tenant_id": "contoso.onmicrosoft.com", "client_id": "app-id", "include_sign_ins": true }""";
+        var source = new SourceSystem { Name = "entra_id", Kind = "entra", ConnectionRef = "Sources:entra_id", Settings = settings };
+
+        var parsed = ConnectorFactory.ReadEntraSettings(settings);
+        var connector = new ConnectorFactory(configuration).Create(source);
+
+        Assert.True(parsed.IncludeSignIns);
+        Assert.True(parsed.IncludeAppRoleAssignments);
+        Assert.Equal("rest", connector.Kind);
+        Assert.Contains("entra", ConnectorFactory.SupportedKinds);
+    }
+
+    [Fact]
+    public void ReadsFanOutObjectsInRestSettings()
+    {
+        const string settings = """
+            { "base_url": "https://api.example.com/", "objects": [
+              { "name": "teams", "path": "teams", "items_path": "", "key": ["id"] },
+              { "name": "team_members", "path": "teams/{id}/members", "items_path": "", "key": ["parent.id", "id"], "for_each": "teams", "parent_fields": ["id"] } ] }
+            """;
+
+        var members = ConnectorFactory.ReadRestSettings(settings).Objects[1];
+
+        Assert.Equal("teams", members.ForEach);
+        Assert.Equal(["id"], members.ParentFields);
+    }
 }
