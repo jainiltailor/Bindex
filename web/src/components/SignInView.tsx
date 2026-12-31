@@ -1,10 +1,16 @@
 import { useState, type FormEvent } from 'react'
 import { api, type Me } from '../api/client'
 
-type Props = { setupRequired: boolean; onSignedIn: (me: Me) => void }
+type Props = { setupRequired: boolean; singleSignOn?: string | null; onSignedIn: (me: Me) => void }
 
 /** First-run setup (creates the first administrator) or the normal sign-in form. */
-export function SignInView({ setupRequired, onSignedIn }: Props) {
+const signInProblems: Record<string, string> = {
+  'no-role': 'You signed in with your organisation, but your account has no Bindex role. Ask an administrator to add you.',
+  failed: 'Signing in with your organisation did not complete. Try again.',
+}
+
+export function SignInView({ setupRequired, singleSignOn, onSignedIn }: Props) {
+  const ssoProblem = signInProblems[new URLSearchParams(window.location.search).get('signin') ?? '']
   const [userName, setUserName] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [password, setPassword] = useState('')
@@ -75,6 +81,19 @@ export function SignInView({ setupRequired, onSignedIn }: Props) {
           </div>
         </form>
         {setupRequired && <p className="muted small">Passwords need at least 12 characters.</p>}
+        {!setupRequired && singleSignOn && (
+          <div className="sso">
+            <p className="muted small">or</p>
+            <a className="button" href={`/api/auth/oidc/login?returnUrl=${encodeURIComponent(window.location.pathname || '/')}`}>
+              {singleSignOn}
+            </a>
+          </div>
+        )}
+        {ssoProblem && (
+          <p className="error" role="alert">
+            {ssoProblem}
+          </p>
+        )}
       </div>
     </div>
   )

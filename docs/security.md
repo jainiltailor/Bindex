@@ -53,3 +53,60 @@ The client header works alongside the `SameSite=Strict` cookie. A page on anothe
 Behind a reverse proxy, forward the client address (`X-Forwarded-For`) and enable forwarded headers, so the rate limit counts real clients rather than the proxy.
 
 Dependabot (`.github/dependabot.yml`) opens weekly update pull requests for NuGet, npm, GitHub Actions and the Docker base images, and CI checks each one. CI also fails a build when a NuGet package (direct or transitive) has a known vulnerability, or when a production npm package has one rated high or critical.
+
+## Single sign-on (OpenID Connect)
+
+Bindex can sign people in through your identity provider (Microsoft Entra ID, Keycloak, Okta and other OpenID Connect providers), alongside its own local accounts. It uses the authorization code flow with PKCE. No tokens are stored: after sign-in, Bindex keeps only its own session cookie, with the person's name and their Bindex role. It is off by default.
+
+Roles come from one claim in the ID token (`roles` for app roles, or `groups`). Each claim value maps to a Bindex role, and the highest one wins. People with no mapped value get `DefaultRole`, or are refused when that is empty. Signing out ends the Bindex session but not the session at the provider.
+
+Bindex refuses to start if single sign-on is enabled with unusable settings, and says which setting is wrong.
+
+### Microsoft Entra ID
+
+1. In the Entra admin centre, register an application. Add the redirect URI `https://bindex.example.com/api/auth/oidc/callback` (type **Web**) and create a client secret.
+2. Under **App roles**, add roles such as `Bindex.Admins`, `Bindex.Mappers`, `Bindex.Auditors`, `Bindex.Viewers`, and assign them to users or groups in **Enterprise applications**.
+3. Configure Bindex (environment variables shown; the secret must never go in a file):
+
+```bash
+Bindex__Auth__Oidc__Enabled=true
+Bindex__Auth__Oidc__Authority=https://login.microsoftonline.com/<tenant-id>/v2.0
+Bindex__Auth__Oidc__ClientId=<application-client-id>
+Bindex__Auth__Oidc__ClientSecret=<client-secret>
+Bindex__Auth__Oidc__ButtonText=Sign in with Microsoft
+Bindex__Auth__Oidc__RoleClaim=roles
+Bindex__Auth__Oidc__RoleMappings__Bindex.Admins=Admin
+Bindex__Auth__Oidc__RoleMappings__Bindex.Mappers=Mapper
+Bindex__Auth__Oidc__RoleMappings__Bindex.Auditors=Auditor
+Bindex__Auth__Oidc__RoleMappings__Bindex.Viewers=Viewer
+```
+
+### Keycloak
+
+1. Create a client (OpenID Connect, client authentication on), with the valid redirect URI `https://bindex.example.com/api/auth/oidc/callback`.
+2. Add a **Group Membership** mapper to the client's dedicated scope, with token claim name `groups` and "Full group path" off.
+3. Configure Bindex:
+
+```bash
+Bindex__Auth__Oidc__Enabled=true
+Bindex__Auth__Oidc__Authority=https://keycloak.example.com/realms/<realm>
+Bindex__Auth__Oidc__ClientId=bindex
+Bindex__Auth__Oidc__ClientSecret=<client-secret>
+Bindex__Auth__Oidc__RoleClaim=groups
+Bindex__Auth__Oidc__RoleMappings__bindex-admins=Admin
+Bindex__Auth__Oidc__RoleMappings__bindex-mappers=Mapper
+Bindex__Auth__Oidc__DefaultRole=Viewer
+```
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `Enabled` | `false` | Turns single sign-on on |
+| `Authority` | | The provider's issuer URL (https) |
+| `ClientId`, `ClientSecret` | | From the provider's app registration |
+| `ButtonText` | Sign in with your organisation | Label on the sign-in page |
+| `Scopes` | `openid`, `profile`, `email` | Scopes requested |
+| `RoleClaim` | `roles` | Claim whose values decide the role |
+| `RoleMappings` | | Claim value → Admin, Mapper, Auditor or Viewer |
+| `DefaultRole` | none | Role for people with no mapped value; empty refuses them |
+| `CallbackPath` | `/api/auth/oidc/callback` | Redirect URI path registered at the provider |
+| `RequireHttpsMetadata` | `true` | Set to `false` only for a local test provider |

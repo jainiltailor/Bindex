@@ -293,6 +293,8 @@ export type Me = {
 export type AuthStatus = {
   setupRequired: boolean
   mode: 'Local' | 'Disabled'
+  singleSignOn?: boolean
+  singleSignOnText?: string | null
 }
 
 export type PlatformUser = {
