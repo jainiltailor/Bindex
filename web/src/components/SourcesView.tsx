@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, type Source, type SyncRun } from '../api/client'
 import { formatDateTime } from '../lib/format'
+import { MappingWizard } from './MappingWizard'
 
 const exampleMapping = `version: 1
 source: hr_export
@@ -23,6 +24,7 @@ export function SourcesView({ onDataChanged }: Props) {
   const [lastRun, setLastRun] = useState<SyncRun | null>(null)
   const [busy, setBusy] = useState(false)
   const [adding, setAdding] = useState(false)
+  const [mapping, setMapping] = useState<Source | null>(null)
 
   useEffect(() => {
     api.sources().then(setSources).catch((e: unknown) => setMessage(e instanceof Error ? e.message : 'Could not load sources'))
@@ -74,10 +76,15 @@ export function SourcesView({ onDataChanged }: Props) {
         {message && <p className="notice pre">{message}</p>}
         {adding && (
           <AddSourceForm
-            onSaved={(name) => {
+            onSaved={(saved, openWizard) => {
               setAdding(false)
               setVersion((v) => v + 1)
-              setMessage(`Added ${name}. Test it, then sync.`)
+              if (openWizard) {
+                setMapping(saved)
+                setMessage(`Added ${saved.name}. Bindex is profiling it to suggest a mapping.`)
+              } else {
+                setMessage(`Added ${saved.name}. Test it, then sync.`)
+              }
             }}
           />
         )}
@@ -120,6 +127,9 @@ export function SourcesView({ onDataChanged }: Props) {
                     >
                       Test
                     </button>
+                    <button className="link" disabled={busy} onClick={() => setMapping(s)}>
+                      Map
+                    </button>
                     {s.pausedReason && (
                       <button className="link" disabled={busy} onClick={() => run(async () => (await api.resumeSource(s.id), `Resumed ${s.name}.`))}>
                         Resume
@@ -151,6 +161,19 @@ export function SourcesView({ onDataChanged }: Props) {
         </table>
       </div>
 
+      {mapping && (
+        <MappingWizard
+          key={mapping.id}
+          source={mapping}
+          onClose={() => setMapping(null)}
+          onSaved={() => {
+            setMessage(`Saved the mapping for ${mapping.name}. Sync to apply it.`)
+            setMapping(null)
+            setVersion((v) => v + 1)
+          }}
+        />
+      )}
+
       {lastRun && (
         <div className="card">
           <h3>Last run · {formatDateTime(lastRun.at)}</h3>
@@ -181,7 +204,7 @@ function StatusBadge({ source }: { source: Source }) {
   return <span className="badge">not synced</span>
 }
 
-function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
+function AddSourceForm({ onSaved }: { onSaved: (source: Source, openWizard: boolean) => void }) {
   const [name, setName] = useState('hr_export')
   const [kind, setKind] = useState('csv')
   const [connectionRef, setConnectionRef] = useState('')
@@ -189,6 +212,7 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
   const [keyColumns, setKeyColumns] = useState('employee_id')
   const [schedule, setSchedule] = useState(60)
   const [mapping, setMapping] = useState(exampleMapping)
+  const [useWizard, setUseWizard] = useState(true)
   const [restSettings, setRestSettings] = useState(exampleRestSettings)
   const [error, setError] = useState<string | null>(null)
 
@@ -207,16 +231,16 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
       }
     }
     try {
-      await api.createSource({
+      const saved = await api.createSource({
         name,
         kind,
         connectionRef: kind === 'csv' || (kind === 'rest' && !connectionRef) ? undefined : connectionRef,
         settings,
-        mappingYaml: mapping,
+        mappingYaml: useWizard ? `version: 1\nsource: ${name}\n` : mapping,
         scheduleMinutes: schedule,
         enabled: true,
       })
-      onSaved(name)
+      onSaved(saved, useWizard)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save')
     }
@@ -269,10 +293,23 @@ function AddSourceForm({ onSaved }: { onSaved: (name: string) => void }) {
         Sync every (minutes)
         <input type="number" min={5} max={10080} value={schedule} onChange={(e) => setSchedule(Number(e.target.value))} />
       </label>
-      <label className="wide">
-        Mapping (YAML)
-        <textarea rows={14} value={mapping} onChange={(e) => setMapping(e.target.value)} spellCheck={false} />
-      </label>
+      <fieldset className="wide">
+        <legend>Mapping</legend>
+        <label className="inline-check">
+          <input type="radio" name="mapping-mode" checked={useWizard} onChange={() => setUseWizard(true)} />
+          Suggest a mapping for me after saving (recommended)
+        </label>
+        <label className="inline-check">
+          <input type="radio" name="mapping-mode" checked={!useWizard} onChange={() => setUseWizard(false)} />
+          I'll write the mapping YAML myself
+        </label>
+      </fieldset>
+      {!useWizard && (
+        <label className="wide">
+          Mapping (YAML)
+          <textarea rows={14} value={mapping} onChange={(e) => setMapping(e.target.value)} spellCheck={false} />
+        </label>
+      )}
       {error && <p className="error pre wide">{error}</p>}
       <div className="actions wide">
         <button type="submit">Save source</button>

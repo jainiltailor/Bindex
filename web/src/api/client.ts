@@ -154,7 +154,7 @@ export type DemoSyncResult = {
 export type Source = {
   id: string
   name: string
-  kind: 'sqlserver' | 'postgres' | 'csv'
+  kind: 'sqlserver' | 'postgres' | 'csv' | 'rest'
   connectionRef: string | null
   settings: Record<string, unknown>
   enabled: boolean
@@ -175,6 +175,59 @@ export type SourceRequest = {
   scheduleMinutes: number
   enabled: boolean
 }
+
+export type ColumnChoice = { role: string; column: string; expression: string; confidence: number; reason: string }
+
+export type EntityTypeSuggestion = {
+  type: EntityType
+  confidence: number
+  reasons: string[]
+  key: ColumnChoice
+  matchKeys: ColumnChoice[]
+  displayName: ColumnChoice | null
+  status: ColumnChoice | null
+  attributes: ColumnChoice[]
+}
+
+export type SourceObjectRef = { schema: string | null; name: string }
+
+export type ObjectSuggestion = { sourceObject: SourceObjectRef; rowsProfiled: number; suggestions: EntityTypeSuggestion[] }
+
+export type MappingError = { path: string; message: string }
+
+export type MappingSuggestions = { objects: ObjectSuggestion[]; draftYaml: string; draftErrors: MappingError[] }
+
+export type EntityRuleInput = {
+  type: EntityType
+  from: string
+  key: string
+  match?: Record<string, string>
+  displayName?: string
+  status?: string
+  attributes?: Record<string, string>
+}
+
+export type PreviewEntity = {
+  type: EntityType
+  key: string
+  matchKeys: Record<string, string>
+  displayName: string
+  status: string | null
+  attributes: Record<string, string | null>
+  sourceObject: string
+  rowKey: string
+}
+
+export type MappingPreview = {
+  errors: MappingError[]
+  rowsRead: number
+  entities: PreviewEntity[]
+  relationships: number
+  grants: number
+  issues: { rulePath: string; sourceObject: string; rowKey: string; message: string }[]
+}
+
+export const objectName = (o: SourceObjectRef) => (o.schema ? `${o.schema}.${o.name}` : o.name)
 
 export type ConnectionTest = { succeeded: boolean; message: string; elapsed: string }
 
@@ -322,6 +375,11 @@ export const api = {
   deleteSource: (id: string) => request<void>(`/sources/${id}`, { method: 'DELETE' }),
   testSource: (id: string) => request<ConnectionTest>(`/sources/${id}/test`, { method: 'POST' }),
   resumeSource: (id: string) => request<Source>(`/sources/${id}/resume`, { method: 'POST' }),
+  suggestMapping: (id: string) => request<MappingSuggestions>(`/sources/${id}/suggestions`, { method: 'POST' }),
+  previewMapping: (id: string, mappingYaml: string, limit = 20) =>
+    request<MappingPreview>(`/sources/${id}/preview`, json('POST', { mappingYaml, limit })),
+  draftMapping: (source: string, entities: EntityRuleInput[]) =>
+    request<{ yaml: string; errors: MappingError[] }>('/mappings/draft', json('POST', { source, entities })),
   syncNow: () => request<SyncRun>('/sync', { method: 'POST' }),
   review: (status = 'open', kind?: string) => request<ReviewItem[]>(`/review${query({ status, kind })}`),
   reviewSummary: () => request<ReviewSummary[]>('/review/summary'),

@@ -126,6 +126,34 @@ public class SourcesApiTests(DemoApiFactory factory) : IClassFixture<DemoApiFact
         Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
     }
 
+    [PostgresFact]
+    public async Task ASourceCanStartWithAnEmptyMappingAndGetOneFromTheWizard()
+    {
+        var client = factory.CreateClient();
+        var created = await client.PostAsJsonAsync(new Uri("/api/sources", UriKind.Relative), HrSource("hr_blank", "version: 1\nsource: hr_blank\n"));
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var source = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var id = source.GetProperty("id").GetString();
+
+        var suggestions = await Post(client, $"/api/sources/{id}/suggestions");
+        var draft = suggestions.GetProperty("draftYaml").GetString();
+
+        var saved = await client.PutAsJsonAsync(new Uri($"/api/sources/{id}", UriKind.Relative), new
+        {
+            name = "hr_blank",
+            kind = "csv",
+            settings = source.GetProperty("settings"),
+            mappingYaml = draft,
+            scheduleMinutes = 60,
+            enabled = true,
+        });
+        Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
+        var stored = await client.GetFromJsonAsync<JsonElement>(new Uri($"/api/sources/{id}", UriKind.Relative));
+        Assert.Contains("norm_email(work_email)", stored.GetProperty("mappingYaml").GetString(), StringComparison.Ordinal);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync(new Uri($"/api/sources/{id}", UriKind.Relative))).StatusCode);
+    }
+
     private static async Task<JsonElement> Post(HttpClient client, string url)
     {
         var response = await client.PostAsync(new Uri(url, UriKind.Relative), null);
