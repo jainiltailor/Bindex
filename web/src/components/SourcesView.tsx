@@ -214,6 +214,9 @@ function AddSourceForm({ onSaved }: { onSaved: (source: Source, openWizard: bool
   const [mapping, setMapping] = useState(exampleMapping)
   const [useWizard, setUseWizard] = useState(true)
   const [restSettings, setRestSettings] = useState(exampleRestSettings)
+  const [tenantId, setTenantId] = useState('')
+  const [clientId, setClientId] = useState('')
+  const [includeSignIns, setIncludeSignIns] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   async function submit(e: FormEvent) {
@@ -222,6 +225,8 @@ function AddSourceForm({ onSaved }: { onSaved: (source: Source, openWizard: bool
     let settings: Record<string, unknown> = {}
     if (kind === 'csv') {
       settings = { path, key_columns: keyColumns.split(',').map((c) => c.trim()).filter(Boolean) }
+    } else if (kind === 'entra') {
+      settings = { tenant_id: tenantId.trim(), client_id: clientId.trim(), include_sign_ins: includeSignIns }
     } else if (kind === 'rest') {
       try {
         settings = JSON.parse(restSettings) as Record<string, unknown>
@@ -259,6 +264,7 @@ function AddSourceForm({ onSaved }: { onSaved: (source: Source, openWizard: bool
           <option value="sqlserver">SQL Server</option>
           <option value="postgres">PostgreSQL</option>
           <option value="rest">REST / JSON API</option>
+          <option value="entra">Microsoft Entra ID</option>
         </select>
       </label>
       {kind === 'csv' ? (
@@ -270,6 +276,25 @@ function AddSourceForm({ onSaved }: { onSaved: (source: Source, openWizard: bool
           <label>
             Key columns
             <input value={keyColumns} onChange={(e) => setKeyColumns(e.target.value)} placeholder="employee_id" />
+          </label>
+        </>
+      ) : kind === 'entra' ? (
+        <>
+          <label>
+            Tenant ID or domain
+            <input value={tenantId} onChange={(e) => setTenantId(e.target.value)} required placeholder="contoso.onmicrosoft.com" />
+          </label>
+          <label>
+            Application (client) ID
+            <input value={clientId} onChange={(e) => setClientId(e.target.value)} required />
+          </label>
+          <label>
+            Client secret key
+            <input value={connectionRef} onChange={(e) => setConnectionRef(e.target.value)} required placeholder="Sources:entra_id" />
+          </label>
+          <label className="inline-check">
+            <input type="checkbox" checked={includeSignIns} onChange={(e) => setIncludeSignIns(e.target.checked)} />
+            Also read sign-in logs (needs Entra ID P1 or P2)
           </label>
         </>
       ) : kind === 'rest' ? (

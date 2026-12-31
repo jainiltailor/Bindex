@@ -230,6 +230,30 @@ public static partial class SourceEndpoints
                 problems["settings"] = [ex.Message];
             }
         }
+        else if (request.Kind == "entra")
+        {
+            try
+            {
+                var settings = ConnectorFactory.ReadEntraSettings(request.Settings?.GetRawText() ?? "{}");
+                if (string.IsNullOrWhiteSpace(settings.TenantId) || string.IsNullOrWhiteSpace(settings.ClientId))
+                {
+                    problems["settings"] = ["Entra ID sources need settings.tenant_id and settings.client_id."];
+                }
+                else
+                {
+                    _ = Bindex.Connectors.Rest.EntraIdPreset.TokenEndpoint(settings);
+                }
+            }
+            catch (Exception ex) when (ex is JsonException or ArgumentException)
+            {
+                problems["settings"] = [ex.Message];
+            }
+
+            if (string.IsNullOrWhiteSpace(request.ConnectionRef))
+            {
+                problems["connectionRef"] = ["Entra ID sources need a connectionRef: the configuration key that holds the app's client secret."];
+            }
+        }
         else if (string.IsNullOrWhiteSpace(request.ConnectionRef))
         {
             problems["connectionRef"] = ["Database sources need a connectionRef: the configuration key that holds the connection string."];

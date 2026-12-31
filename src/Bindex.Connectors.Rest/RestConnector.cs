@@ -12,7 +12,17 @@ namespace Bindex.Connectors.Rest;
 /// <param name="ItemsPath">Dot path to the array of items in each response, for example <c>value</c> or <c>data.items</c>. Empty when the response is the array itself.</param>
 /// <param name="Key">Fields that identify an item, for example <c>id</c>. Nested fields use dots.</param>
 /// <param name="NextLinkPath">Dot path to the next page's URL, for example <c>@odata.nextLink</c> or <c>links.next</c>. Empty when the API returns one page.</param>
-public sealed record RestObject(string Name, string Path, string ItemsPath, IReadOnlyList<string> Key, string? NextLinkPath = null);
+/// <param name="ForEach">Name of another object to fan out over: the path is requested once per row of that object,
+/// with <c>{field}</c> placeholders filled from the row (for example <c>groups/{id}/members</c>).</param>
+/// <param name="ParentFields">Fields of the fan-out row copied into each item as <c>parent.&lt;field&gt;</c> columns.</param>
+public sealed record RestObject(
+    string Name,
+    string Path,
+    string ItemsPath,
+    IReadOnlyList<string> Key,
+    string? NextLinkPath = null,
+    string? ForEach = null,
+    IReadOnlyList<string>? ParentFields = null);
 
 /// <summary>Settings for a REST/JSON source. The bearer token is a secret and comes from configuration, never from here.</summary>
 public sealed record RestConnectorOptions(
@@ -20,7 +30,8 @@ public sealed record RestConnectorOptions(
     IReadOnlyList<RestObject> Objects,
     string? BearerToken = null,
     int MaxPages = 10_000,
-    bool AllowHttp = false);
+    bool AllowHttp = false,
+    Func<CancellationToken, ValueTask<string?>>? TokenProvider = null);
 
 /// <summary>
 /// Read-only connector for JSON APIs. It only sends GET requests; follows next-page links only on the base URL's
@@ -73,8 +84,28 @@ public sealed class RestConnector : IConnector
         var objects = new List<SourceObject>();
         foreach (var definition in _options.Objects)
         {
-            var (items, _) = await GetPageAsync(definition, Resolve(definition.Path), TimeSpan.FromSeconds(30), cancellationToken);
             var columns = new Dictionary<string, ColumnKind>(StringComparer.Ordinal);
+            IReadOnlyList<JsonElement> items = [];
+            if (definition.ForEach is null)
+            {
+                (items, _) = await GetPageAsync(definition, Resolve(definition.Path), TimeSpan.FromSeconds(30), cancellationToken);
+            }
+            else if (_options.Objects.FirstOrDefault(o => o.Name == definition.ForEach) is { } parent)
+            {
+                // Sample the fan-out through the first parent row; parent columns are always present.
+                var (parents, _) = await GetPageAsync(parent, Resolve(parent.Path), TimeSpan.FromSeconds(30), cancellationToken);
+                if (parents.Count > 0)
+                {
+                    var parentValues = Flatten(parents[0]).ToDictionary(p => p.Name, p => p.Value, StringComparer.Ordinal);
+                    (items, _) = await GetPageAsync(definition, Resolve(FillPlaceholders(definition.Path, parentValues, definition.Name)), TimeSpan.FromSeconds(30), cancellationToken);
+                }
+
+                foreach (var field in definition.ParentFields ?? [])
+                {
+                    columns[$"parent.{field}"] = ColumnKind.Text;
+                }
+            }
+
             foreach (var item in items.Take(DiscoverySample))
             {
                 foreach (var (name, value) in Flatten(item))
@@ -112,7 +143,81 @@ public sealed class RestConnector : IConnector
             ?? throw new RestSourceException($"No REST object named '{source.Name}'.");
         var objectRef = new SourceObjectRef(null, definition.Name);
 
-        Uri? next = Resolve(definition.Path);
+        if (definition.ForEach is null)
+        {
+            await foreach (var row in ReadPagesAsync(definition, objectRef, definition.Path, null, options, cancellationToken))
+            {
+                yield return row;
+            }
+
+            yield break;
+        }
+
+        var parent = _options.Objects.FirstOrDefault(o => string.Equals(o.Name, definition.ForEach, StringComparison.Ordinal))
+            ?? throw new RestSourceException($"{definition.Name} fans out over '{definition.ForEach}', which is not an object of this source.");
+        if (parent.ForEach is not null)
+        {
+            throw new RestSourceException($"{definition.Name} fans out over '{parent.Name}', which itself fans out; only one level is supported.");
+        }
+
+        await foreach (var parentRow in ReadPagesAsync(parent, new SourceObjectRef(null, parent.Name), parent.Path, null, options, cancellationToken))
+        {
+            var path = FillPlaceholders(definition.Path, parentRow.Values, definition.Name);
+            var copied = (definition.ParentFields ?? []).ToDictionary(f => $"parent.{f}", f => parentRow.Values.GetValueOrDefault(f), StringComparer.Ordinal);
+            await foreach (var row in ReadPagesAsync(definition, objectRef, path, copied, options, cancellationToken))
+            {
+                yield return row;
+            }
+        }
+    }
+
+    /// <summary>Replaces <c>{field}</c> in a path with the URL-escaped value from a fan-out row.</summary>
+    public static string FillPlaceholders(string path, IReadOnlyDictionary<string, object?> values, string objectName)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        ArgumentNullException.ThrowIfNull(values);
+        var result = new System.Text.StringBuilder();
+        var i = 0;
+        while (i < path.Length)
+        {
+            var open = path.IndexOf('{', i);
+            if (open < 0)
+            {
+                result.Append(path, i, path.Length - i);
+                break;
+            }
+
+            var close = path.IndexOf('}', open + 1);
+            if (close < 0)
+            {
+                throw new RestSourceException($"The path of {objectName} has an unclosed '{{'.");
+            }
+
+            result.Append(path, i, open - i);
+            var field = path[(open + 1)..close];
+            var value = values.GetValueOrDefault(field);
+            var text = value switch
+            {
+                null => throw new RestSourceException($"The path of {objectName} needs '{field}', which the fan-out row does not have."),
+                IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
+                _ => value.ToString() ?? string.Empty,
+            };
+            result.Append(Uri.EscapeDataString(text));
+            i = close + 1;
+        }
+
+        return result.ToString();
+    }
+
+    private async IAsyncEnumerable<SourceRow> ReadPagesAsync(
+        RestObject definition,
+        SourceObjectRef objectRef,
+        string path,
+        IReadOnlyDictionary<string, object?>? extra,
+        ExtractOptions options,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        Uri? next = Resolve(path);
         var pages = 0;
         while (next is not null)
         {
@@ -125,6 +230,11 @@ public sealed class RestConnector : IConnector
             foreach (var item in items)
             {
                 var values = Flatten(item).ToDictionary(p => p.Name, p => p.Value, StringComparer.Ordinal);
+                foreach (var (column, value) in extra ?? new Dictionary<string, object?>())
+                {
+                    values[column] = value;
+                }
+
                 var key = definition.Key.ToDictionary(k => k, k => values.GetValueOrDefault(k), StringComparer.Ordinal);
                 if (key.Values.Any(v => v is null))
                 {
@@ -145,9 +255,10 @@ public sealed class RestConnector : IConnector
         timeoutSource.CancelAfter(timeout);
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        if (!string.IsNullOrEmpty(_options.BearerToken))
+        var token = _options.TokenProvider is null ? _options.BearerToken : await _options.TokenProvider(timeoutSource.Token);
+        if (!string.IsNullOrEmpty(token))
         {
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _options.BearerToken);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
 
         using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeoutSource.Token);
