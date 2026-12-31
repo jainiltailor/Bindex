@@ -68,6 +68,49 @@ jobs:
           name: test-results
           path: "**/TestResults/*.trx"
 
+  upgrade:
+    name: Upgrade from previous version
+    runs-on: ubuntu-latest
+    needs: [dotnet]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: bindex
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bindex"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: bindex
+      PGPASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Upgrade test
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "No previous version to upgrade from; skipping."
+            exit 0
+          fi
+          if ! git cat-file -e "$base:src/Bindex.Api/Endpoints/OverviewEndpoints.cs" 2>/dev/null; then
+            echo "The previous version predates the overview endpoint; skipping."
+            exit 0
+          fi
+          bash scripts/upgrade-test.sh "$base"
+
   web:
     name: Web lint and build
     runs-on: ubuntu-latest

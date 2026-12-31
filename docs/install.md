@@ -79,6 +79,30 @@ Every container runs as non-root with a read-only root filesystem, no privilege 
 
 To check a new install end to end before connecting real sources, run `bash scripts/smoke-test.sh` against it with the demo enabled. It uses the demo data only and reports each check as PASS or FAIL. Disable the demo again (`Bindex__Demo__Enabled=false`) before going live.
 
+## Backups
+
+`scripts/backup.sh` writes a compressed `pg_dump` of the Bindex database and checks that it can be read back:
+
+```bash
+scripts/backup.sh                    # Docker Compose install
+scripts/backup.sh --plain --out /backups   # any PostgreSQL, using PGHOST, PGPORT, PGUSER, PGPASSWORD
+```
+
+The dump holds everything Bindex stores: the graph and its history, the audit log with its hash chain, accounts (password hashes only) and the keys that protect sign-in cookies. Store it as carefully as the database itself. Schedule it with cron or a Kubernetes CronJob; a daily dump kept for 30 days suits most installs.
+
+`scripts/restore.sh <file>` replaces the database with a backup. For Compose installs it stops the API and worker during the restore and starts them again. Restore into the same version that made the backup, or a newer one. Afterwards, open **Audit** and run **Verify** to confirm the chain is intact.
+
 ## Upgrading
 
-Install the new version (`docker compose up -d --build`, or `helm upgrade`). The API applies any new migrations on start-up. Back up the database first: `pg_dump -Fc bindex > bindex-$(date +%F).dump`.
+1. Back up: `scripts/backup.sh`.
+2. Install the new version: `docker compose pull && docker compose up -d` (or `--build` from source), or `helm upgrade`.
+3. The API applies any new migrations on start-up. Watch its log for `Applying migration`.
+4. Open **Audit** and run **Verify**.
+
+Migrations only add to the schema. Every change to Bindex is checked in CI with `scripts/upgrade-test.sh`: it starts the previous version on a fresh database, loads the demo, upgrades to the new version on the same database, and fails unless every count is unchanged, the audit chain still verifies up to the head recorded before the upgrade, and a further sync still works. You can run it yourself between any two versions:
+
+```bash
+PGPASSWORD=... scripts/upgrade-test.sh v1.0.0 v1.1.0
+```
+
+To go back after a failed upgrade, reinstall the previous version and restore the backup from step 1.
