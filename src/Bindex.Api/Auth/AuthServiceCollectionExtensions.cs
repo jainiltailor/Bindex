@@ -3,6 +3,7 @@ using Bindex.Data.Store;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bindex.Api.Auth;
@@ -15,6 +16,9 @@ public static partial class AuthServiceCollectionExtensions
         var section = configuration.GetSection(AuthSettings.SectionName);
         services.Configure<AuthSettings>(section);
         var settings = section.Get<AuthSettings>() ?? new AuthSettings();
+        var oidcSection = configuration.GetSection(OidcSettings.SectionName);
+        services.Configure<OidcSettings>(oidcSection);
+        var oidc = oidcSection.Get<OidcSettings>() ?? new OidcSettings();
 
         services.AddDataProtection().SetApplicationName("Bindex").PersistKeysToDbContext<BindexDbContext>();
         services.AddScoped<IPasswordHasher<PlatformUser>, PasswordHasher<PlatformUser>>();
@@ -28,7 +32,7 @@ public static partial class AuthServiceCollectionExtensions
             return services;
         }
 
-        services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+        var authentication = services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie(options =>
             {
                 options.Cookie.Name = "bindex.session";
@@ -53,6 +57,12 @@ public static partial class AuthServiceCollectionExtensions
                 // Disabled accounts, and accounts whose password or role changed, are signed out on their next request.
                 options.Events.OnValidatePrincipal = async context =>
                 {
+                    // Identity-provider sign-ins have no local account: the cookie's lifetime bounds them.
+                    if (context.Principal?.FindFirst(OidcSettings.AuthSourceClaim)?.Value == OidcSettings.AuthSourceValue)
+                    {
+                        return;
+                    }
+
                     var accounts = context.HttpContext.RequestServices.GetRequiredService<AccountService>();
                     if (context.Principal is null || !await accounts.IsStillValidAsync(context.Principal, context.HttpContext.RequestAborted))
                     {
@@ -62,7 +72,60 @@ public static partial class AuthServiceCollectionExtensions
                 };
             });
 
+        if (oidc.Enabled)
+        {
+            AddOidc(authentication, oidc);
+        }
+
         return services;
+    }
+
+    private static void AddOidc(AuthenticationBuilder authentication, OidcSettings oidc)
+    {
+        var problems = oidc.Validate();
+        if (problems.Count > 0)
+        {
+            throw new InvalidOperationException("Single sign-on (Bindex:Auth:Oidc) is enabled but not usable:\n- " + string.Join("\n- ", problems));
+        }
+
+        authentication.AddOpenIdConnect(OidcSettings.SchemeName, options =>
+        {
+            options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            options.Authority = oidc.Authority;
+            options.ClientId = oidc.ClientId;
+            options.ClientSecret = oidc.ClientSecret;
+            options.ResponseType = "code";
+            options.UsePkce = true;
+            options.SaveTokens = false;
+            options.MapInboundClaims = false;
+            options.CallbackPath = oidc.CallbackPath;
+            options.RequireHttpsMetadata = oidc.RequireHttpsMetadata;
+            options.Scope.Clear();
+            foreach (var scope in oidc.Scopes.Distinct(StringComparer.Ordinal))
+            {
+                options.Scope.Add(scope);
+            }
+
+            options.Events.OnTokenValidated = context =>
+            {
+                var role = OidcRoleMapper.Map(context.Principal?.Claims ?? [], oidc);
+                if (role is null)
+                {
+                    context.HandleResponse();
+                    context.Response.Redirect("/?signin=no-role");
+                    return Task.CompletedTask;
+                }
+
+                context.Principal = OidcRoleMapper.CreatePrincipal(context.Principal!, role.Value);
+                return Task.CompletedTask;
+            };
+            options.Events.OnRemoteFailure = context =>
+            {
+                context.HandleResponse();
+                context.Response.Redirect("/?signin=failed");
+                return Task.CompletedTask;
+            };
+        });
     }
 
     /// <summary>Warns loudly when sign-in is off, and creates the bootstrap administrator when configured.</summary>

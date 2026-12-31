@@ -879,3 +879,23 @@ td.actions {
   margin: 0;
   padding: 0;
 }
+
+.sso {
+  margin-top: 16px;
+  text-align: center;
+}
+
+a.button {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a.button:hover,
+a.button:focus-visible {
+  border-color: var(--accent);
+}

@@ -25,7 +25,7 @@ function readHash(): View {
 }
 
 // undefined while checking; null when signed out.
-type Session = { me: Me | null | undefined; setupRequired: boolean }
+type Session = { me: Me | null | undefined; setupRequired: boolean; singleSignOn?: string | null }
 
 function App() {
   const [session, setSession] = useState<Session>({ me: undefined, setupRequired: false })
@@ -38,7 +38,9 @@ function App() {
         .catch(() =>
           api
             .authStatus()
-            .then((status) => setSession({ me: null, setupRequired: status.setupRequired }))
+            .then((status) =>
+              setSession({ me: null, setupRequired: status.setupRequired, singleSignOn: status.singleSignOn ? (status.singleSignOnText ?? 'Single sign-on') : null }),
+            )
             .catch(() => setSession({ me: null, setupRequired: false })),
         )
     void check()
@@ -50,7 +52,13 @@ function App() {
     return <p className="muted signin-wait">Loading…</p>
   }
   if (session.me === null) {
-    return <SignInView setupRequired={session.setupRequired} onSignedIn={(me) => setSession({ me, setupRequired: false })} />
+    return (
+      <SignInView
+        setupRequired={session.setupRequired}
+        singleSignOn={session.singleSignOn ?? null}
+        onSignedIn={(me) => setSession({ me, setupRequired: false })}
+      />
+    )
   }
   return <Workspace me={session.me} onSignedOut={() => setSession({ me: null, setupRequired: false })} />
 }

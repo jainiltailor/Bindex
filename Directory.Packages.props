@@ -6,6 +6,9 @@
   <ItemGroup>
     <!-- Runtime -->
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />
+    <!-- Pinned: the version OpenIdConnect brings in transitively has a known vulnerability. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <!-- Connectors -->
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />

@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace Bindex.Api.Auth;
 
-public sealed record AuthStatusDto(bool SetupRequired, string Mode);
+public sealed record AuthStatusDto(bool SetupRequired, string Mode, bool SingleSignOn = false, string? SingleSignOnText = null);
 
 public sealed record MeDto(Guid Id, string UserName, string DisplayName, string Role, bool AuthDisabled);
 
@@ -37,10 +37,10 @@ public static class AuthEndpoints
         ArgumentNullException.ThrowIfNull(api);
         var auth = api.MapGroup("/auth").WithTags("Auth");
 
-        auth.MapGet("/status", async (AccountService accounts, IOptions<AuthSettings> settings, CancellationToken ct) =>
+        auth.MapGet("/status", async (AccountService accounts, IOptions<AuthSettings> settings, IOptions<OidcSettings> oidc, CancellationToken ct) =>
             settings.Value.IsDisabled
                 ? Results.Ok(new AuthStatusDto(false, "Disabled"))
-                : Results.Ok(new AuthStatusDto(await accounts.SetupRequiredAsync(ct), "Local")))
+                : Results.Ok(new AuthStatusDto(await accounts.SetupRequiredAsync(ct), "Local", oidc.Value.Enabled, oidc.Value.Enabled ? oidc.Value.ButtonText : null)))
             .AllowAnonymous()
             .WithName("GetAuthStatus");
 
@@ -77,6 +77,20 @@ public static class AuthEndpoints
             await http.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, AccountService.CreatePrincipal(result.User!));
             return Results.Ok(Me(result.User!));
         }).AllowAnonymous().RequireRateLimiting(Security.Hardening.SignInPolicy).WithName("SignIn");
+
+        auth.MapGet("/oidc/login", (string? returnUrl, IOptions<AuthSettings> settings, IOptions<OidcSettings> oidc) =>
+        {
+            if (settings.Value.IsDisabled || !oidc.Value.Enabled)
+            {
+                return Results.NotFound();
+            }
+
+            // Only local paths: never send someone to another site after sign-in.
+            var target = returnUrl is { Length: > 0 } && returnUrl.StartsWith('/') && !returnUrl.StartsWith("//", StringComparison.Ordinal) && !returnUrl.Contains('\\', StringComparison.Ordinal)
+                ? returnUrl
+                : "/";
+            return Results.Challenge(new AuthenticationProperties { RedirectUri = target }, [OidcSettings.SchemeName]);
+        }).AllowAnonymous().RequireRateLimiting(Security.Hardening.SignInPolicy).WithName("SignInWithIdentityProvider");
 
         auth.MapPost("/logout", async (HttpContext http, IOptions<AuthSettings> settings) =>
         {
