@@ -46,6 +46,7 @@ All notable changes to Bindex. Each line is one merged milestone.
 - Helm chart, container image publishing and install guide.
 - End-to-end smoke test, run in CI against the built images.
 - CI checks for known vulnerable NuGet and npm packages; Dependabot updates.
+- Graph benchmark at about 1M entities and 10M relationships; bounded hops at hubs and trigram search indexes.
 
 ### Pitch
 - Five-minute demo script, numbers to quote and FAQ.
