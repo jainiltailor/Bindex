@@ -163,5 +163,10 @@ jobs:
           helm template ci deploy/helm/bindex --set database.password=ci-only \
             --set sources.camera_ops=Server=x --set bootstrapAdmin.userName=admin --set bootstrapAdmin.password=ci-only-password \
             --set auditRetention.retentionDays=365 --set auditRetention.persistence.enabled=true \
-            --set ingress.tls.enabled=true --set ingress.tls.secretName=tls > /tmp/full.yaml
+            --set ingress.tls.enabled=true --set ingress.tls.secretName=tls \
+            --set alertEmail.host=smtp.example.com --set alertEmail.from=bindex@example.com \
+            --set 'alertEmail.to={security@example.com,ops@example.com}' --set alertEmail.username=bindex \
+            --set alertEmail.password=ci-only-smtp > /tmp/full.yaml
+          grep -q 'Bindex__Policies__Email__To__1' /tmp/full.yaml
+          grep -q 'smtp-password' /tmp/full.yaml
           if helm template ci deploy/helm/bindex > /dev/null 2>&1; then echo "Expected a missing password to fail"; exit 1; fi

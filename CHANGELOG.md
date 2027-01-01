@@ -34,6 +34,7 @@ All notable changes to Bindex. Each line is one merged milestone.
 - Policy rules with findings and webhook alerts: leavers holding access, leavers still active after their leave date, unassigned devices, unapproved models.
 - Reports as CSV or JSON: effective access, devices, models in use, open findings, device usage.
 - Overview dashboard.
+- Email alerts through any SMTP server, per-rule channel choice, and a test button for each channel.
 
 ### Web app and API
 - REST API with OpenAPI, demo loader, and source management.

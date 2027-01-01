@@ -47,6 +47,19 @@ config:
   Security:
     SignInAttemptsPerMinute: "20"
 
+# Email alerts for new policy findings (see docs/policies.md). Off while host is empty.
+alertEmail:
+  host: ""
+  port: 587
+  security: auto          # auto, starttls, tls or none
+  username: ""
+  password: ""            # stored in a Secret; or name a Secret holding it under "smtp-password":
+  existingSecret: ""
+  from: ""                # for example: Bindex <bindex@example.com>
+  to: []                  # one or more recipients
+  minimumSeverity: low    # low, medium, high or critical
+  webAppUrl: ""           # adds a link to the Findings page
+
 # Audit retention runs in the worker. Archive files need durable storage.
 auditRetention:
   retentionDays: ""   # empty = keep every event
