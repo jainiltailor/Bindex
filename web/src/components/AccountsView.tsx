@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { api, roles, type PlatformUser, type Role } from '../api/client'
+import { api, roles, type AlertChannel, type PlatformUser, type Role } from '../api/client'
 import { formatDateTime } from '../lib/format'
 
 const roleHelp: Record<Role, string> = {
@@ -115,6 +115,7 @@ export function AccountsView({ currentUserId }: { currentUserId: string }) {
         <h3>Add an account</h3>
         <AddAccountForm onSaved={(name) => run(async () => `Account ${name} created.`)} />
       </div>
+      <AlertsCard />
       <div className="card">
         <h3>Support</h3>
         <p className="muted">
@@ -129,6 +130,79 @@ export function AccountsView({ currentUserId }: { currentUserId: string }) {
         </div>
       </div>
     </section>
+  )
+}
+
+const channelLabels: Record<string, string> = { webhook: 'Webhook', email: 'Email' }
+
+/** Shows each alert channel's set-up and sends a test message on request. */
+function AlertsCard() {
+  const [channels, setChannels] = useState<AlertChannel[] | null>(null)
+  const [results, setResults] = useState<Record<string, string>>({})
+  const [sending, setSending] = useState<string | null>(null)
+
+  useEffect(() => {
+    api.alertChannels().then(setChannels).catch(() => setChannels([]))
+  }, [])
+
+  async function test(name: string) {
+    setSending(name)
+    try {
+      const result = await api.testAlert(name)
+      setResults((r) => ({ ...r, [name]: result.delivered ? 'Test message sent.' : `Not sent: ${result.error ?? 'unknown error'}` }))
+    } catch (e) {
+      setResults((r) => ({ ...r, [name]: e instanceof Error ? e.message : 'Could not send a test' }))
+    } finally {
+      setSending(null)
+    }
+  }
+
+  return (
+    <div className="card">
+      <h3>Alerts</h3>
+      <p className="muted">
+        New policy findings are announced on every configured channel. Channels are set in the server configuration under{' '}
+        <code>Bindex:Policies</code> (see docs/policies.md).
+      </p>
+      {channels === null ? (
+        <p className="muted">Loading…</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Channel</th>
+              <th scope="col">Status</th>
+              <th scope="col">Sends to</th>
+              <th scope="col">
+                <span className="visually-hidden">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {channels.map((c) => (
+              <tr key={c.name}>
+                <td>{channelLabels[c.name] ?? c.name}</td>
+                <td>
+                  {!c.configured ? 'Off' : c.problems.length > 0 ? `Needs attention: ${c.problems.join(' ')}` : 'On'}
+                </td>
+                <td>{c.target ?? '—'}</td>
+                <td>
+                  <button disabled={!c.configured || sending !== null} onClick={() => void test(c.name)}>
+                    {sending === c.name ? 'Sending…' : 'Send test'}
+                  </button>
+                  {results[c.name] && (
+                    <span role="status" className="muted">
+                      {' '}
+                      {results[c.name]}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
   )
 }
 

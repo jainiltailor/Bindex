@@ -14,6 +14,7 @@ public class DiagnosticsScrubTests
     [InlineData("Bindex:Auth:Oidc:ClientSecret", true)]
     [InlineData("Bindex:Auth:BootstrapAdminPassword", true)]
     [InlineData("Bindex:Policies:WebhookUrl", true)]
+    [InlineData("Bindex:Policies:Email:Password", true)]
     [InlineData("Bindex:Auth:Mode", false)]
     [InlineData("Bindex:Demo:Enabled", false)]
     public void RecognisesSecretKeys(string key, bool secret) => Assert.Equal(secret, DiagnosticsBundle.IsSecretKey(key));

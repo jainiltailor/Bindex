@@ -320,6 +320,9 @@ export class ApiError extends Error {
   }
 }
 
+export type AlertChannel = { name: string; configured: boolean; target: string | null; problems: string[] }
+export type AlertTest = { channel: string; delivered: boolean; error: string | null }
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // Every call carries the client header; the API refuses changes without it (another site cannot add it).
   const headers = new Headers(init?.headers)
@@ -392,6 +395,8 @@ export const api = {
     request<PolicyFinding[]>(`/policy/findings${query({ status, rule })}`),
   policySummary: () => request<PolicySummary[]>('/policy/summary'),
   evaluatePolicies: () => request<PolicyRun>('/policy/evaluate', { method: 'POST' }),
+  alertChannels: () => request<AlertChannel[]>('/admin/alerts'),
+  testAlert: (channel: string) => request<AlertTest>(`/admin/alerts/${encodeURIComponent(channel)}/test`, { method: 'POST' }),
   reports: () => request<ReportDefinition[]>('/reports'),
   report: (name: string) => request<ReportData>(`/reports/${name}?format=json`),
   reportCsvUrl: (name: string) => `/api/reports/${name}?format=csv`,

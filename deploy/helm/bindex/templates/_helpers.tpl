@@ -56,6 +56,39 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 {{- end }}
 {{- end }}
+{{- with .Values.alertEmail }}
+{{- if .host }}
+- name: Bindex__Policies__Email__Host
+  value: {{ .host | quote }}
+- name: Bindex__Policies__Email__Port
+  value: {{ .port | toString | quote }}
+- name: Bindex__Policies__Email__Security
+  value: {{ .security | quote }}
+- name: Bindex__Policies__Email__From
+  value: {{ required "Set alertEmail.from when alertEmail.host is set." .from | quote }}
+- name: Bindex__Policies__Email__MinimumSeverity
+  value: {{ .minimumSeverity | quote }}
+{{- range $i, $to := .to }}
+- name: {{ printf "Bindex__Policies__Email__To__%d" $i }}
+  value: {{ $to | quote }}
+{{- end }}
+{{- if .webAppUrl }}
+- name: Bindex__Policies__Email__WebAppUrl
+  value: {{ .webAppUrl | quote }}
+{{- end }}
+{{- if .username }}
+- name: Bindex__Policies__Email__Username
+  value: {{ .username | quote }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if and .Values.alertEmail.host (or .Values.alertEmail.password .Values.alertEmail.existingSecret) }}
+- name: Bindex__Policies__Email__Password
+  valueFrom:
+    secretKeyRef:
+      name: {{ .Values.alertEmail.existingSecret | default (printf "%s-smtp" (include "bindex.fullname" .)) }}
+      key: smtp-password
+{{- end }}
 {{- if .Values.auditRetention.retentionDays }}
 - name: Bindex__AuditRetention__RetentionDays
   value: {{ .Values.auditRetention.retentionDays | toString | quote }}

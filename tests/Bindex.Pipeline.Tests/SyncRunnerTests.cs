@@ -1,3 +1,4 @@
+using Bindex.Pipeline.Alerts;
 using Bindex.Data;
 using Bindex.Data.Store;
 using Bindex.Data.Sync;
@@ -194,7 +195,7 @@ public class SyncRunnerTests
             var policies = new PolicyAlerts(
                 new PolicyEvaluator(store, Options.Create(policyOptions ?? new PolicyOptions())),
                 Options.Create(policyOptions ?? new PolicyOptions()),
-                Http,
+                [new WebhookAlertChannel(Options.Create(policyOptions ?? new PolicyOptions()), Http)],
                 NullLogger<PolicyAlerts>.Instance);
             var runner = new SyncRunner(store, new SnapshotApplier(store, new AuditLog(store)), new ReviewTracker(store), policies, new ConnectorFactory(configuration), clock, NullLogger<SyncRunner>.Instance);
             return new Environment(storeDb, accessDb, store, clock, runner);

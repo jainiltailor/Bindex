@@ -78,6 +78,7 @@ secured.MapReviewEndpoints();
 secured.MapPolicyEndpoints();
 secured.MapReportEndpoints();
 secured.MapOverviewEndpoints();
+secured.MapAlertEndpoints();
 secured.MapGet("/admin/diagnostics", async (Bindex.Api.Diagnostics.DiagnosticsBundle bundle, TimeProvider clock, CancellationToken ct) =>
         Results.File(await bundle.CreateAsync(ApiVersion.Current, ct), "application/zip",
             $"bindex-diagnostics-{clock.GetUtcNow():yyyyMMdd-HHmmss}.zip"))

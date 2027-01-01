@@ -78,6 +78,16 @@ comes back is reopened.
 | `GET /api/health/ready` | 200 when the database is reachable, otherwise 503 |
 | `GET /api/info` | Product name, version and environment |
 
+## Administration
+
+All need the Admin role. Policy findings have their own endpoints, listed in `docs/policies.md`.
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /api/admin/diagnostics` | A support zip with secrets redacted (see `docs/install.md`) |
+| `GET /api/admin/alerts` | Each alert channel: whether it is on, where it sends, and any problems with its settings |
+| `POST /api/admin/alerts/{channel}/test` | Sends a test message on `webhook` or `email`; returns whether it was delivered and the error if not |
+
 ## Demo
 
 `POST /api/demo/sync?day=1` loads the built-in demo estate through the real pipeline (map, resolve, sync); `day=2` applies the next day's changes. It exists only when `Bindex:Demo:Enabled` is `true`. The Docker stack turns it on by default (`BINDEX_DEMO_ENABLED`); turn it off for real installs.

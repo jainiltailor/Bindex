@@ -32,8 +32,17 @@ public sealed class PolicyOptions
     /// <summary>Status values that mean a person has left, compared case-insensitively.</summary>
     public IList<string> LeaverStatuses { get; } = ["leaver", "left", "terminated", "inactive"];
 
-    /// <summary>POST new findings as JSON to this URL after each evaluation. Empty turns alerts off.</summary>
+    /// <summary>POST new findings as JSON to this URL after each evaluation. Empty turns webhook alerts off.</summary>
     public string? WebhookUrl { get; set; }
+
+    /// <summary>Email alerts. Off until a host is set.</summary>
+    public EmailAlertOptions Email { get; } = new();
+
+    /// <summary>
+    /// Which channels each rule alerts on, by rule id (for example <c>unassigned-device: [webhook]</c>).
+    /// Rules not listed alert on every configured channel; an empty list silences a rule's alerts.
+    /// </summary>
+    public IDictionary<string, IList<string>> Channels { get; } = new Dictionary<string, IList<string>>(StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>A rule match found in the current graph.</summary>
