@@ -1,10 +1,15 @@
 # Weekly dependency updates, opened as pull requests so CI checks each one.
+# Major versions are ignored: Bindex stays on .NET 10 LTS and Node 22 LTS, and
+# major upgrades are planned by hand rather than merged automatically.
 version: 2
 updates:
   - package-ecosystem: nuget
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       dotnet:
         patterns: ["*"]
@@ -12,6 +17,9 @@ updates:
     directory: /web
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       web:
         patterns: ["*"]
@@ -19,15 +27,19 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: docker
-    directory: /src/Bindex.Api
+    directories:
+      - /src/Bindex.Api
+      - /src/Bindex.Worker
+      - /web
     schedule:
       interval: weekly
-  - package-ecosystem: docker
-    directory: /src/Bindex.Worker
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /web
-    schedule:
-      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      images:
+        patterns: ["*"]
