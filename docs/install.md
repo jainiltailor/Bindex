@@ -11,6 +11,8 @@ Bindex runs inside your own network. Choose Docker Compose for a single server, 
 | PostgreSQL | 16 or later | managed or replicated |
 | Network | read-only access from Bindex to each source | same |
 
+The migrations enable the standard `pg_trgm` extension for fast search. On managed PostgreSQL, the database user that runs migrations needs permission to create extensions (most services allow `pg_trgm` for the database owner).
+
 ## Option 1: Docker Compose (one server)
 
 ```bash

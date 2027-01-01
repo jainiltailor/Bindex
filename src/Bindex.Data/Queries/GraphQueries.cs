@@ -51,6 +51,9 @@ public sealed record Neighbourhood(
 /// </summary>
 public sealed class GraphQueries(BindexDbContext db)
 {
+    private const int EdgesPerSlot = 4;
+    private const int EdgeMargin = 50;
+
     public const int MaxDepth = 3;
 
     public Task<Guid?> FindEntityIdAsync(EntityType type, string canonicalKey, CancellationToken ct = default) =>
@@ -66,11 +69,20 @@ public sealed class GraphQueries(BindexDbContext db)
         ArgumentOutOfRangeException.ThrowIfLessThan(limit, 1);
         var pattern = $"%{EscapeLike(text?.Trim() ?? string.Empty)}%";
 
+        // Two narrow look-ups that each use a trigram index, combined, rather than one OR across a join
+        // (which PostgreSQL can only answer by reading every current entity).
+        var byName = db.EntityVersions.AsNoTracking()
+            .Where(v => v.ValidTo == null && EF.Functions.ILike(v.DisplayName, pattern, "\\"))
+            .Select(v => v.EntityId);
+        var byKey = db.Entities.AsNoTracking()
+            .Where(e => EF.Functions.ILike(e.CanonicalKey, pattern, "\\"))
+            .Select(e => e.Id);
+        var matches = byName.Union(byKey);
+
         return await db.EntityVersions.AsNoTracking()
-            .Where(v => v.ValidTo == null)
+            .Where(v => v.ValidTo == null && matches.Contains(v.EntityId))
             .Join(db.Entities, v => v.EntityId, e => e.Id, (v, e) => new { v, e })
             .Where(x => type == null || x.e.Type == type)
-            .Where(x => EF.Functions.ILike(x.v.DisplayName, pattern, "\\") || EF.Functions.ILike(x.e.CanonicalKey, pattern, "\\"))
             .OrderBy(x => x.v.DisplayName)
             .ThenBy(x => x.e.Id)
             .Take(limit)
@@ -130,12 +142,22 @@ public sealed class GraphQueries(BindexDbContext db)
         for (var hop = 0; hop < depth && frontier.Count > 0 && !truncated; hop++)
         {
             var ids = frontier.ToArray();
+
+            // A hub (a site with 300,000 devices) must not read every edge to show 200 nodes: read enough
+            // edges to fill the remaining slots with a margin for edges between nodes already shown.
+            var limit = ((maxNodes - visited.Count) * EdgesPerSlot) + EdgeMargin;
             var hopEdges = await db.Edges.AsNoTracking()
                 .Where(EdgeValidAt(asOf))
                 .Where(e => ids.Contains(e.FromEntityId) || ids.Contains(e.ToEntityId))
-                .OrderBy(e => e.Id)
+                .Take(limit)
                 .Select(e => new EdgeSnapshot(e.Id, e.Type, e.FromEntityId, e.ToEntityId, e.Derivation, e.Confidence, e.ValidFrom, e.ValidTo))
                 .ToListAsync(ct);
+            if (hopEdges.Count >= limit)
+            {
+                truncated = true;
+            }
+
+            hopEdges.Sort((a, b) => a.Id.CompareTo(b.Id));
 
             var next = new List<Guid>();
             foreach (var edge in hopEdges)

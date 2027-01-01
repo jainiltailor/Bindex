@@ -12,6 +12,14 @@ using Microsoft.EntityFrameworkCore;
 //   dotnet run -c Release --project tools/Bindex.LoadTest -- --cameras 1000000 --people 20000 [--db "<connection string>"]
 // Without --db it measures mapping and resolution only; with --db it also applies the snapshot (twice:
 // a first load, then an unchanged re-sync) to a fresh database it creates and drops.
+//   dotnet run -c Release --project tools/Bindex.LoadTest -- --graph-bench "<connection string>"
+// times the graph queries against a database filled by graph-bench.sql.
+if (ArgText("--graph-bench") is { } graphDb)
+{
+    await GraphBench.RunAsync(graphDb);
+    return 0;
+}
+
 var cameras = Arg("--cameras", 100_000);
 var people = Arg("--people", 5_000);
 var db = ArgText("--db");
