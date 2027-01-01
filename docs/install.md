@@ -106,3 +106,19 @@ PGPASSWORD=... scripts/upgrade-test.sh v1.0.0 v1.1.0
 ```
 
 To go back after a failed upgrade, reinstall the previous version and restore the backup from step 1.
+
+## Diagnostics for support
+
+Administrators can download a diagnostics bundle from **Accounts → Support**, or from `GET /api/admin/diagnostics`. The zip holds:
+
+| File | Contents |
+| --- | --- |
+| `version.json` | Bindex, .NET and OS versions, uptime, environment, sign-in mode |
+| `health.json` | Every health check and its result |
+| `configuration.json` | Bindex, connection, logging and ASP.NET Core settings. Passwords, secrets, tokens, webhook URLs, connection strings and source keys are replaced with `[redacted]` |
+| `migrations.json` | Applied and pending database migrations |
+| `sources.json` | Each source's kind, schedule, last sync, status and last error (no mappings, no connection details) |
+| `counts.json` | Row counts per table |
+| `logs.txt` | The last 2,000 log lines (Information and above) since the API started |
+
+Every file is scrubbed again on the way out: any configured secret value, and any `Password=` in a connection string, is redacted wherever it appears, including in log lines. The bundle never contains graph data, audit events, accounts, password hashes or keys.

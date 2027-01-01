@@ -28,6 +28,9 @@ builder.Services.Configure<Bindex.Data.Sync.AuditRetentionOptions>(
     builder.Configuration.GetSection(Bindex.Data.Sync.AuditRetentionOptions.SectionName));
 builder.Services.AddBindexAuth(builder.Configuration);
 builder.Services.AddHealthChecks().AddDbContextCheck<BindexDbContext>("database");
+builder.Services.AddSingleton<Bindex.Api.Diagnostics.RecentLogs>();
+builder.Services.AddSingleton<ILoggerProvider, Bindex.Api.Diagnostics.RecentLogsProvider>();
+builder.Services.AddScoped<Bindex.Api.Diagnostics.DiagnosticsBundle>();
 
 var app = builder.Build();
 
@@ -75,6 +78,12 @@ secured.MapReviewEndpoints();
 secured.MapPolicyEndpoints();
 secured.MapReportEndpoints();
 secured.MapOverviewEndpoints();
+secured.MapGet("/admin/diagnostics", async (Bindex.Api.Diagnostics.DiagnosticsBundle bundle, TimeProvider clock, CancellationToken ct) =>
+        Results.File(await bundle.CreateAsync(ApiVersion.Current, ct), "application/zip",
+            $"bindex-diagnostics-{clock.GetUtcNow():yyyyMMdd-HHmmss}.zip"))
+    .RequireAuthorization(BindexPolicies.Admin)
+    .WithTags("Admin")
+    .WithName("DownloadDiagnostics");
 
 if (app.Configuration.GetValue<bool>("Bindex:Demo:Enabled"))
 {
