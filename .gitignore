@@ -33,3 +33,6 @@ Thumbs.db
 # Local data
 .data/
 *.log
+
+# Local milestone patches (never committed)
+.milestones/

@@ -1,5 +1,11 @@
 # Bindex
 
+[![CI](https://github.com/jainiltailor/Bindex/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jainiltailor/Bindex/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10%20LTS-512BD4?logo=dotnet)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Licence](https://img.shields.io/badge/licence-proprietary-lightgrey)
+
 **See who has what, on which device, and why.**
 
 Bindex is a self-hosted platform that connects to an organisation's existing databases, without changing them, and builds one trustworthy graph of **Users ↔ Devices ↔ Applications ↔ Permissions**, with a full audit trail of every change.
@@ -9,6 +15,30 @@ Most organisations already hold this data, but it sits in separate systems with 
 > **Status:** v1.0.0. Working end to end on the demo estate: read-only connectors (SQL Server, PostgreSQL, CSV, REST, Microsoft Entra ID), a guided mapping wizard, identity resolution, activity and inferred links, a temporal store, scheduled syncs with a hash-chained audit log, policy findings with webhook and email alerts, reports, single sign-on, an accessible web app, backups and tested upgrades. Installs with Docker Compose or Helm.
 
 ![A person in Bindex: their devices, groups, access and timeline](docs/images/entity-view.png)
+
+## Quick start
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/jainiltailor/Bindex.git && cd Bindex
+cp .env.example .env          # then set your own password
+docker compose up --build -d
+```
+
+Open http://localhost:8080, create the first administrator, then press **Load demo: day 1**.
+
+## Contents
+
+- [How it works](#how-it-works)
+- [Features at a glance](#features-at-a-glance)
+- [Architecture](#architecture)
+- [Repository layout](#repository-layout)
+- [Run it](#run-it)
+- [Connecting your own sources](#connecting-your-own-sources)
+- [Develop](#develop)
+- [Design principles](#design-principles)
+- [Contributing, security and licence](#contributing-security-and-licence)
 
 ## How it works
 
@@ -20,6 +50,8 @@ Most organisations already hold this data, but it sits in separate systems with 
 6. **Watch:** activity logs such as sign-ins become events, and repeated use infers `USES` links. Policy rules run after every sync and raise findings, such as leavers who still hold access or still sign in.
 
 ## Features at a glance
+
+![The overview dashboard: counts, findings and recent changes](docs/images/home.png)
 
 | Feature | What it answers | Docs |
 | --- | --- | --- |
@@ -95,7 +127,8 @@ tools/
 scripts/                            smoke test, backup, restore and upgrade test
 web/                                React + TypeScript + Vite front end
 samples/demo-estate/                synthetic, deliberately messy demo data
-docs/adr/                           architecture decision records
+docs/                               guides, ADRs (docs/adr) and the pitch kit (docs/pitch)
+deploy/helm/bindex/                 Helm chart for Kubernetes
 compose.yaml                        local stack: PostgreSQL, API, worker, web
 ```
 
@@ -231,6 +264,8 @@ What has been built so far, grouped by area: [CHANGELOG.md](CHANGELOG.md).
 - **Prefer "unknown" to "wrong":** inferred links show their evidence, and uncertain ones wait for review.
 - **Self-hosted first:** one command to install; customer data never leaves their network.
 
-## Licence
+## Contributing, security and licence
 
-Copyright © 2026 Jainil Tailor. All rights reserved. The licence model will be decided before any public release.
+- How to branch, commit and release: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Report vulnerabilities privately: [SECURITY.md](SECURITY.md).
+- Copyright © 2026–2027 Jainil Tailor. All rights reserved: see [LICENSE](LICENSE). The licence model will be decided before any public release.
