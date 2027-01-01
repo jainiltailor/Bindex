@@ -115,6 +115,19 @@ export function AccountsView({ currentUserId }: { currentUserId: string }) {
         <h3>Add an account</h3>
         <AddAccountForm onSaved={(name) => run(async () => `Account ${name} created.`)} />
       </div>
+      <div className="card">
+        <h3>Support</h3>
+        <p className="muted">
+          A diagnostics bundle holds versions, health checks, configuration with every secret redacted, database migrations,
+          source status, row counts and recent logs. It holds no graph data, audit events, accounts or keys. Review it before
+          sending it to anyone.
+        </p>
+        <div className="actions">
+          <a className="button" href="/api/admin/diagnostics" download>
+            Download diagnostics bundle
+          </a>
+        </div>
+      </div>
     </section>
   )
 }
