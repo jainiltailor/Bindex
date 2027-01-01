@@ -1,6 +1,8 @@
 {
   "name": "bindex-web",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Jainil Tailor",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
