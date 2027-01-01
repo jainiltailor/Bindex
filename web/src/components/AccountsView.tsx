@@ -53,15 +53,17 @@ export function AccountsView({ currentUserId }: { currentUserId: string }) {
             </span>
           ))}
         </p>
-        {message && <p className="notice">{message}</p>}
+        {message && <p className="notice" role="status">{message}</p>}
         <table className="sources">
           <thead>
             <tr>
-              <th>User</th>
-              <th>Role</th>
-              <th>Status</th>
-              <th>Last sign-in</th>
-              <th />
+              <th scope="col">User</th>
+              <th scope="col">Role</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last sign-in</th>
+              <th scope="col">
+                <span className="visually-hidden">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>

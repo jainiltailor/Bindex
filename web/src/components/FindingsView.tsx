@@ -59,7 +59,7 @@ export function FindingsView({ onSelect }: { onSelect: (id: string) => void }) {
         </div>
         <p className="muted">Policy rules run after every sync. A finding resolves itself once a later sync no longer matches it.</p>
         {message && <p>{message}</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <div className="type-filter">
           <button className={rule === '' ? 'chip active' : 'chip'} onClick={() => setRule('')}>
             All rules
@@ -80,10 +80,10 @@ export function FindingsView({ onSelect }: { onSelect: (id: string) => void }) {
           <table className="grants">
             <thead>
               <tr>
-                <th>Severity</th>
-                <th>Finding</th>
-                <th>Subject</th>
-                <th>{status === 'open' ? 'First seen' : 'Resolved'}</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Finding</th>
+                <th scope="col">Subject</th>
+                <th scope="col">{status === 'open' ? 'First seen' : 'Resolved'}</th>
               </tr>
             </thead>
             <tbody>

@@ -50,7 +50,7 @@ export function HomeView({ onDataChanged, onNavigate }: Props) {
             Apply day 2 changes
           </button>
         </div>
-        {message && <p className="notice">{message}</p>}
+        {message && <p className="notice" role="status">{message}</p>}
       </div>
 
       {overview && <OverviewCards overview={overview} onNavigate={onNavigate} />}

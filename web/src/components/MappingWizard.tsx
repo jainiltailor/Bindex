@@ -157,7 +157,7 @@ export function MappingWizard({ source, onSaved, onClose }: Props) {
   }
 
   return (
-    <div className="card wizard" role="region" aria-label={`Mapping wizard for ${source.name}`}>
+    <section className="card wizard" aria-label={`Mapping wizard for ${source.name}`}>
       <div className="card-head">
         <h3>Map {source.name}</h3>
         <div className="actions inline">
@@ -370,6 +370,6 @@ export function MappingWizard({ source, onSaved, onClose }: Props) {
           <p className="muted small">Saving replaces this source's mapping. The next sync reads the source with it.</p>
         </>
       )}
-    </div>
+    </section>
   )
 }

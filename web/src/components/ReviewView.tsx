@@ -71,7 +71,7 @@ export function ReviewView() {
             </button>
           ))}
         </div>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         {kind && kindHelp[kind] && <p className="notice">{kindHelp[kind]}</p>}
         <ul className="review-list">
           {items.map((item) => (
@@ -116,10 +116,10 @@ export function ReviewView() {
             <table className="sources">
               <thead>
                 <tr>
-                  <th>Column</th>
-                  <th>Probably refers to</th>
-                  <th>Overlap</th>
-                  <th>Not found</th>
+                  <th scope="col">Column</th>
+                  <th scope="col">Probably refers to</th>
+                  <th scope="col">Overlap</th>
+                  <th scope="col">Not found</th>
                 </tr>
               </thead>
               <tbody>

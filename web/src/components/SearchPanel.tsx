@@ -28,7 +28,7 @@ export function SearchPanel({ selectedId, onSelect, refreshKey }: Props) {
   }, [text, type, refreshKey])
 
   return (
-    <aside className="search-panel">
+    <aside className="search-panel" aria-label="Search">
       <input
         className="search-input"
         type="search"
@@ -38,21 +38,29 @@ export function SearchPanel({ selectedId, onSelect, refreshKey }: Props) {
         aria-label="Search entities"
       />
       <div className="type-filter" role="group" aria-label="Filter by type">
-        <button className={type === '' ? 'chip active' : 'chip'} onClick={() => setType('')}>
+        <button className={type === '' ? 'chip active' : 'chip'} aria-pressed={type === ''} onClick={() => setType('')}>
           All
         </button>
         {entityTypes.map((t) => (
-          <button key={t} className={type === t ? 'chip active' : 'chip'} onClick={() => setType(t)}>
+          <button key={t} className={type === t ? 'chip active' : 'chip'} aria-pressed={type === t} onClick={() => setType(t)}>
             {t}
           </button>
         ))}
       </div>
-      {error && <p className="error">{error}</p>}
-      <ul className="results">
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <p className="visually-hidden" role="status">
+        {error ? '' : `${results.length} ${results.length === 1 ? 'result' : 'results'}`}
+      </p>
+      <ul className="results" aria-label="Search results">
         {results.map((entity) => (
           <li key={entity.id}>
             <button
               className={entity.id === selectedId ? 'result selected' : 'result'}
+              aria-current={entity.id === selectedId ? 'true' : undefined}
               onClick={() => onSelect(entity.id)}
             >
               <TypeBadge type={entity.type} />
