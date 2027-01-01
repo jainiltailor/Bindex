@@ -59,7 +59,15 @@ jobs:
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           build() {
             image="ghcr.io/${owner}/bindex-$1"
-            docker build -t "${image}:${VERSION}" -t "${image}:latest" -f "$2" "$3"
+            # The source label links the package to this repository, so GitHub lets this workflow publish it.
+            docker build -t "${image}:${VERSION}" -t "${image}:latest" -f "$2" \
+              --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+              --label "org.opencontainers.image.title=bindex-$1" \
+              --label "org.opencontainers.image.description=Bindex $1: see who has what, on which device, and why" \
+              --label "org.opencontainers.image.version=${VERSION}" \
+              --label "org.opencontainers.image.revision=${{ github.sha }}" \
+              --label "org.opencontainers.image.licenses=LicenseRef-Proprietary" \
+              "$3"
             docker push "${image}:${VERSION}"
             docker push "${image}:latest"
           }

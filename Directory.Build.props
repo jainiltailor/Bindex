@@ -11,6 +11,8 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Company>Bindex</Company>
     <Product>Bindex</Product>
+    <Authors>Jainil Tailor</Authors>
+    <Copyright>Copyright © 2026-2027 Jainil Tailor. All rights reserved.</Copyright>
     <Version>1.0.0</Version>
   </PropertyGroup>
 </Project>
