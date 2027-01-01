@@ -34,7 +34,7 @@ export function ReportsView() {
       <div className="card">
         <h2>Reports</h2>
         <p className="muted">Each report reflects the graph as it stands now. Download it as CSV for a spreadsheet, or preview it here.</p>
-        {error && <p className="error">{error}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         <table className="grants">
           <tbody>
             {definitions.map((d) => (
@@ -71,7 +71,7 @@ export function ReportsView() {
               <thead>
                 <tr>
                   {preview.columns.map((c) => (
-                    <th key={c}>{c.replace(/_/g, ' ')}</th>
+                    <th scope="col" key={c}>{c.replace(/_/g, ' ')}</th>
                   ))}
                 </tr>
               </thead>

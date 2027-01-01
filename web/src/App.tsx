@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, unauthorizedEvent, type ApiInfo, type Me } from './api/client'
 import { AccountsView } from './components/AccountsView'
 import { EntityView } from './components/EntityView'
@@ -23,6 +23,25 @@ function readHash(): View {
   if (window.location.hash === '#/accounts') return { kind: 'accounts' }
   return { kind: 'home' }
 }
+
+const viewTitles: Record<View['kind'], string> = {
+  home: 'Overview',
+  sources: 'Sources',
+  review: 'Review',
+  findings: 'Findings',
+  reports: 'Reports',
+  accounts: 'Accounts',
+  entity: 'Entity',
+}
+
+const navItems: { kind: Exclude<View['kind'], 'entity'>; adminOnly?: boolean }[] = [
+  { kind: 'home' },
+  { kind: 'sources' },
+  { kind: 'review' },
+  { kind: 'findings' },
+  { kind: 'reports' },
+  { kind: 'accounts', adminOnly: true },
+]
 
 // undefined while checking; null when signed out.
 type Session = { me: Me | null | undefined; setupRequired: boolean; singleSignOn?: string | null }
@@ -49,7 +68,11 @@ function App() {
   }, [])
 
   if (session.me === undefined) {
-    return <p className="muted signin-wait">Loading…</p>
+    return (
+      <p className="muted signin-wait" role="status">
+        Loading…
+      </p>
+    )
   }
   if (session.me === null) {
     return (
@@ -68,6 +91,19 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
   const [info, setInfo] = useState<ApiInfo | null>(null)
   const [apiDown, setApiDown] = useState(false)
   const [refreshKey, setRefreshKey] = useState(0)
+  const mainRef = useRef<HTMLElement>(null)
+  const firstView = useRef(true)
+
+  // Name the page after the view, and move focus to the new content so screen readers and keyboards follow along.
+  const viewKey = view.kind === 'entity' ? view.id : view.kind
+  useEffect(() => {
+    document.title = `${viewTitles[view.kind]} · Bindex`
+    if (firstView.current) {
+      firstView.current = false
+      return
+    }
+    mainRef.current?.focus()
+  }, [viewKey, view.kind])
 
   useEffect(() => {
     api.info().then(setInfo).catch(() => setApiDown(true))
@@ -87,32 +123,27 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main" onClick={(e) => (e.preventDefault(), mainRef.current?.focus())}>
+        Skip to content
+      </a>
       <header className="topbar">
-        <button className="brand" onClick={() => go({ kind: 'home' })}>
+        <button className="brand" aria-label="Bindex, go to Overview" onClick={() => go({ kind: 'home' })}>
           Bindex
         </button>
         <span className="tagline">See who has what, on which device, and why.</span>
-        <nav className="nav">
-          <button className={view.kind === 'home' ? 'active' : ''} onClick={() => go({ kind: 'home' })}>
-            Overview
-          </button>
-          <button className={view.kind === 'sources' ? 'active' : ''} onClick={() => go({ kind: 'sources' })}>
-            Sources
-          </button>
-          <button className={view.kind === 'review' ? 'active' : ''} onClick={() => go({ kind: 'review' })}>
-            Review
-          </button>
-          <button className={view.kind === 'findings' ? 'active' : ''} onClick={() => go({ kind: 'findings' })}>
-            Findings
-          </button>
-          <button className={view.kind === 'reports' ? 'active' : ''} onClick={() => go({ kind: 'reports' })}>
-            Reports
-          </button>
-          {me.role === 'Admin' && !me.authDisabled && (
-            <button className={view.kind === 'accounts' ? 'active' : ''} onClick={() => go({ kind: 'accounts' })}>
-              Accounts
-            </button>
-          )}
+        <nav className="nav" aria-label="Main">
+          {navItems
+            .filter((item) => !item.adminOnly || (me.role === 'Admin' && !me.authDisabled))
+            .map((item) => (
+              <button
+                key={item.kind}
+                className={view.kind === item.kind ? 'active' : ''}
+                aria-current={view.kind === item.kind ? 'page' : undefined}
+                onClick={() => go({ kind: item.kind })}
+              >
+                {viewTitles[item.kind]}
+              </button>
+            ))}
         </nav>
         <span className="user">
           {me.displayName} <span className="muted">· {me.role}</span>
@@ -122,13 +153,13 @@ function Workspace({ me, onSignedOut }: { me: Me; onSignedOut: () => void }) {
             </button>
           )}
         </span>
-        <span className={apiDown ? 'status bad' : 'status ok'}>
+        <span className={apiDown ? 'status bad' : 'status ok'} role="status">
           {apiDown ? 'API unreachable' : info ? `v${info.version}` : '…'}
         </span>
       </header>
       <div className="layout">
         <SearchPanel selectedId={selected} onSelect={select} refreshKey={refreshKey} />
-        <main>
+        <main id="main" ref={mainRef} tabIndex={-1}>
           {view.kind === 'entity' && <EntityView id={view.id} onSelect={select} />}
           {view.kind === 'sources' && <SourcesView onDataChanged={dataChanged} />}
           {view.kind === 'review' && <ReviewView />}

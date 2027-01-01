@@ -62,7 +62,7 @@ export function Provenance({ entity, graph, grants }: Props) {
   return (
     <>
       <h3>Why is this here?</h3>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <p className="muted">Source rows that describe {entity.displayName}:</p>
       {current === null ? (
         <p className="muted">Loading…</p>
@@ -109,9 +109,9 @@ function SourceRows({ rows }: { rows: SourceRow[] }) {
     <table className="grants">
       <thead>
         <tr>
-          <th>Source</th>
-          <th>Object</th>
-          <th>Row key</th>
+          <th scope="col">Source</th>
+          <th scope="col">Object</th>
+          <th scope="col">Row key</th>
         </tr>
       </thead>
       <tbody>

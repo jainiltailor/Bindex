@@ -20,7 +20,7 @@ export function ActivityCard({ entityId, onSelect }: Props) {
   }, [entityId])
 
   if (state === null || state.key !== entityId) return <p className="muted">Loading activity…</p>
-  if ('error' in state) return <p className="error">{state.error}</p>
+  if ('error' in state) return <p className="error" role="alert">{state.error}</p>
   if (state.entries.length === 0) {
     return <p className="muted">No activity recorded. Map event rows under <code>activity</code> to see sign-ins and similar events here.</p>
   }
@@ -29,10 +29,10 @@ export function ActivityCard({ entityId, onSelect }: Props) {
     <table className="grants">
       <thead>
         <tr>
-          <th>When</th>
-          <th>Event</th>
-          <th>With</th>
-          <th>Source</th>
+          <th scope="col">When</th>
+          <th scope="col">Event</th>
+          <th scope="col">With</th>
+          <th scope="col">Source</th>
         </tr>
       </thead>
       <tbody>

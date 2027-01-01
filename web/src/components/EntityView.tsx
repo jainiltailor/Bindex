@@ -80,7 +80,7 @@ export function EntityView({ id, onSelect }: Props) {
 
       {state.kind === 'loading' && <p className="muted">Loading…</p>}
       {state.kind === 'error' && (
-        <p className="error">{asOf ? `Not present at that time (${state.message}).` : state.message}</p>
+        <p className="error" role="alert">{asOf ? `Not present at that time (${state.message}).` : state.message}</p>
       )}
       {state.kind === 'ready' && (
         <>
@@ -160,9 +160,9 @@ function AccessCard({ state, focal, onSelect }: { state: Ready; focal: string; o
           <table className="grants">
             <thead>
               <tr>
-                <th>Can</th>
-                <th>On</th>
-                <th>Through</th>
+                <th scope="col">Can</th>
+                <th scope="col">On</th>
+                <th scope="col">Through</th>
               </tr>
             </thead>
             <tbody>
@@ -195,9 +195,9 @@ function AccessCard({ state, focal, onSelect }: { state: Ready; focal: string; o
           <table className="grants">
             <thead>
               <tr>
-                <th>Who</th>
-                <th>Can</th>
-                <th>Through</th>
+                <th scope="col">Who</th>
+                <th scope="col">Can</th>
+                <th scope="col">Through</th>
               </tr>
             </thead>
             <tbody>
@@ -231,9 +231,9 @@ function AccessCard({ state, focal, onSelect }: { state: Ready; focal: string; o
         <table className="grants">
           <thead>
             <tr>
-              <th>Who</th>
-              <th>Can</th>
-              <th>On</th>
+              <th scope="col">Who</th>
+              <th scope="col">Can</th>
+              <th scope="col">On</th>
             </tr>
           </thead>
           <tbody>

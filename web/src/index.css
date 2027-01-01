@@ -5,6 +5,7 @@
   --surface: #ffffff;
   --border: #e3e2e7;
   --accent: #2563eb;
+  --on-accent: #ffffff;
   --ok: #15803d;
   --bad: #b91c1c;
   --warn: #b45309;
@@ -13,7 +14,7 @@
   --group: #7c3aed;
   --device: #0f766e;
   --application: #c2410c;
-  --resource: #64748b;
+  --resource: #56627a;
 
   font: 15px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light dark;
@@ -30,6 +31,7 @@
     --surface: #181b21;
     --border: #2c2f38;
     --accent: #60a5fa;
+    --on-accent: #0b1220;
     --ok: #4ade80;
     --bad: #f87171;
     --warn: #fbbf24;
@@ -52,6 +54,42 @@ body {
 button {
   font: inherit;
   cursor: pointer;
+}
+
+/* A visible focus ring for keyboard users on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 10;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 h2,
@@ -492,7 +530,7 @@ main {
 .actions button {
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: 6px;
   padding: 6px 14px;
 }
@@ -898,4 +936,59 @@ a.button {
 a.button:hover,
 a.button:focus-visible {
   border-color: var(--accent);
+}
+
+/* ---- Accessibility helpers ----------------------------------------------------------------------- */
+
+.relationship-list {
+  margin-top: 8px;
+}
+
+.relationship-list summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.relationship-list table {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.graph .node:focus-visible {
+  outline: none;
+}
+
+.graph .node:focus-visible circle {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+/* ---- Small screens ------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .search-panel {
+    position: static;
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card table {
+    display: block;
+    overflow-x: auto;
+  }
 }

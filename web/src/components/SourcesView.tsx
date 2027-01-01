@@ -91,12 +91,14 @@ export function SourcesView({ onDataChanged }: Props) {
         <table className="sources">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Kind</th>
-              <th>Status</th>
-              <th>Last sync</th>
-              <th>Every</th>
-              <th />
+              <th scope="col">Name</th>
+              <th scope="col">Kind</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last sync</th>
+              <th scope="col">Every</th>
+              <th scope="col">
+                <span className="visually-hidden">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
