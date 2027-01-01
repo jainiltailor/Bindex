@@ -1,33 +1,96 @@
-name: Release images
+name: Release
 
-# Pushing a tag such as v0.2.0 builds the three images and publishes them to GitHub Container Registry,
-# tagged with the version and "latest". The Helm chart pulls ghcr.io/<owner>/bindex-<component>:<version>.
+# Pushing a tag such as v1.0.0:
+#   1. checks the tag matches the version in Directory.Build.props, web/package.json and the Helm chart,
+#   2. builds the three images and publishes them to GitHub Container Registry, tagged with the version and "latest",
+#   3. creates the GitHub release, with notes taken from that version's section of CHANGELOG.md.
+# The Helm chart pulls ghcr.io/<owner>/bindex-<component>:<version>.
 on:
   push:
     tags: ["v*.*.*"]
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
+  check:
+    name: Check versions
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: Compare tag with project versions
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          props=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
+          web=$(node -p "require('./web/package.json').version")
+          chart=$(grep -oP '^version:\s*\K\S+' deploy/helm/bindex/Chart.yaml)
+          app=$(grep -oP '^appVersion:\s*"?\K[^"]+' deploy/helm/bindex/Chart.yaml)
+          echo "tag=$version props=$props web=$web chart=$chart appVersion=$app"
+          for v in "$props" "$web" "$chart" "$app"; do
+            if [ "$v" != "$version" ]; then
+              echo "::error::Version mismatch: tag is $version but a project file says $v"
+              exit 1
+            fi
+          done
+          if ! grep -q "^## ${version} " CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## ${version}' section"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   publish:
     name: Build and publish images
     runs-on: ubuntu-latest
+    needs: check
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Sign in to GitHub Container Registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Build and push
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          version="${GITHUB_REF_NAME#v}"
           build() {
             image="ghcr.io/${owner}/bindex-$1"
-            docker build -t "${image}:${version}" -t "${image}:latest" -f "$2" "$3"
-            docker push "${image}:${version}"
+            docker build -t "${image}:${VERSION}" -t "${image}:latest" -f "$2" "$3"
+            docker push "${image}:${VERSION}"
             docker push "${image}:latest"
           }
           build api src/Bindex.Api/Dockerfile .
           build worker src/Bindex.Worker/Dockerfile .
           build web web/Dockerfile web
+
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    needs: [check, publish]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from CHANGELOG.md
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          awk -v v="## ${VERSION} " 'index($0, v) == 1 { on = 1; next } on && /^## / { exit } on { print }' CHANGELOG.md > notes.md
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          {
+            echo
+            echo "### Images"
+            echo
+            echo "- \`ghcr.io/${owner}/bindex-api:${VERSION}\`"
+            echo "- \`ghcr.io/${owner}/bindex-worker:${VERSION}\`"
+            echo "- \`ghcr.io/${owner}/bindex-web:${VERSION}\`"
+          } >> notes.md
+          cat notes.md
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --title "Bindex $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

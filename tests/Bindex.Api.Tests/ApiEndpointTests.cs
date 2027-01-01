@@ -33,7 +33,7 @@ public class ApiEndpointTests(ApiFactory factory)
 
         Assert.NotNull(info);
         Assert.Equal("Bindex", info.Name);
-        Assert.Equal("0.1.0", info.Version);
+        Assert.Equal("1.0.0", info.Version);
     }
 
     [Fact]
