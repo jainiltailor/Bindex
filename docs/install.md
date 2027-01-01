@@ -25,7 +25,18 @@ Open `http://<server>:8080`. The API applies database migrations on start-up. Pu
 
 ## Option 2: Helm (Kubernetes)
 
-Images are published to GitHub Container Registry when a version tag (`v0.2.0`) is pushed. The release workflow builds `bindex-api`, `bindex-worker` and `bindex-web`.
+Images are published to GitHub Container Registry when a version tag (for example `v1.0.0`) is pushed. The release workflow builds `bindex-api`, `bindex-worker` and `bindex-web`, tags them with the version and `latest`, and creates a GitHub release whose notes come from that version's section of `CHANGELOG.md`.
+
+To cut a release, set the same version in `Directory.Build.props`, `web/package.json` and `deploy/helm/bindex/Chart.yaml` (`version` and `appVersion`), add a `## <version> (<date>)` section to `CHANGELOG.md`, merge, then tag `main`:
+
+```bash
+git switch main
+git pull --ff-only
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow stops before publishing anything if the tag and those files disagree.
 
 ```bash
 helm install bindex deploy/helm/bindex \

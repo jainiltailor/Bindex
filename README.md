@@ -6,7 +6,7 @@ Bindex is a self-hosted platform that connects to an organisation's existing dat
 
 Most organisations already hold this data, but it sits in separate systems with different schemas and no binding tables between them. Bindex maps those sources onto a small canonical model, resolves identities across them, explains every relationship it infers, and records every change it sees.
 
-> **Status:** early development (v0.1.0). Working end to end on the demo estate: connectors (SQL Server, PostgreSQL, CSV, REST), mapping, identity resolution, activity and inferred links, temporal store, sync with a hash-chained audit log, policy findings, reports, API and web app. Installs with Docker Compose or Helm.
+> **Status:** v1.0.0. Working end to end on the demo estate: read-only connectors (SQL Server, PostgreSQL, CSV, REST, Microsoft Entra ID), a guided mapping wizard, identity resolution, activity and inferred links, a temporal store, scheduled syncs with a hash-chained audit log, policy findings with webhook and email alerts, reports, single sign-on, an accessible web app, backups and tested upgrades. Installs with Docker Compose or Helm.
 
 ![A person in Bindex: their devices, groups, access and timeline](docs/images/entity-view.png)
 
@@ -23,7 +23,8 @@ Most organisations already hold this data, but it sits in separate systems with 
 
 | Feature | What it answers | Docs |
 | --- | --- | --- |
-| Connectors | Read SQL Server, PostgreSQL, CSV and REST/JSON sources read-only, with the exact queries documented | [connectors.md](docs/connectors.md) |
+| Connectors | Read SQL Server, PostgreSQL, CSV, REST/JSON and Microsoft Entra ID sources read-only, with the exact queries documented | [connectors.md](docs/connectors.md) |
+| Guided mapping | A wizard that suggests entity types, keys and columns from profiled data and previews the result | [mapping.md](docs/mapping.md) |
 | Mapping files | Describe any schema in YAML, with a sandboxed expression language | [mapping.md](docs/mapping.md) |
 | Identity and link resolution | Which records across systems are the same person or device | [resolution.md](docs/resolution.md) |
 | Review and hidden links | What Bindex could not decide, and which columns look like undeclared references | [discovery.md](docs/discovery.md) |
@@ -31,10 +32,11 @@ Most organisations already hold this data, but it sits in separate systems with 
 | Effective access | What someone can do through nested groups, with the chain shown | [api.md](docs/api.md) |
 | Activity and `USES` | Who actually uses a device, from sign-in logs | [mapping.md](docs/mapping.md) |
 | Sync and audit log | What changed, when, and proof the history was not edited | [sync-and-audit.md](docs/sync-and-audit.md) |
-| Policies and alerts | Leavers with access or still signing in, unassigned devices, unapproved models, with webhooks | [policies.md](docs/policies.md) |
+| Policies and alerts | Leavers with access or still signing in, unassigned devices, unapproved models, with webhook and email alerts | [policies.md](docs/policies.md) |
 | Reports and export | Access reviews and audit exports as CSV or JSON | [reports.md](docs/reports.md) |
-| Accounts and roles | Admin, Mapper, Auditor and Viewer, with lockout and hardening | [security.md](docs/security.md) |
-| Install and scale | Docker Compose or Helm; measured throughput | [install.md](docs/install.md), [performance.md](docs/performance.md) |
+| Accounts and roles | Admin, Mapper, Auditor and Viewer; local accounts or single sign-on (OIDC: Entra ID, Keycloak) | [security.md](docs/security.md) |
+| Backups, upgrades and diagnostics | Backup and restore scripts, an upgrade path tested in CI, and a support bundle with secrets removed | [install.md](docs/install.md) |
+| Install and scale | Docker Compose or Helm; measured sync throughput and graph queries at about 1M entities and 10M links | [install.md](docs/install.md), [performance.md](docs/performance.md) |
 | Pitch kit | A five-minute demo script and likely questions | [pitch/demo-script.md](docs/pitch/demo-script.md), [pitch/faq.md](docs/pitch/faq.md) |
 
 ## Architecture
@@ -62,6 +64,7 @@ flowchart LR
     CSV --> C
     REST --> C
     P -->|webhook| CHAT[Teams / Slack]
+    P -->|email| MAIL[SMTP]
 ```
 
 ## Repository layout
@@ -77,6 +80,7 @@ src/
   Bindex.Connectors.SqlServer       read-only SQL Server connector (catalog discovery, keyset-paged snapshots)
   Bindex.Connectors.Postgres        read-only PostgreSQL connector (read-only sessions, keyset-paged snapshots)
   Bindex.Connectors.Csv             CSV export connector (RFC 4180 reader, type inference)
+  Bindex.Connectors.Rest            REST / JSON API connector, with a Microsoft Entra ID preset
 tests/
   Bindex.Core.Tests                 unit tests
   Bindex.Api.Tests                  in-memory API integration tests
@@ -86,6 +90,9 @@ tests/
   Bindex.DemoEstate.Tests           checks the demo data generator
 tools/
   Bindex.DemoEstate                 generates the synthetic demo estate
+  Bindex.LoadTest                   sync throughput and graph-scale benchmarks
+  Bindex.AuditVerify                verifies an exported audit log offline
+scripts/                            smoke test, backup, restore and upgrade test
 web/                                React + TypeScript + Vite front end
 samples/demo-estate/                synthetic, deliberately messy demo data
 docs/adr/                           architecture decision records
